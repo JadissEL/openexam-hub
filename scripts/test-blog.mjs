@@ -872,6 +872,9 @@ if (process.argv.includes('--built')) {
     const about = read('about/index.html');
     assert.match(about, /Jadiss EL ANTAKI/);
     assert.match(about, /Founder of OpenExam Hub/);
+    assert.match(about, /Watch the demo on YouTube/);
+    assert.match(about, /"@type":"VideoObject"/);
+    assert.doesNotMatch(about, /<iframe/);
     const contact = read('contact/index.html');
     assert.match(contact, /partners@openexamhub\.org/);
     assert.match(contact, /github\.com\/JadissEL\/openexam-hub\/issues/);
@@ -1064,6 +1067,13 @@ if (process.argv.includes('--built')) {
     assert.match(html, /<link rel="canonical" href="https:\/\/openexamhub\.org\/"/);
     assert.match(html, /<meta property="og:url" content="https:\/\/openexamhub\.org\/"/);
     assert.match(html, /<script type="module"/);
+    assert.match(html, /Watch the demo on YouTube/);
+    assert.match(html, /youtube-nocookie\.com\/embed\/zpovLKLru6Y/);
+    assert.match(html, /"@type":"VideoObject"/);
+    assert.match(html, /"uploadDate":"2026-11-27"/);
+    assert.match(html, /i\.ytimg\.com\/vi\/zpovLKLru6Y\/hqdefault\.jpg/);
+    assert.doesNotMatch(html, /<iframe/);
+    assert.doesNotMatch(html, /youtube\.com\/iframe_api|\/demo\/desktop\.mp4/);
     assert.doesNotMatch(html, /pagead2\.googlesyndication|adsbygoogle/);
     assert.ok(types(jsonLdBlocks(html)).includes('WebSite'));
     const app = read('app/index.html');
@@ -1071,6 +1081,7 @@ if (process.argv.includes('--built')) {
     assert.match(app, /What the planner does/);
     assert.match(app, /Example output/);
     assert.doesNotMatch(app, /adsbygoogle|pagead2\.googlesyndication/);
+    assert.doesNotMatch(app, /Loading…/);
   });
 
   test('every prerendered JSON-LD block parses', () => {

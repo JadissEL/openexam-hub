@@ -202,7 +202,9 @@ const CHROME_KEYS = [
   'blog.indexIntro', 'blog.compareToefl', 'blog.howWorks', 'blog.questions', 'blog.sourcesLead',
   'blog.minutes', 'blog.guidePractice', 'blog.guidesTitle', 'blog.unknownExam', 'blog.toeflGuide',
   'exam.ctaPlanTitle', 'exam.ctaPlanTitleAn', 'exam.ctaSoonTitle', 'exam.ctaPlanBody',
-  'exam.ctaRelatedBody', 'exam.ctaNoneBody'
+  'exam.ctaRelatedBody', 'exam.ctaNoneBody',
+  'exam.ctaWrittenTitle', 'exam.ctaWrittenBody', 'exam.ctaOfficialTitle', 'exam.ctaOfficialBody',
+  'demo.watch', 'demo.play', 'demo.name', 'demo.description'
 ];
 
 test('public components do not hardcode English locale chrome', () => {

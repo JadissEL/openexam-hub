@@ -9,6 +9,7 @@ import { DONATION_LINKS, donationCopy } from '../donations.js';
 import { FundProjectButton } from '../FundProject.jsx';
 import { BooksPanel, usePublicBooks } from '../BooksPanel.jsx';
 import { useHref, useLocale, useT, useUnit } from '../i18n/LocaleContext.jsx';
+import { YoutubeDemo } from './YoutubeDemo.jsx';
 
 const arrow = 'w-4 h-4 rtl:-scale-x-100';
 
@@ -159,6 +160,7 @@ function MoreToRead({ page }) {
 
 export function AboutPage() {
   const page = useUnit('landing:about');
+  const t = useT();
   return (
     <PageShell
       title={page.title}
@@ -167,6 +169,11 @@ export function AboutPage() {
     >
       <HonestNote page={page} />
       <Story page={page} />
+      <section aria-label={t('demo.name')} className="border-t border-[#E7E1D7]">
+        <div className="mx-auto max-w-3xl px-5 sm:px-8 py-16 sm:py-20">
+          <YoutubeDemo />
+        </div>
+      </section>
       <ProductPeek page={page} />
       <OpenSource page={page} />
       <MoreToRead page={page} />

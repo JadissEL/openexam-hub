@@ -155,7 +155,10 @@ function DeleLevels({ rows, scoring }) {
 function Resources({ groups, lastChecked }) {
   const t = useT();
   const locale = useLocale();
-  if (!groups?.length) return null;
+  const visible = (groups || [])
+    .map((g) => ({ ...g, items: (g.items || []).filter((r) => r?.title && r?.url) }))
+    .filter((g) => g.items.length);
+  if (!visible.length) return null;
   const checked = formatDate(lastChecked, locale);
   return (
     <section aria-labelledby="resources-title" className="mt-14">
@@ -165,7 +168,7 @@ function Resources({ groups, lastChecked }) {
         {checked ? ` ${t('exam.linksChecked', { date: checked })}` : ''}
       </p>
       <div className="mt-6 grid gap-8 md:grid-cols-2">
-        {groups.map((g) => (
+        {visible.map((g) => (
           <div key={g.category}>
             <h3 className={`text-[13px] font-semibold uppercase tracking-[0.14em] text-[#9A3412]`}>{g.category}</h3>
             <ul className="mt-3 space-y-3 text-[16px] leading-snug">
@@ -314,15 +317,15 @@ function PlannerCta({ planner, label, studyPlan }) {
   const t = useT();
   const href = useHref();
   const title = planner
-    ? `Turn this into ${indefiniteArticle(planner.label)} ${planner.label} study plan`
+    ? t(indefiniteArticle(planner.label) === 'an' ? 'exam.ctaPlanTitleAn' : 'exam.ctaPlanTitle', { label: planner.label })
     : studyPlan
-      ? `A written ${label} study plan, from official material`
-      : `Official ${label} material`;
+      ? t('exam.ctaWrittenTitle', { label })
+      : t('exam.ctaOfficialTitle', { label });
   const body = planner
-    ? 'OpenExam Hub builds a free day-by-day plan from official, free material like the links on this page. Pick your level and exam date. Free account, no paywall.'
+    ? t('exam.ctaPlanBody')
     : studyPlan
-      ? 'The study plan on this page is a practice schedule built from official free material. The app does not generate a separate personalised plan for this exam, and the schedule does not predict your result.'
-      : `OpenExam Hub does not build a personalised ${label} plan. Use the official pages linked on this page, and confirm dates and fees with the exam body or your test centre.`;
+      ? t('exam.ctaWrittenBody')
+      : t('exam.ctaOfficialBody', { label });
   const to = planner
     ? `/app?exam=${encodeURIComponent(planner.exam)}`
     : studyPlan
@@ -335,14 +338,8 @@ function PlannerCta({ planner, label, studyPlan }) {
       : t('nav.exams');
   return (
     <section aria-labelledby="plan-title" className="mt-14 rounded-3xl bg-[#1A1714] text-white px-6 sm:px-8 py-8 sm:py-10">
-      <h2 id="plan-title" className="font-display text-[28px] sm:text-[32px] tracking-[-0.02em] font-medium">
-        {planner
-          ? t(indefiniteArticle(planner.label) === 'an' ? 'exam.ctaPlanTitleAn' : 'exam.ctaPlanTitle', { label: planner.label })
-          : title}
-      </h2>
-      <p className="mt-3 text-[16px] sm:text-[17px] leading-relaxed text-[#D9D2C8] max-w-xl">
-        {planner ? t('exam.ctaPlanBody') : body}
-      </p>
+      <h2 id="plan-title" className="font-display text-[28px] sm:text-[32px] tracking-[-0.02em] font-medium">{title}</h2>
+      <p className="mt-3 text-[16px] sm:text-[17px] leading-relaxed text-[#D9D2C8] max-w-xl">{body}</p>
       <a
         href={href(to)}
         className="mt-6 inline-flex items-center gap-2 h-12 px-6 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white font-semibold"

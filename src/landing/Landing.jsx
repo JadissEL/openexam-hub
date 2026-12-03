@@ -8,6 +8,7 @@ import { EXAM_PAGES } from '../seo/site.js';
 import { API_BASE, SERVER_ENABLED } from '../firebaseConfig.js';
 import { learnersProof } from './learners.js';
 import { useHref, useLocale, useUnit } from '../i18n/LocaleContext.jsx';
+import { YoutubeDemo } from './YoutubeDemo.jsx';
 import { isPagePublished, localizedUnit } from '../i18n/publish.js';
 
 // Marketing page: editorial, story-led, deliberately unlike the app UI (no cards, tiles or widgets).
@@ -123,24 +124,7 @@ function HowItWorks({ home }) {
             {home.howLead}
           </p>
         </div>
-        <figure className="mt-8 max-w-3xl rounded-[18px] bg-[#1A1714] ring-1 ring-black/[0.07] shadow-[0_40px_80px_-40px_rgba(60,40,20,0.45)] overflow-hidden">
-          <video
-            controls
-            preload="none"
-            playsInline
-            poster="/demo/poster.jpg"
-            width={1280}
-            height={720}
-            className="block w-full h-auto aspect-video bg-[#1A1714]"
-            aria-label={home.videoLabel}
-          >
-            <source src="/demo/desktop.mp4" type="video/mp4" />
-            <track kind="captions" src="/demo/desktop.vtt" srcLang="en" label="English" default />
-          </video>
-        </figure>
-        <p className={`mt-3 max-w-3xl text-[13px] leading-relaxed ${muted}`}>
-          {home.captions}
-        </p>
+        <YoutubeDemo className="mt-8 max-w-3xl" />
         <ol className="mt-12 grid md:grid-cols-3 gap-x-10 gap-y-10">
           {home.steps.map((s, i) => (
             <li key={s.title}>

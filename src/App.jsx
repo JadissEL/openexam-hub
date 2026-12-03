@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import PublicPlanner from './app/PublicPlanner.jsx';
 import { learnerPipeline, pipelineDetailForLearner } from '../lib/algo/common.js';
 import { sanitizeRoadmapForStore, toClientPhases } from './lib/roadmapStore.js';
 import {
@@ -763,13 +764,6 @@ function StatusDot({ tone = 'slate', className = '' }) {
 // ============================================================================
 const PUBLIC_HASH_REDIRECTS = { transparency: '/funding', support: '/funding', funding: '/funding' };
 
-function GateLoading() {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F7F5F0] text-neutral-500 text-sm" role="status" data-testid="auth-loading">
-      Loading…
-    </div>
-  );
-}
 
 export default function App() {
   const [state, setState] = useState(() => ({ ready: !auth, user: null }));
@@ -793,7 +787,9 @@ export default function App() {
     if (publicTarget) window.location.replace(publicTarget);
   }, [publicTarget]);
 
-  if (!state.ready || publicTarget) return <GateLoading />;
+  // Keep the prerendered explainer on screen while Firebase auth resolves.
+  // A "Loading…" screen would replace that readable page for a moment.
+  if (!state.ready || publicTarget) return <PublicPlanner />;
   if (!auth) return <Dashboard initialUser={null} />; // no Firebase config (local UI preview only)
   if (!signedIn) return <AuthGate auth={auth} sampleRoadmap={SAMPLE_ROADMAP} />;
   return <Dashboard key={state.user.uid} initialUser={state.user} />;
