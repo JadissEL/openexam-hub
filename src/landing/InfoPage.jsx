@@ -5,7 +5,7 @@ import { BrowserFrame } from './frames.jsx';
 import { GithubMark } from './icons.jsx';
 import { ink, muted, eyebrow, h2, lead, pageFont } from './theme.js';
 import { APP_PATH, CONTACT_EMAIL, PARTNERS_EMAIL, REPO_URL } from './content.js';
-import { DONATION_LINKS, donationCopy } from '../donations.js';
+import { DONATION_LINKS, donationCopy, OPEN_COLLECTIVE_DONATE_URL, OPEN_SOURCE_EUROPE_URL } from '../donations.js';
 import { FundProjectButton } from '../FundProject.jsx';
 import { BooksPanel, usePublicBooks } from '../BooksPanel.jsx';
 import { useHref, useLocale, useT, useUnit } from '../i18n/LocaleContext.jsx';
@@ -221,6 +221,10 @@ function FundingBooks() {
   );
 }
 
+// One dot in public/ose-logo-gradient.svg is 29.32 units across the 500-unit viewBox.
+const OSE_LOGO_WIDTH = 260;
+const OSE_DOT_PAD = Math.ceil(OSE_LOGO_WIDTH * (29.32 / 500));
+
 function FundingCta() {
   const locale = useLocale();
   const t = useT();
@@ -230,7 +234,7 @@ function FundingCta() {
       <p className={`mt-8 text-[17px] leading-[1.7] ${muted} max-w-3xl`}>
         {copy.fundingHelp}
       </p>
-      <div className="mt-6 mb-16 flex flex-col sm:flex-row sm:items-center gap-3">
+      <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3">
         <FundProjectButton lang={locale} />
         {DONATION_LINKS.kofi ? (
           <a
@@ -243,6 +247,46 @@ function FundingCta() {
             <span className="sr-only"> {t('donate.newTab')}</span>
           </a>
         ) : null}
+      </div>
+      <div className="mt-10 mb-16 max-w-3xl">
+        <p className={`text-[17px] leading-[1.7] ${muted}`}>{t('funding.collectiveBody')}</p>
+        <p className="mt-6">
+          <a href={OPEN_COLLECTIVE_DONATE_URL} target="_blank" rel="noopener noreferrer" className="inline-block max-w-full">
+            <img
+              src="/opencollective-donate-blue@2x.png"
+              alt={t('funding.collectiveDonate')}
+              width={298}
+              height={48}
+              className="block h-auto max-w-full"
+              style={{ width: 298 }}
+            />
+            <span className="sr-only"> {t('donate.newTab')}</span>
+          </a>
+        </p>
+        <p className="mt-8">
+          <a
+            href={OPEN_SOURCE_EUROPE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block max-w-full"
+            style={{ padding: OSE_DOT_PAD }}
+          >
+            <img
+              src="/ose-logo-gradient.svg"
+              alt={t('funding.oseAlt')}
+              width={500}
+              height={184}
+              className="block h-auto max-w-full"
+              style={{ width: OSE_LOGO_WIDTH }}
+            />
+            <span className="sr-only"> {t('donate.newTab')}</span>
+          </a>
+        </p>
+        <p className="mt-2 text-[17px]">
+          <a href={OPEN_SOURCE_EUROPE_URL} target="_blank" rel="noopener noreferrer" className="text-[#1A1714] underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">
+            {t('funding.hostedBy')}
+          </a>
+        </p>
       </div>
     </>
   );

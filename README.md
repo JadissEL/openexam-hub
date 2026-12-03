@@ -91,7 +91,12 @@ OpenExam Hub is free to use. Running costs are meant to be covered by donations 
 
 - [PayPal](https://www.paypal.com/paypalme/JadissEL) — [Fund this project](https://www.paypal.com/paypalme/JadissEL). Keep OpenExam Hub free for every learner.
 - [Ko-fi](https://ko-fi.com/openexamhub) (one-off tips)
-- Open Collective (fiscal host application pending)
+- OpenExam Hub is fiscally hosted by [Open Source Europe](https://www.opensourceeurope.org/), a Belgian nonprofit. Donations and expenses are public on [Open Collective](https://opencollective.com/openexam-hub).
+
+  [![Donate to OpenExam Hub](https://opencollective.com/openexam-hub/donate/button@2x.png?color=blue)](https://opencollective.com/openexam-hub/donate)
+
+  [![Backers](https://opencollective.com/openexam-hub/tiers/backers/badge.svg?label=Backers&color=brightgreen)](https://opencollective.com/openexam-hub)
+
 - GitHub Sponsors (pending; the Sponsors page is not live yet)
 
 When the goal is met, the site is intended to become ad-free. Figures on the live site are the source of truth; this README does not invent earnings, expenses or user counts.

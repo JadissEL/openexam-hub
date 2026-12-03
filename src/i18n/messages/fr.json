@@ -1,5 +1,5 @@
 {
-  "_sourceHash": "990a10d1be7ddf5164f04f8f9902b6bdfca46778acbadfa318b23508e3c4f38d",
+  "_sourceHash": "a38f00d9be9294e10d8bd9b3130e729ab4d046c9447e2fb142dbc915680d3cb9",
   "nav.skip": "Aller au contenu",
   "nav.primary": "Principal",
   "nav.how": "Comment ça marche",
@@ -43,6 +43,10 @@
   "donate.supportOn": "Soutenir sur {name}",
   "donate.fundingHelp": "Vous voulez aider les publicités à disparaître plus tôt ? Vous pouvez financer ce projet sur PayPal, ou laisser un pourboire sur Ko-fi. C’est facultatif et cela ne débloque rien : tout le monde a le même planificateur.",
   "donate.newTab": "(s’ouvre dans un nouvel onglet)",
+  "funding.hostedBy": "Hébergé fiscalement par Open Source Europe",
+  "funding.oseAlt": "Open Source Europe",
+  "funding.collectiveBody": "Vous pouvez aussi contribuer via notre Open Collective. OpenExam Hub est hébergé fiscalement par Open Source Europe, une association belge à but non lucratif : les dons et les dépenses sont publics sur ce registre. Vous pouvez toujours utiliser PayPal ou Ko-fi si vous préférez. Les contributions sont facultatives et ne débloquent rien.",
+  "funding.collectiveDonate": "Faire un don à OpenExam Hub sur Open Collective",
   "crumb.home": "Accueil",
   "crumb.exams": "Examens",
   "crumb.blog": "Blog",

@@ -4,12 +4,14 @@
 //  - paypal.com/paypalme/JadissEL is live (HTTP 200).
 //  - ko-fi.com/openexamhub is the existing tip page.
 //  - github.com/sponsors/JadissEL redirects to the profile — not a Sponsors page.
-//  - opencollective.com/openexam-hub exists but is pending approval (Open Source Europe).
+//  - opencollective.com/openexam-hub is live. The fiscal host is Open Source Europe.
+export const OPEN_SOURCE_EUROPE_URL = 'https://www.opensourceeurope.org/';
+export const OPEN_COLLECTIVE_DONATE_URL = 'https://opencollective.com/openexam-hub/donate';
 export const DONATION_LINKS = {
   paypal: 'https://www.paypal.com/paypalme/JadissEL',
   kofi: 'https://ko-fi.com/openexamhub',
   githubSponsors: '', // not live yet, e.g. 'https://github.com/sponsors/JadissEL'
-  openCollective: '' // not live yet, e.g. 'https://opencollective.com/openexam-hub'
+  openCollective: OPEN_COLLECTIVE_DONATE_URL
 };
 
 // EN/FR strings, same split as the cookie banner in public/oeh-consent.js.

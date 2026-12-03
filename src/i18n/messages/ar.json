@@ -1,5 +1,5 @@
 {
-  "_sourceHash": "990a10d1be7ddf5164f04f8f9902b6bdfca46778acbadfa318b23508e3c4f38d",
+  "_sourceHash": "a38f00d9be9294e10d8bd9b3130e729ab4d046c9447e2fb142dbc915680d3cb9",
   "nav.skip": "تخطي إلى المحتوى",
   "nav.primary": "رئيسي",
   "nav.how": "كيف يعمل",
@@ -43,6 +43,10 @@
   "donate.supportOn": "ادعم على {name}",
   "donate.fundingHelp": "تريد أن تختفي الإعلانات أبكر؟ يمكنك تمويل هذا المشروع عبر PayPal، أو ترك إكرامية على Ko-fi. الأمر اختياري ولا يُتيح أي ميزة: الجميع يحصل على المخطط نفسه.",
   "donate.newTab": "(يُفتح في علامة تبويب جديدة)",
+  "funding.hostedBy": "الاستضافة المالية لدى Open Source Europe",
+  "funding.oseAlt": "Open Source Europe",
+  "funding.collectiveBody": "يمكنك أيضًا المساهمة عبر Open Collective. تتولى Open Source Europe، وهي منظمة بلجيكية غير ربحية، الاستضافة المالية لـ OpenExam Hub، لذلك تظهر التبرعات والمصروفات علنًا في هذا السجل. يمكنك ما زلت استخدام PayPal أو Ko-fi إن فضّلت. المساهمات اختيارية ولا تفتح أي ميزة.",
+  "funding.collectiveDonate": "تبرّع لـ OpenExam Hub عبر Open Collective",
   "crumb.home": "الرئيسية",
   "crumb.exams": "الاختبارات",
   "crumb.blog": "المدونة",

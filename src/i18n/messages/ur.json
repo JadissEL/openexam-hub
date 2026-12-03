@@ -1,5 +1,5 @@
 {
-  "_sourceHash": "990a10d1be7ddf5164f04f8f9902b6bdfca46778acbadfa318b23508e3c4f38d",
+  "_sourceHash": "a38f00d9be9294e10d8bd9b3130e729ab4d046c9447e2fb142dbc915680d3cb9",
   "nav.skip": "مواد پر جائیں",
   "nav.primary": "بنیادی",
   "nav.how": "کیسے کام کرتا ہے",
@@ -43,6 +43,10 @@
   "donate.supportOn": "{name} پر تعاون کریں",
   "donate.fundingHelp": "کیا آپ چاہتے ہیں کہ اشتہارات جلد ختم ہو جائیں؟ آپ اس پروجیکٹ کو PayPal پر فنڈ دے سکتے ہیں، یا Ko-fi پر ٹپ چھوڑ سکتے ہیں۔ یہ اختیاری ہے اور کچھ نہیں کھولتا: ہر شخص کو وہی منصوبہ ساز ملتا ہے۔",
   "donate.newTab": "(نئی ٹیب میں کھلتی ہے)",
+  "funding.hostedBy": "مالی میزبانی Open Source Europe کی جانب سے",
+  "funding.oseAlt": "Open Source Europe",
+  "funding.collectiveBody": "آپ ہمارے Open Collective کے ذریعے بھی حصہ ڈال سکتے ہیں۔ OpenExam Hub کی مالی میزبانی Open Source Europe کرتی ہے، جو ایک بیلجین غیر منافع بخش ادارہ ہے، اس لیے عطیات اور اخراجات اس کھاتے پر عوامی ہیں۔ اگر چاہیں تو PayPal یا Ko-fi بھی استعمال کر سکتے ہیں۔ تعاون اختیاری ہے اور کچھ نہیں کھولتا۔",
+  "funding.collectiveDonate": "Open Collective پر OpenExam Hub کو عطیہ دیں",
   "crumb.home": "صفحہ اول",
   "crumb.exams": "امتحانات",
   "crumb.blog": "بلاگ",

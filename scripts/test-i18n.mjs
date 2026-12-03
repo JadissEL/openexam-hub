@@ -204,7 +204,8 @@ const CHROME_KEYS = [
   'exam.ctaPlanTitle', 'exam.ctaPlanTitleAn', 'exam.ctaSoonTitle', 'exam.ctaPlanBody',
   'exam.ctaRelatedBody', 'exam.ctaNoneBody',
   'exam.ctaWrittenTitle', 'exam.ctaWrittenBody', 'exam.ctaOfficialTitle', 'exam.ctaOfficialBody',
-  'demo.watch', 'demo.play', 'demo.name', 'demo.description'
+  'demo.watch', 'demo.play', 'demo.name', 'demo.description',
+  'funding.hostedBy', 'funding.collectiveBody', 'funding.collectiveDonate'
 ];
 
 test('public components do not hardcode English locale chrome', () => {

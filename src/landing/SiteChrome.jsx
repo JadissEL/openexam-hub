@@ -10,7 +10,7 @@ import {
   SUPPORT_EMAIL,
   TRANSPARENCY_PATH
 } from './content.js';
-import { DONATION_PLATFORMS, donationCopy } from '../donations.js';
+import { DONATION_PLATFORMS, donationCopy, OPEN_SOURCE_EUROPE_URL } from '../donations.js';
 import { FundProjectButton } from '../FundProject.jsx';
 import { EXAM_PAGES } from '../seo/site.js';
 import { useHref, useLocale, usePathname, useT } from '../i18n/LocaleContext.jsx';
@@ -192,6 +192,16 @@ export function SiteFooter() {
           </p>
           <p className="mt-3 text-[15px] leading-relaxed text-[#5C554C]">
             {t('footer.free')}
+          </p>
+          <p className="mt-3 text-[15px] leading-relaxed">
+            <a
+              href={OPEN_SOURCE_EUROPE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#1A1714] underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]"
+            >
+              {t('funding.hostedBy')}
+            </a>
           </p>
           <div className="mt-5">
             <FundProjectButton lang={locale} showSubline={false} />

@@ -63,12 +63,12 @@ const example = parsePost(exampleFile, exampleRaw);
 
 const PAYPAL_URL = 'https://www.paypal.com/paypalme/JadissEL';
 
-test('PayPal is the live primary funding link; unfinished platforms stay hidden', () => {
+test('PayPal is the live primary funding link; GitHub Sponsors stays hidden', () => {
   assert.equal(DONATION_LINKS.paypal, PAYPAL_URL);
   assert.equal(DONATION_LINKS.kofi, 'https://ko-fi.com/openexamhub');
   assert.equal(DONATION_LINKS.githubSponsors, '');
-  assert.equal(DONATION_LINKS.openCollective, '');
-  assert.deepEqual(DONATION_PLATFORMS.map((p) => p.key), ['paypal', 'kofi']);
+  assert.equal(DONATION_LINKS.openCollective, 'https://opencollective.com/openexam-hub/donate');
+  assert.deepEqual(DONATION_PLATFORMS.map((p) => p.key), ['paypal', 'kofi', 'openCollective']);
   assert.equal(DONATION_PLATFORMS[0].primary, true);
   assert.equal(DONATION_COPY.en.fundLabel, 'Fund this project');
   assert.equal(DONATION_COPY.en.fundSubline, 'Keep OpenExam Hub free for every learner');
@@ -1048,14 +1048,27 @@ if (process.argv.includes('--built')) {
     assert.doesNotMatch(funding, /Buy me a coffee/i);
     assert.doesNotMatch(funding, /tax-deductible/i);
     assert.doesNotMatch(funding, /github\.com\/sponsors/);
-    assert.doesNotMatch(funding, /opencollective\.com/);
+    assert.doesNotMatch(funding, /Open Collective Europe/);
     assert.match(funding, /ko-fi\.com\/openexamhub/);
+    assert.match(funding, /https:\/\/opencollective\.com\/openexam-hub\/donate/);
+    assert.match(funding, /src="\/opencollective-donate-blue@2x\.png"/);
+    assert.match(funding, /width="298"/);
+    assert.match(funding, /src="\/ose-logo-gradient\.svg"/);
+    assert.match(funding, /alt="Open Source Europe"/);
+    assert.match(funding, /padding:16px/);
+    assert.match(funding, /https:\/\/www\.opensourceeurope\.org\//);
+    assert.match(funding, /Fiscally hosted by Open Source Europe/);
+    assert.match(funding, /fiscally hosted by Open Source Europe, a Belgian nonprofit/);
+    assert.ok(fs.existsSync(path.join(dist, 'ose-logo-gradient.svg')));
+    assert.ok(fs.existsSync(path.join(dist, 'opencollective-donate-blue@2x.png')));
     const home = read('index.html');
     assert.ok(home.includes(`href="${PAYPAL_URL}"`), 'homepage footer missing PayPal href');
     assert.match(home, /Fund this project/);
     assert.match(home, /Keep OpenExam Hub free for every learner/);
+    assert.match(home, /Fiscally hosted by Open Source Europe/);
+    assert.match(home, /https:\/\/www\.opensourceeurope\.org\//);
     assert.doesNotMatch(home, /github\.com\/sponsors/);
-    assert.doesNotMatch(home, /opencollective\.com/);
+    assert.doesNotMatch(home, /Open Collective Europe/);
   });
 
   test('homepage is prerendered with hero, exam guide links and FAQ, and keeps its head', () => {
