@@ -95,6 +95,14 @@ export const EXAM_PAGES = [
     title: 'DELE A1–C2: exam format by level and free official resources',
     description:
       'DELE Spanish diplomas from Instituto Cervantes: the papers and timings for each level from A1 to C2, how the diplomas are awarded, and the official exam information pages.'
+  },
+  {
+    slug: 'pegp',
+    label: 'Greek citizenship test',
+    tags: [],
+    title: 'Greek citizenship test (PEGP): papers, pass marks and the official application',
+    description:
+      'The Greek certificate of knowledge for naturalisation (PEGP), from the Ministry of the Interior: who needs it, the papers and pass marks, the fee lines the official pages actually print, and who is exempt.'
   }
 ];
 

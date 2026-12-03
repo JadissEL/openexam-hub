@@ -144,6 +144,7 @@ const CONTENT = {
   },
 
   'tcf-canada': () => {
+    // The long English prep page lives in src/seo/guides/tcf.js.
     const profile = officialProfile('TCF', { variant: 'canada' });
     return {
       h1: 'TCF Canada: format, timings and free official practice',
@@ -223,6 +224,7 @@ const CONTENT = {
   },
 
   ielts: () => ({
+    // The long English prep page lives in src/seo/guides/ielts.js.
     h1: 'IELTS: test format, band scores and free official practice tests',
     runBy: { name: 'IELTS (British Council, IDP and Cambridge University Press & Assessment)', url: IELTS_ACADEMIC },
     intro: [
@@ -270,6 +272,53 @@ const CONTENT = {
       { title: 'IELTS and the CEFR (IELTS.org)', url: 'https://ielts.org/organisations/ielts-for-organisations/compare-ielts/ielts-and-the-cefr' }
     ],
     related: ['toefl', 'celpip', 'tef-canada', 'tcf-canada']
+  }),
+
+  pegp: () => ({
+    h1: 'Greek citizenship test (PEGP): papers, pass marks and how to apply',
+    runBy: {
+      name: 'Greek Ministry of the Interior, General Secretariat for Citizenship',
+      url: 'https://mitos.gov.gr/index.php/%CE%94%CE%94:%CE%95%CE%BE%CE%B5%CF%84%CE%AC%CF%83%CE%B5%CE%B9%CF%82_%CE%B1%CF%80%CF%8C%CE%BA%CF%84%CE%B7%CF%83%CE%B7%CF%82_%CE%A0%CE%B9%CF%83%CF%84%CE%BF%CF%80%CE%BF%CE%B9%CE%B7%CF%84%CE%B9%CE%BA%CE%BF%CF%8D_%CE%95%CF%80%CE%AC%CF%81%CE%BA%CE%B5%CE%B9%CE%B1%CF%82_%CE%93%CE%BD%CF%8E%CF%83%CE%B5%CF%89%CE%BD_%CE%B3%CE%B9%CE%B1_%CE%A0%CE%BF%CE%BB%CE%B9%CF%84%CE%BF%CE%B3%CF%81%CE%AC%CF%86%CE%B7%CF%83%CE%B7'
+    },
+    intro: [
+      'PEGP is the certificate of knowledge for Greek naturalisation. The long English guide on this page is taken from the Ministry of the Interior’s procedure pages.',
+      'It is a pass-or-fail exam. It is not a CEFR language diploma.'
+    ],
+    facts: [
+      ['Run by', 'Ministry of the Interior, with the Ministry of Education'],
+      ['Used for', 'Naturalisation of foreign nationals of non-Greek origin, unless an exemption applies'],
+      ['Papers', 'Knowledge questions, written Greek, a listening extract, and speaking'],
+      ['Pass', '20 or more on knowledge, 40 or more on language, and 70 or more overall'],
+      ['Validity', 'The exam procedure page lists the certificate as valid indefinitely']
+    ],
+    format: {
+      sections: [
+        { name: 'Knowledge', duration: '—', items: '20', description: '4 geography, 4 culture, 6 history, 6 institutions of the polity. The procedure page does not give this paper a length in minutes.' },
+        { name: 'Written Greek', duration: '—', items: '18 + a short text', description: '18 questions and a short composition on reading and writing. No duration is stated.' },
+        { name: 'Break', duration: '15 min', items: '—', description: 'After the written paper.' },
+        { name: 'Listening', duration: '—', items: '10', description: 'One audio extract, then 10 comprehension questions. No duration is stated.' },
+        { name: 'Speaking', duration: '—', items: '3 activities', description: 'Candidates in pairs, in front of two examiners, marked immediately. No duration is stated.' }
+      ],
+      scoring: 'A pass needs 20 or more on the knowledge questions, 40 or more on the language, and 70 or more overall.',
+      notes: 'Usually twice a year, typically May and November. Entry is with a candidate card, from 7:00 to 8:00. The application page and the exam procedure page do not describe the fee in the same sentence. Read both.',
+      sourceUrl: 'https://mitos.gov.gr/index.php/%CE%94%CE%94:%CE%95%CE%BE%CE%B5%CF%84%CE%AC%CF%83%CE%B5%CE%B9%CF%82_%CE%B1%CF%80%CF%8C%CE%BA%CF%84%CE%B7%CF%83%CE%B7%CF%82_%CE%A0%CE%B9%CF%83%CF%84%CE%BF%CF%80%CE%BF%CE%B9%CE%B7%CF%84%CE%B9%CE%BA%CE%BF%CF%8D_%CE%95%CF%80%CE%AC%CF%81%CE%BA%CE%B5%CE%B9%CE%B1%CF%82_%CE%93%CE%BD%CF%8E%CF%83%CE%B5%CF%89%CE%BD_%CE%B3%CE%B9%CE%B1_%CE%A0%CE%BF%CE%BB%CE%B9%CF%84%CE%BF%CE%B3%CF%81%CE%AC%CF%86%CE%B7%CF%83%CE%B7'
+    },
+    examIds: [],
+    planner: { exam: 'PEGP', label: 'Greek citizenship test' },
+    faq: [
+      {
+        q: 'What is a pass on the PEGP exam?',
+        a: 'The Ministry of the Interior’s exam procedure says 20 or more on the knowledge questions, 40 or more on the language, and 70 or more overall.'
+      },
+      NOT_AFFILIATED('the Greek Ministry of the Interior or the Ministry of Education')
+    ],
+    sources: [
+      {
+        title: 'PEGP exam procedure (Ministry of the Interior, National Registry of Administrative Procedures)',
+        url: 'https://mitos.gov.gr/index.php/%CE%94%CE%94:%CE%95%CE%BE%CE%B5%CF%84%CE%AC%CF%83%CE%B5%CE%B9%CF%82_%CE%B1%CF%80%CF%8C%CE%BA%CF%84%CE%B7%CF%83%CE%B7%CF%82_%CE%A0%CE%B9%CF%83%CF%84%CE%BF%CF%80%CE%BF%CE%B9%CE%B7%CF%84%CE%B9%CE%BA%CE%BF%CF%8D_%CE%95%CF%80%CE%AC%CF%81%CE%BA%CE%B5%CE%B9%CE%B1%CF%82_%CE%93%CE%BD%CF%8E%CF%83%CE%B5%CF%89%CE%BD_%CE%B3%CE%B9%CE%B1_%CE%A0%CE%BF%CE%BB%CE%B9%CF%84%CE%BF%CE%B3%CF%81%CE%AC%CF%86%CE%B7%CF%83%CE%B7'
+      }
+    ],
+    related: []
   }),
 
   toefl: () => {
