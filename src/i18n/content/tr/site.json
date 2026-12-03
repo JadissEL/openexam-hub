@@ -1,0 +1,18 @@
+{
+  "exams": {
+    "sourceHash": "b53fd2a3b2cdd21d7d5dcb7902ac0a7254fb2e38a0301bf111a1bfb7efb7332a",
+    "strings": {
+      "headTitle": "Dil sınavı rehberleri: TEF Canada, TCF, IELTS, TOEFL, CELPIP, DELF, Goethe, DELE",
+      "headDescription": "Öğrenim, iş ve göç için başlıca dil sınavlarına ücretsiz rehberler: resmi biçimler ve süreler, puanların nasıl bildirildiği ve her sınav için ücretsiz resmi alıştırma malzemesi.",
+      "h1": "Dil sınavı rehberleri",
+      "eyebrow": "Sınav rehberleri"
+    }
+  },
+  "blog": {
+    "sourceHash": "62dbbbe4a59fb82ba27db438f3ba87f82a3c3fed6fa8792fe302c939a9cbb618",
+    "strings": {
+      "headTitle": "Blog · OpenExam Hub",
+      "headDescription": "Öğrenciler, profesyoneller ve göç başvuranları için dil sınavı rehberleri: ne için kullanıldıkları, kimlerin istediği ve hazırlığa ne zaman başlanacağı."
+    }
+  }
+}

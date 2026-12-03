@@ -15,7 +15,8 @@ export const LOCALES = {
   hi: { code: 'hi', htmlLang: 'hi', dir: 'ltr', name: 'Hindi', nativeName: 'हिन्दी', ogLocale: 'hi_IN', dateLocale: 'hi-IN' },
   bn: { code: 'bn', htmlLang: 'bn', dir: 'ltr', name: 'Bengali', nativeName: 'বাংলা', ogLocale: 'bn_BD', dateLocale: 'bn-BD' },
   ur: { code: 'ur', htmlLang: 'ur', dir: 'rtl', name: 'Urdu', nativeName: 'اردو', ogLocale: 'ur_PK', dateLocale: 'ur-PK', fontHref: '/fonts/rtl.css' },
-  id: { code: 'id', htmlLang: 'id', dir: 'ltr', name: 'Indonesian', nativeName: 'Bahasa Indonesia', ogLocale: 'id_ID', dateLocale: 'id-ID' }
+  id: { code: 'id', htmlLang: 'id', dir: 'ltr', name: 'Indonesian', nativeName: 'Bahasa Indonesia', ogLocale: 'id_ID', dateLocale: 'id-ID' },
+  tr: { code: 'tr', htmlLang: 'tr', dir: 'ltr', name: 'Turkish', nativeName: 'Türkçe', ogLocale: 'tr_TR', dateLocale: 'tr-TR' }
 };
 
 export const DEFAULT_LOCALE = 'en';
@@ -24,7 +25,7 @@ export const DEFAULT_LOCALE = 'en';
  * Locales prerendered and listed in the sitemap. Empty until each locale's catalog
  * is complete: a listed locale with a stale page is a failed build, not a partial site.
  */
-export const ENABLED_LOCALES = ['fr', 'ar', 'ur', 'vi', 'hi', 'bn', 'id'];
+export const ENABLED_LOCALES = ['fr', 'ar', 'ur', 'vi', 'hi', 'bn', 'id', 'tr'];
 
 export const LOCALE_CODES = Object.keys(LOCALES);
 

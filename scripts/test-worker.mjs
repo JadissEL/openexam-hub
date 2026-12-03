@@ -135,6 +135,12 @@ test('/fr/app 301-redirects to /app and keeps the query', async () => {
   assert.equal(res.headers.get('location'), 'https://openexamhub.org/app?exam=TEF_CANADA');
 });
 
+test('/tr/app 301-redirects to /app and keeps the query', async () => {
+  const res = await fetchPath('/tr/app?exam=IELTS');
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get('location'), 'https://openexamhub.org/app?exam=IELTS');
+});
+
 test('/ar/app/plan 301-redirects to /app/plan', async () => {
   const res = await fetchPath('/ar/app/plan');
   assert.equal(res.status, 301);

@@ -16,6 +16,7 @@
 import { sanitizeBeacon } from '../lib/analytics/hits.js';
 import { assetlinksJson } from '../lib/assetlinks.js';
 import { notFoundHtml } from '../lib/notFoundHtml.js';
+import { localePrefixPattern } from '../src/i18n/locales.js';
 
 const APEX = 'openexamhub.org';
 // Client-side routes without their own prerendered file: the dashboard's tab deep links (/app/plan, ...).
@@ -167,7 +168,7 @@ export default {
       }
     }
     // Locale copies of the study app are not translated. Send them to the English app.
-    const localeApp = pathname.match(/^\/(fr|ar|vi|hi|bn|ur|id)(\/app(?:\/.*)?)$/);
+    const localeApp = pathname.match(new RegExp(`^\\/(${localePrefixPattern()})(\\/app(?:\\/.*)?)$`));
     if (localeApp) {
       return Response.redirect(`https://${APEX}${localeApp[2]}${url.search}`, 301);
     }

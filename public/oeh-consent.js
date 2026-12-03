@@ -280,6 +280,14 @@
       more: 'Pemberitahuan privasi',
       accept: 'Terima',
       reject: 'Tolak'
+    },
+    tr: {
+      label: 'Çerez onayı',
+      title: 'OpenExam Hub’da çerezler',
+      body: 'Onayınızla, hangi sayfaların işe yaradığını görmek için Google Analytics ve Microsoft Clarity’yi (ısı haritaları ve oturum kayıtları) kullanırız; Google, çalışma panosuna reklam çerezleri koyabilir. Siz seçene kadar hiçbir şey yüklenmez; bunu istediğiniz zaman “Cookie settings”ten değiştirebilirsiniz.',
+      more: 'Gizlilik bildirimi',
+      accept: 'Kabul et',
+      reject: 'Reddet'
     }
   };
   function lang() {
