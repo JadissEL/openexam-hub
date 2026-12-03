@@ -876,7 +876,12 @@ if (process.argv.includes('--built')) {
     assert.match(about, /"@type":"VideoObject"/);
     assert.doesNotMatch(about, /<iframe/);
     const contact = read('contact/index.html');
+    assert.match(contact, /<form/);
+    assert.match(contact, /hello@openexamhub\.org/);
+    assert.match(contact, /support@openexamhub\.org/);
     assert.match(contact, /partners@openexamhub\.org/);
+    assert.match(contact, /legal@openexamhub\.org/);
+    assert.match(contact, /I use your message only to reply to you/);
     assert.match(contact, /github\.com\/JadissEL\/openexam-hub\/issues/);
     const post = read('blog/tef-canada-clb-nclc-express-entry/index.html');
     assert.match(post, /Jadiss EL ANTAKI/);

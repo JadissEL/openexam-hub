@@ -4,7 +4,8 @@ import { SiteHeader, SiteFooter } from './SiteChrome.jsx';
 import { BrowserFrame } from './frames.jsx';
 import { GithubMark } from './icons.jsx';
 import { ink, muted, eyebrow, h2, lead, pageFont } from './theme.js';
-import { APP_PATH, CONTACT_EMAIL, PARTNERS_EMAIL, REPO_URL } from './content.js';
+import { APP_PATH, CONTACT_EMAIL, LEGAL_EMAIL, PARTNERS_EMAIL, REPO_URL, SUPPORT_EMAIL } from './content.js';
+import ContactForm from './ContactForm.jsx';
 import { DONATION_LINKS, donationCopy, OPEN_COLLECTIVE_DONATE_URL, OPEN_SOURCE_EUROPE_URL } from '../donations.js';
 import { FundProjectButton } from '../FundProject.jsx';
 import { BooksPanel, usePublicBooks } from '../BooksPanel.jsx';
@@ -55,6 +56,7 @@ function HonestNote({ page }) {
 }
 
 function Story({ page }) {
+  const href = useHref();
   return (
     <section id="story" className="scroll-mt-6" aria-labelledby="story-title">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-24 grid lg:grid-cols-[1fr_1.6fr] gap-10 lg:gap-20">
@@ -75,7 +77,7 @@ function Story({ page }) {
               <p className={`${ink} font-semibold text-[17px]`}>Jadiss EL ANTAKI</p>
               <p className="text-[15px] text-[#6B635A]">
                 {withTokens(page.role, {
-                  write: <a className="underline underline-offset-4 hover:text-[#C2410C]" href={`mailto:${CONTACT_EMAIL}`}>{page.roleWrite}</a>
+                  write: <a className="underline underline-offset-4 hover:text-[#C2410C]" href={href('/contact')}>{page.roleWrite}</a>
                 })}
               </p>
             </div>
@@ -183,6 +185,7 @@ export function AboutPage() {
 
 export function FaqPage() {
   const faq = useUnit('landing:faq');
+  const href = useHref();
   return (
     <PageShell
       title={faq.title}
@@ -190,7 +193,7 @@ export function FaqPage() {
       intro={
         <>
           {faq.intro}{' '}
-          <a className="text-[#C2410C] underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>{faq.ask}</a>.
+          <a className="text-[#C2410C] underline underline-offset-4" href={href('/contact')}>{faq.ask}</a>.
         </>
       }
     >
@@ -332,26 +335,40 @@ export function FundingPage() {
   );
 }
 
+const MAILTO = [
+  CONTACT_EMAIL,
+  SUPPORT_EMAIL,
+  PARTNERS_EMAIL,
+  LEGAL_EMAIL
+];
+
 export function ContactPage() {
   const page = useUnit('landing:contact');
   return (
     <PageShell title={page.title} eyebrowText={page.eyebrow} intro={page.intro}>
-      <section className="mx-auto max-w-6xl px-5 sm:px-8 pb-24 grid gap-10 md:grid-cols-2">
-        <div>
-          <h2 className={h2}>{page.partnersTitle}</h2>
-          <p className={`mt-4 text-[18px] leading-[1.7] ${muted}`}>{page.partnersBody}</p>
-          <p className="mt-4 text-[18px]">
-            <a className="text-[#C2410C] underline underline-offset-4" href={`mailto:${PARTNERS_EMAIL}`}>{PARTNERS_EMAIL}</a>
-          </p>
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 pb-24">
+        <div className="max-w-2xl">
+          <ContactForm page={page} />
         </div>
-        <div>
-          <h2 className={h2}>{page.issuesTitle}</h2>
+        <section aria-labelledby="contact-mail-title" className="mt-16 max-w-2xl border-t border-[#E7E1D7] pt-10">
+          <h2 id="contact-mail-title" className={h2}>{page.fallbackTitle}</h2>
+          <p className={`mt-4 text-[18px] leading-[1.7] ${muted}`}>{page.fallbackBody}</p>
+          <ul className="mt-4 space-y-2 text-[18px]">
+            {MAILTO.map((address) => (
+              <li key={address}>
+                <a className="inline-flex min-h-11 items-center text-[#9A3412] underline underline-offset-4 break-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A3412]" href={`mailto:${address}`}>{address}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section aria-labelledby="contact-issues-title" className="mt-12 max-w-2xl">
+          <h2 id="contact-issues-title" className={`font-display ${ink} text-[28px] tracking-[-0.02em] font-medium`}>{page.issuesTitle}</h2>
           <p className={`mt-4 text-[18px] leading-[1.7] ${muted}`}>{page.issuesBody}</p>
           <p className="mt-4 text-[18px]">
-            <a className="text-[#C2410C] underline underline-offset-4" href={`${REPO_URL}/issues`}>{page.issuesLink}</a>
+            <a className="inline-flex min-h-11 items-center text-[#9A3412] underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A3412]" href={`${REPO_URL}/issues`}>{page.issuesLink}</a>
           </p>
-        </div>
-      </section>
+        </section>
+      </div>
     </PageShell>
   );
 }

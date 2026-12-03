@@ -185,5 +185,45 @@
       "groups[6].orgs[0].name": "Instituto Cervantes",
       "groups[6].orgs[0].note": "lembaga yang menerbitkan diploma DELE"
     }
+  },
+  "contact": {
+    "sourceHash": "1bc58b65071e93bc867c4fae97ace7468918ce686b2a0c39348a80c248cf8026",
+    "strings": {
+      "headTitle": "Hubungi OpenExam Hub",
+      "headDescription": "Formulir untuk menulis kepada Jadiss di OpenExam Hub, plus alamat hello, support, partners, dan legal. Perencana belajar yang independen. Ia tidak mendaftarkan peserta dan tidak memberi hasil.",
+      "title": "Kontak",
+      "eyebrow": "Tulis kepada saya",
+      "intro": "Saya membaca catatan ini sendiri. OpenExam Hub tidak mendaftarkan peserta dan tidak memberi hasil. Pakai formulir ini, atau alamat di bawahnya jika Anda lebih suka menulis dari surat Anda sendiri.",
+      "formTitle": "Kirim pesan",
+      "formLead": "Katakan apa yang Anda butuhkan. Alamat halaman membantu jika ada yang tampak salah di situs.",
+      "nameLabel": "Nama Anda",
+      "emailLabel": "Email Anda",
+      "topicLabel": "Ini tentang apa?",
+      "topicPlaceholder": "Pilih satu",
+      "topicGeneral": "Catatan umum",
+      "topicSupport": "Bantuan dengan rencana",
+      "topicPartnership": "Sebuah kemitraan",
+      "topicLegal": "Soal hukum",
+      "messageLabel": "Pesan",
+      "submit": "Kirim pesan",
+      "sending": "Mengirim…",
+      "successTitle": "Sudah sampai. Terima kasih.",
+      "successBody": "Pesan Anda ada pada saya. Saya akan membalas email yang Anda tulis di atas.",
+      "errorSend": "Itu belum terkirim. Coba lagi, atau pakai salah satu alamat di bawah.",
+      "errorName": "Tuliskan nama Anda.",
+      "errorEmail": "Email itu belum tampak benar.",
+      "errorTopic": "Pilih sebuah topik.",
+      "errorMessage": "Tuliskan pesan yang singkat.",
+      "errorTurnstile": "Konfirmasi bahwa Anda seorang manusia, lalu kirim lagi.",
+      "errorRate": "Terlalu banyak catatan dalam waktu singkat. Tunggu sebentar, lalu coba lagi, atau pakai alamat di bawah.",
+      "privacy": "Saya memakai pesan Anda hanya untuk membalas. Saya tidak memasukkan Anda ke daftar kiriman.",
+      "humanCheck": "Konfirmasi bahwa Anda manusia",
+      "noscript": "Formulir ini perlu JavaScript. Alamat di bawah tetap berjalan tanpanya.",
+      "fallbackTitle": "Atau tulis dari surat Anda",
+      "fallbackBody": "Jika formulir tidak jalan, alamat-alamat ini tetap sampai kepada saya. Katakan siapa Anda dan apa yang Anda butuhkan.",
+      "issuesTitle": "Koreksi dan kekutu",
+      "issuesBody": "Tanggal yang salah, tautan resmi yang rusak, atau kekutu di perencana juga bisa masuk daftar publik. Cantumkan alamat halaman dan apa yang Anda harapkan.",
+      "issuesLink": "Buka isu di GitHub"
+    }
   }
 }

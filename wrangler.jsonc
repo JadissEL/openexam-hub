@@ -21,6 +21,21 @@
     // The Vercel deployment that still runs the Node API functions and the cron jobs.
     "API_ORIGIN": "https://openexam-hub.vercel.app"
   },
+  // Free Email Routing: send only to the verified destination hello@ already forwards to.
+  // TURNSTILE_SECRET is a Worker secret and is not stored in this file.
+  "send_email": [
+    {
+      "name": "CONTACT_EMAIL",
+      "destination_address": "elantaki.dijadiss@gmail.com"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "CONTACT_RATE_LIMIT",
+      "namespace_id": "2062",
+      "simple": { "limit": 5, "period": 60 }
+    }
+  ],
   // Production: the Worker is the origin on the apex (custom domain). www is not a Worker
   // domain — it is a proxied originless DNS record plus a zone Redirect Rule to the apex
   // (see DEPLOY.md "Cloudflare Workers").

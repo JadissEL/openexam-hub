@@ -134,7 +134,7 @@ export const PAGE_META = {
   '/contact': {
     title: 'Contact OpenExam Hub',
     description:
-      'Write to OpenExam Hub at partners@openexamhub.org, or open an issue on the public GitHub repository. Independent study planner, not an exam body.'
+      'A form to write to Jadiss at OpenExam Hub, plus the hello, support, partners and legal addresses. Independent study planner. It does not register candidates or award results.'
   },
   '/study-plans': {
     title: 'Study plans · OpenExam Hub',

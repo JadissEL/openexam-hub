@@ -185,5 +185,45 @@
       "groups[6].orgs[0].name": "Instituto Cervantes",
       "groups[6].orgs[0].note": "đơn vị cấp văn bằng DELE"
     }
+  },
+  "contact": {
+    "sourceHash": "1bc58b65071e93bc867c4fae97ace7468918ce686b2a0c39348a80c248cf8026",
+    "strings": {
+      "headTitle": "Liên hệ OpenExam Hub",
+      "headDescription": "Một biểu mẫu để viết cho Jadiss tại OpenExam Hub, cùng các địa chỉ hello, support, partners và legal. Công cụ lập kế hoạch học độc lập. Nó không đăng ký thí sinh và không cấp kết quả.",
+      "title": "Liên hệ",
+      "eyebrow": "Viết cho tôi",
+      "intro": "Tôi tự đọc những lời nhắn này. OpenExam Hub không đăng ký thí sinh và không cấp kết quả. Hãy dùng biểu mẫu, hoặc các địa chỉ bên dưới nếu bạn muốn viết từ hộp thư của mình.",
+      "formTitle": "Gửi một lời nhắn",
+      "formLead": "Hãy nói cho tôi biết bạn cần gì. Địa chỉ trang giúp ích nếu có chỗ nào trên trang trông không đúng.",
+      "nameLabel": "Tên của bạn",
+      "emailLabel": "Email của bạn",
+      "topicLabel": "Việc này là về gì?",
+      "topicPlaceholder": "Chọn một mục",
+      "topicGeneral": "Một lời nhắn chung",
+      "topicSupport": "Trợ giúp với kế hoạch",
+      "topicPartnership": "Một mối hợp tác",
+      "topicLegal": "Việc pháp lý",
+      "messageLabel": "Lời nhắn",
+      "submit": "Gửi lời nhắn",
+      "sending": "Đang gửi…",
+      "successTitle": "Tôi đã nhận. Cảm ơn bạn.",
+      "successBody": "Lời nhắn của bạn đang ở chỗ tôi. Tôi sẽ trả lời email bạn đã viết ở trên.",
+      "errorSend": "Lần gửi này chưa đi. Hãy thử lại, hoặc dùng một trong các địa chỉ bên dưới.",
+      "errorName": "Hãy thêm tên của bạn.",
+      "errorEmail": "Email đó trông chưa đúng.",
+      "errorTopic": "Hãy chọn một chủ đề.",
+      "errorMessage": "Hãy viết một lời nhắn ngắn.",
+      "errorTurnstile": "Hãy xác nhận bạn là người, rồi gửi lại.",
+      "errorRate": "Hơi nhiều lời nhắn trong một lúc. Hãy đợi một chút rồi thử lại, hoặc dùng các địa chỉ bên dưới.",
+      "privacy": "Tôi chỉ dùng lời nhắn của bạn để trả lời. Tôi không thêm bạn vào danh sách gửi thư.",
+      "humanCheck": "Xác nhận bạn là người",
+      "noscript": "Biểu mẫu này cần JavaScript. Các địa chỉ bên dưới vẫn dùng được khi không có nó.",
+      "fallbackTitle": "Hoặc viết từ hộp thư của bạn",
+      "fallbackBody": "Nếu biểu mẫu không chạy, các địa chỉ này vẫn tới được tôi. Hãy nói bạn là ai và bạn cần gì.",
+      "issuesTitle": "Sửa chữa và lỗi",
+      "issuesBody": "Ngày sai, liên kết chính thức bị hỏng, hoặc lỗi trong công cụ lập kế hoạch cũng có thể vào danh sách công khai. Hãy ghi địa chỉ trang và điều bạn mong thấy.",
+      "issuesLink": "Mở một vấn đề trên GitHub"
+    }
   }
 }

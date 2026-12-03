@@ -185,5 +185,45 @@
       "groups[6].orgs[0].name": "Instituto Cervantes",
       "groups[6].orgs[0].note": "DELE diplomalarını veren kuruluş"
     }
+  },
+  "contact": {
+    "sourceHash": "1bc58b65071e93bc867c4fae97ace7468918ce686b2a0c39348a80c248cf8026",
+    "strings": {
+      "headTitle": "OpenExam Hub ile iletişim",
+      "headDescription": "Jadiss’e OpenExam Hub üzerinden yazmak için bir form, ayrıca hello, support, partners ve legal adresleri. Bağımsız bir çalışma planı. Aday kaydetmez ve sonuç vermez.",
+      "title": "İletişim",
+      "eyebrow": "Bana yazın",
+      "intro": "Bu notları kendim okurum. OpenExam Hub aday kaydetmez ve sonuç vermez. Formu kullanın, ya da kendi postanızdan yazmak isterseniz altındaki adresleri.",
+      "formTitle": "Bir mesaj gönderin",
+      "formLead": "Neye ihtiyacınız olduğunu söyleyin. Sitede bir şey yanlış görünüyorsa sayfa adresi işe yarar.",
+      "nameLabel": "Adınız",
+      "emailLabel": "E-postanız",
+      "topicLabel": "Bu ne hakkında?",
+      "topicPlaceholder": "Birini seçin",
+      "topicGeneral": "Genel bir not",
+      "topicSupport": "Planlayıcı için yardım",
+      "topicPartnership": "Bir ortaklık",
+      "topicLegal": "Hukuki bir konu",
+      "messageLabel": "Mesaj",
+      "submit": "Mesajı gönder",
+      "sending": "Gönderiliyor…",
+      "successTitle": "Ulaştı. Teşekkürler.",
+      "successBody": "Mesajınız bende. Yukarıya yazdığınız e-postaya yanıt vereceğim.",
+      "errorSend": "Bu gitmedi. Yeniden deneyin ya da aşağıdaki adreslerden birini kullanın.",
+      "errorName": "Lütfen adınızı yazın.",
+      "errorEmail": "Bu e-posta doğru görünmüyor.",
+      "errorTopic": "Lütfen bir konu seçin.",
+      "errorMessage": "Lütfen kısa bir mesaj yazın.",
+      "errorTurnstile": "Lütfen bir kişi olduğunuzu doğrulayın, sonra yeniden gönderin.",
+      "errorRate": "Kısa sürede çok not var. Biraz bekleyin, sonra yeniden deneyin ya da aşağıdaki adresleri kullanın.",
+      "privacy": "Mesajınızı yalnızca size yanıt vermek için kullanırım. Sizi bir listeye eklemem.",
+      "humanCheck": "Bir kişi olduğunuzu doğrulayın",
+      "noscript": "Bu form JavaScript ister. Aşağıdaki adresler onsuz da çalışır.",
+      "fallbackTitle": "Ya da kendi postanızdan yazın",
+      "fallbackBody": "Form çalışmazsa bu adresler yine bana ulaşır. Kim olduğunuzu ve neye ihtiyacınız olduğunu söyleyin.",
+      "issuesTitle": "Düzeltmeler ve hatalar",
+      "issuesBody": "Yanlış bir tarih, bozuk bir resmî bağlantı ya da planlayıcıdaki bir hata herkese açık listeye de gidebilir. Sayfa adresini ve ne görmeyi beklediğinizi yazın.",
+      "issuesLink": "GitHub’da bir konu açın"
+    }
   }
 }
