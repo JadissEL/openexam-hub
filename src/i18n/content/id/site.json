@@ -1,0 +1,18 @@
+{
+  "exams": {
+    "sourceHash": "b53fd2a3b2cdd21d7d5dcb7902ac0a7254fb2e38a0301bf111a1bfb7efb7332a",
+    "strings": {
+      "headTitle": "Panduan ujian bahasa: TEF Canada, TCF, IELTS, TOEFL, CELPIP, DELF, Goethe, DELE",
+      "headDescription": "Panduan gratis untuk ujian bahasa utama bagi studi, kerja, dan imigrasi: format dan durasi resmi, cara skor dilaporkan, serta materi latihan resmi yang gratis untuk setiap ujian.",
+      "h1": "Panduan ujian bahasa",
+      "eyebrow": "Panduan ujian"
+    }
+  },
+  "blog": {
+    "sourceHash": "62dbbbe4a59fb82ba27db438f3ba87f82a3c3fed6fa8792fe302c939a9cbb618",
+    "strings": {
+      "headTitle": "Blog · OpenExam Hub",
+      "headDescription": "Panduan ujian bahasa untuk pelajar, profesional, dan pemohon imigrasi: untuk apa ujian itu dipakai, siapa yang memintanya, dan kapan mulai bersiap."
+    }
+  }
+}
