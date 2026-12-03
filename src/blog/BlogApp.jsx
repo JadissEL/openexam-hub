@@ -345,14 +345,14 @@ export function BlogPost({ post, posts = [] }) {
     <PageShell title={post.title}>
       <article className="mx-auto max-w-6xl px-5 sm:px-8 pt-10 sm:pt-16 pb-24">
         <nav aria-label={t('nav.breadcrumb')} className="text-[14px]">
-          <a href={href('/')} className="text-[#C2410C] underline underline-offset-4">{t('crumb.home')}</a>
+          <a href={href('/')} className="inline-flex items-center min-h-11 text-[#C2410C] underline underline-offset-4">{t('crumb.home')}</a>
           <span className="text-[#6B635A]"> / </span>
-          <a href={href('/blog')} className="text-[#C2410C] underline underline-offset-4">{t('crumb.blog')}</a>
+          <a href={href('/blog')} className="inline-flex items-center min-h-11 text-[#C2410C] underline underline-offset-4">{t('crumb.blog')}</a>
           <span className="text-[#6B635A]"> / </span>
           {post.exams.map((id, i) => (
             <React.Fragment key={id}>
               {i > 0 ? <span className="text-[#6B635A]">, </span> : null}
-              <a href={href(`/blog/tag/${id}`)} className="text-[#C2410C] underline underline-offset-4">{examLabel(id)}</a>
+              <a href={href(`/blog/tag/${id}`)} className="inline-flex items-center min-h-11 text-[#C2410C] underline underline-offset-4">{examLabel(id)}</a>
             </React.Fragment>
           ))}
         </nav>

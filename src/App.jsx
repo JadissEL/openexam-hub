@@ -80,7 +80,7 @@ import { DONATION_LINKS, DONATION_PLATFORMS, donationCopy } from './donations.js
 import { FundProjectButton } from './FundProject.jsx';
 import { FIVE_YEAR_GOAL_EUR, FUNDING_PROMISE } from './funding.js';
 import { BooksPanel } from './BooksPanel.jsx';
-import { PICKER_EXAMS, DEFAULT_PICKER_EXAM, examLabel, pickerExam, normalizeVariant, defaultVariant, parsePlannerQuery, parsePlannerDays, parsePlannerVariant, IELTS_BANDS, ieltsBandLevel } from '../lib/exams.js';
+import { PICKER_EXAMS, DEFAULT_PICKER_EXAM, examLabel, pickerExam, normalizeVariant, defaultVariant, parsePlannerQuery, parsePlannerDays, parsePlannerVariant, isPlannerDeepLink, IELTS_BANDS, ieltsBandLevel } from '../lib/exams.js';
 import StudyToday from './StudyToday.jsx';
 import DashboardAd from './DashboardAd.jsx';
 import { canShowDashboardAd } from './adPolicy.js';
@@ -821,6 +821,11 @@ function Dashboard({ initialUser }) {
   // IELTS target band (e.g. '6.5'); null = not picked yet. The plan uses the mapped CEFR level.
   const [selectedBand, setSelectedBand] = useState(() => parsePlannerQuery(typeof window !== 'undefined' ? window.location.search : '').band || null);
   const [daysUntilExam, setDaysUntilExam] = useState(() => parsePlannerDays(typeof window !== 'undefined' ? window.location.search : '') || 30);
+  useEffect(() => {
+    if (typeof window === 'undefined' || !isPlannerDeepLink(window.location.search)) return;
+    const el = document.getElementById('oe-builder');
+    if (el) el.scrollIntoView({ block: 'start', behavior: 'auto' });
+  }, []);
   const [publicStats, setPublicStats] = useState(null);
   const [publicUsage, setPublicUsage] = useState(null);
   const [publicUsageTotal, setPublicUsageTotal] = useState(null);
@@ -1923,6 +1928,7 @@ Never include pirated PDFs, paywalled courses, or third-party blogs. Output stri
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 lg:pt-8 pb-32 sm:pb-12">
+        <h1 className="sr-only">{NAV_TABS.find((tab) => isNavActive(tab.id))?.label || 'OpenExam Hub'}</h1>
         {isRegisteredUser(firebaseUser) && <VerifyEmailBanner user={firebaseUser} />}
         {/* HOME HERO: greeting over the orange → pink glow, with real stats only */}
         {activeTab === 'generator' && (
@@ -1940,9 +1946,9 @@ Never include pirated PDFs, paywalled courses, or third-party blogs. Output stri
                   <StatusDot tone="green" />
                   100% free · no paywalls
                 </span>
-                <h1 id="oe-greeting" className="mt-4 text-[32px] sm:text-4xl lg:text-5xl font-bold leading-[1.05] [text-shadow:0_1px_12px_rgba(0,0,0,0.12)]">
+                <h2 id="oe-greeting" className="mt-4 text-[32px] sm:text-4xl lg:text-5xl font-bold leading-[1.05] [text-shadow:0_1px_12px_rgba(0,0,0,0.12)]">
                   {greetingName ? `Welcome back, ${greetingName}` : 'Welcome'}
-                </h1>
+                </h2>
                 <p className="mt-2 text-base sm:text-lg font-medium text-white [text-shadow:0_1px_8px_rgba(0,0,0,0.18)]">
                   Let's plan your exam prep.
                 </p>
@@ -1973,7 +1979,7 @@ Never include pirated PDFs, paywalled courses, or third-party blogs. Output stri
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
                     <p className={THEME.label}>Transparency</p>
-                    <h1 className="text-xl sm:text-2xl font-bold mt-1">How OpenExam Hub is funded</h1>
+                    <h2 className="text-xl sm:text-2xl font-bold mt-1">How OpenExam Hub is funded</h2>
                     <p className="text-sm text-neutral-500 mt-1">{FUNDING_PROMISE}</p>
                   </div>
                   <FundProjectButton className="w-full md:w-auto shrink-0" />
@@ -2982,8 +2988,8 @@ Never include pirated PDFs, paywalled courses, or third-party blogs. Output stri
                     </div>
                   </section>
                 ) : (
-                  <section className={`${THEME.card} p-5 sm:p-6 text-center`}>
-                    <p className={THEME.label}>Continue your plan</p>
+                  <section aria-labelledby="oe-continue-empty" className={`${THEME.card} p-5 sm:p-6 text-center`}>
+                    <p id="oe-continue-empty" className={THEME.label}>Continue your plan</p>
                     <p className="mt-3 text-sm text-neutral-600">You don't have a plan yet.</p>
                     <button
                       type="button"
@@ -2995,9 +3001,9 @@ Never include pirated PDFs, paywalled courses, or third-party blogs. Output stri
                   </section>
                 )}
 
-                <section className={`${THEME.card} p-5 sm:p-6 hidden lg:block`}>
+                <section aria-labelledby="oe-keep-free" className={`${THEME.card} p-5 sm:p-6 hidden lg:block`}>
                   <div className="flex items-center justify-between gap-2">
-                    <p className={THEME.label}>Keep it free</p>
+                    <p id="oe-keep-free" className={THEME.label}>Keep it free</p>
                     <span className={THEME.chip}>
                       <StatusDot tone={adsOffAtGoal ? 'green' : 'orange'} />
                       {adsOffAtGoal ? 'Ads off' : 'Ads not live yet'}

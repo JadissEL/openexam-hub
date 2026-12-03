@@ -187,6 +187,7 @@ const ENGLISH_UI = [
   'aria-label="Breadcrumb"',
   'aria-label="Filter by exam"',
   'aria-label="Articles"',
+  'helps people with immigration procedures',
   'Turn this into a ',
   'Turn this into an ',
   'plans are coming soon',
@@ -205,7 +206,8 @@ const CHROME_KEYS = [
   'exam.ctaRelatedBody', 'exam.ctaNoneBody',
   'exam.ctaWrittenTitle', 'exam.ctaWrittenBody', 'exam.ctaOfficialTitle', 'exam.ctaOfficialBody',
   'demo.watch', 'demo.play', 'demo.name', 'demo.description',
-  'funding.hostedBy', 'funding.collectiveBody', 'funding.collectiveDonate'
+  'funding.hostedBy', 'funding.collectiveBody', 'funding.collectiveDonate',
+  'author.bio'
 ];
 
 test('public components do not hardcode English locale chrome', () => {

@@ -560,6 +560,44 @@ export const PLAN_PAGES = [
 PLAN_PAGES.push(...extraPlans());
 for (const plan of PLAN_PAGES) applyPlanExtras(plan);
 
+/**
+ * Planner deep link for a static study plan. Kept off the translated content unit so a new
+ * field cannot stale the locale overlays. NCLC 7 maps to the planner's B2, IELTS 6.5 is the
+ * band the planner already accepts, and 8 weeks is the 60-day option. `from=study-plan`
+ * is how /app knows to open plan creation directly.
+ */
+const GUIDE_PLANNER = {
+  'tef-canada': { exam: 'TEF_CANADA' },
+  'tcf-canada': { exam: 'TCF_CANADA' },
+  tcf: { exam: 'TCF', variant: 'tout_public' },
+  ielts: { exam: 'IELTS' },
+  goethe: { exam: 'GOETHE' }
+};
+
+export function planAppPath(plan) {
+  const spec = GUIDE_PLANNER[plan.guide];
+  if (!spec) return '/app';
+  const params = new URLSearchParams();
+  params.set('exam', spec.exam);
+  if (spec.variant) params.set('variant', spec.variant);
+  const levelText = `${plan.level || ''}`;
+  const cefr = levelText.match(/\b(A1|A2|B1|B2|C1|C2)\b/);
+  const band = levelText.match(/\b(\d(?:\.\d)?)\b/);
+  if (spec.exam === 'IELTS' && band) {
+    params.set('band', band[1].includes('.') ? band[1] : Number(band[1]).toFixed(1));
+  } else if (cefr) {
+    params.set('level', cefr[1]);
+  } else if (/NCLC\s*7|CLB\s*7/i.test(levelText)) {
+    params.set('level', 'B2');
+  }
+  const days = /8\s*week/i.test(plan.duration || '') ? 60 : /\b30\b/.test(plan.duration || '') ? 30 : null;
+  const ready = days && (spec.exam === 'IELTS' ? params.get('band') : params.get('level'));
+  if (!ready) return `/app?${params.toString()}`;
+  params.set('days', String(days));
+  params.set('from', 'study-plan');
+  return `/app?${params.toString()}`;
+}
+
 export function planPath(p) {
   return `/exams/${p.guide}/${p.slug}`;
 }

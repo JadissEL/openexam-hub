@@ -42,49 +42,97 @@ function PageShell({ title, eyebrowText, intro, children }) {
   );
 }
 
-function HonestNote({ page }) {
+function ProseSection({ id, eyebrowText, title, children }) {
   return (
-    <section aria-label={page.todayLabel} className="border-y border-[#E7E1D7]">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-10 sm:py-12 grid md:grid-cols-[auto_1fr] gap-4 md:gap-12 items-baseline">
-        <p className={eyebrow}>{page.todayEyebrow}</p>
-        <p className={`font-display ${ink} text-[22px] sm:text-[26px] leading-[1.4] tracking-[-0.01em]`}>
-          {page.today}
-        </p>
+    <section id={id} className="scroll-mt-6" aria-labelledby={`${id}-title`}>
+      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-20 grid lg:grid-cols-[1fr_1.6fr] gap-8 lg:gap-20">
+        <div>
+          <p className={eyebrow}>{eyebrowText}</p>
+          <h2 id={`${id}-title`} className={`mt-4 ${h2}`}>{title}</h2>
+        </div>
+        <div className={`space-y-6 text-[18px] sm:text-[20px] leading-[1.75] ${muted}`}>
+          {children}
+        </div>
       </div>
     </section>
   );
 }
 
 function Story({ page }) {
+  return (
+    <ProseSection id="story" eyebrowText={page.whyEyebrow} title={page.whyTitle}>
+      <p className={`${ink} first-letter:font-display first-letter:text-[64px] first-letter:leading-[0.8] first-letter:float-left first-letter:me-3 first-letter:mt-1.5 first-letter:text-[#C2410C]`}>
+        {page.p1}
+      </p>
+      <p>{page.p2}</p>
+      <p>{page.p3}</p>
+    </ProseSection>
+  );
+}
+
+function Watch({ page }) {
+  return (
+    <ProseSection id="watch" eyebrowText={page.watchEyebrow} title={page.watchTitle}>
+      <p className={ink}>{page.watchBody}</p>
+    </ProseSection>
+  );
+}
+
+function Who({ page }) {
+  return (
+    <ProseSection id="who" eyebrowText={page.whoEyebrow} title={page.whoTitle}>
+      <p className={ink}>{page.whoBody}</p>
+    </ProseSection>
+  );
+}
+
+function Helpers({ page }) {
   const href = useHref();
   return (
-    <section id="story" className="scroll-mt-6" aria-labelledby="story-title">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-24 grid lg:grid-cols-[1fr_1.6fr] gap-10 lg:gap-20">
-        <div>
-          <p className={eyebrow}>{page.whoEyebrow}</p>
-          <h2 id="story-title" className={`mt-4 ${h2}`}>{page.whoTitle}</h2>
-        </div>
-        <div className={`space-y-6 text-[18px] sm:text-[20px] leading-[1.75] ${muted}`}>
-          <p className={`${ink} first-letter:font-display first-letter:text-[64px] first-letter:leading-[0.8] first-letter:float-left first-letter:me-3 first-letter:mt-1.5 first-letter:text-[#C2410C]`}>
-            {page.p1}
+    <ProseSection id="helpers" eyebrowText={page.helpersEyebrow} title={page.helpersTitle}>
+      <p className={ink}>
+        {withTokens(page.helpersBody, {
+          guides: <a href={href('/exams')} className="text-[#C2410C] underline underline-offset-4">{page.helpersGuides}</a>,
+          plan: <a href={href(APP_PATH)} className="text-[#C2410C] underline underline-offset-4">{page.helpersPlan}</a>
+        })}
+      </p>
+    </ProseSection>
+  );
+}
+
+function WhyNotAi({ page }) {
+  return (
+    <ProseSection id="chatbot" eyebrowText={page.aiEyebrow} title={page.aiTitle}>
+      <p className={ink}>{page.ai1}</p>
+      <p>{page.ai2}</p>
+      <p>{page.ai3}</p>
+    </ProseSection>
+  );
+}
+
+function WhatItIsnt({ page }) {
+  return (
+    <ProseSection id="isnt" eyebrowText={page.isntEyebrow} title={page.isntTitle}>
+      <p className={ink}>{page.isntBody}</p>
+    </ProseSection>
+  );
+}
+
+function ContactBlock({ page }) {
+  return (
+    <ProseSection id="contact" eyebrowText={page.contactEyebrow} title={page.contactTitle}>
+      <div className="flex items-center gap-4">
+        <span aria-hidden="true" className="w-12 h-12 rounded-full bg-[#1A1714] text-white font-display text-lg flex items-center justify-center">J</span>
+        <div className="leading-tight">
+          <p className={`${ink} font-semibold text-[17px]`}>Jadiss EL ANTAKI</p>
+          <p className="text-[15px] text-[#3A342E]">
+            {withTokens(page.role, {
+              write: <a className="underline underline-offset-4 hover:text-[#C2410C]" href={`mailto:${CONTACT_EMAIL}`}>{page.roleWrite}</a>
+            })}
           </p>
-          <p>{page.p2}</p>
-          <p>{page.p3}</p>
-          {page.founder ? <p>{page.founder}</p> : null}
-          <div className="pt-4 flex items-center gap-4">
-            <span aria-hidden="true" className="w-12 h-12 rounded-full bg-[#1A1714] text-white font-display text-lg flex items-center justify-center">J</span>
-            <div className="leading-tight">
-              <p className={`${ink} font-semibold text-[17px]`}>Jadiss EL ANTAKI</p>
-              <p className="text-[15px] text-[#6B635A]">
-                {withTokens(page.role, {
-                  write: <a className="underline underline-offset-4 hover:text-[#C2410C]" href={href('/contact')}>{page.roleWrite}</a>
-                })}
-              </p>
-            </div>
-          </div>
         </div>
       </div>
-    </section>
+    </ProseSection>
   );
 }
 
@@ -169,15 +217,20 @@ export function AboutPage() {
       eyebrowText={page.eyebrow}
       intro={page.intro}
     >
-      <HonestNote page={page} />
       <Story page={page} />
+      <Watch page={page} />
+      <Who page={page} />
+      <Helpers page={page} />
       <section aria-label={t('demo.name')} className="border-t border-[#E7E1D7]">
         <div className="mx-auto max-w-3xl px-5 sm:px-8 py-16 sm:py-20">
           <YoutubeDemo />
         </div>
       </section>
       <ProductPeek page={page} />
+      <WhyNotAi page={page} />
+      <WhatItIsnt page={page} />
       <OpenSource page={page} />
+      <ContactBlock page={page} />
       <MoreToRead page={page} />
     </PageShell>
   );

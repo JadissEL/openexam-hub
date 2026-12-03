@@ -164,6 +164,15 @@ export async function prerenderPages(distDir, template, args) {
     if (locale !== 'en' && !isPagePublished(locale, p)) continue;
     const jsonLd = [crumbs([{ name: homeName, path: '/' }, { name: translate(locale, INFO_CRUMB[p]), path: p }])];
     if (p === '/faq') jsonLd.push(faqPageJsonLd(locUnit('landing:faq').items));
+    if (p === '/about') {
+      jsonLd.push({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: 'Jadiss EL ANTAKI',
+        url: `${SITE_ORIGIN}/about`,
+        sameAs: ['https://github.com/JadissEL']
+      });
+    }
     const withBooks = p === '/funding' && books;
     if (withBooks) globalThis.__OEH_BOOKS__ = books;
     let html;

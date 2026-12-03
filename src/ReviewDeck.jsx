@@ -6,7 +6,7 @@ import { examLabel } from '../lib/exams.js';
 
 const STUDY = ['listening', 'reading', 'writing', 'speaking', 'grammar', 'vocabulary'];
 const UI = {
-  label: 'text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500',
+  label: 'text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-800',
   primaryBtn: 'inline-flex items-center justify-center gap-2 rounded-full bg-[#111111] hover:bg-neutral-800 text-white font-semibold transition',
   ghostBtn: 'inline-flex items-center justify-center gap-2 rounded-full border border-black/10 bg-white hover:bg-neutral-50 text-neutral-800 font-semibold transition'
 };
@@ -96,13 +96,13 @@ export default function ReviewDeck({ exam, cards, onGrade, onReset }) {
       {!card ? (
         <div className="p-6 rounded-3xl bg-[#FAFAF8] border border-black/5 text-center">
           <p className="font-semibold text-neutral-900">{cards.length ? 'All caught up' : 'Your deck is empty'}</p>
-          <p className="mt-1 text-sm text-neutral-500">
+          <p className="mt-1 text-sm text-neutral-700">
             {cards.length ? (sessionDone ? `You reviewed ${sessionDone} card(s). Come back later for the next ones.` : 'Nothing is due right now.') : 'Use "Save to review deck" on any practice item.'}
           </p>
         </div>
       ) : (
         <div className="rounded-2xl border border-black/5 bg-[#FAFAF8] p-4 sm:p-5">
-          <p className="text-[11px] text-neutral-500 font-semibold uppercase tracking-[0.06em]">
+          <p className="text-[11px] text-neutral-800 font-semibold uppercase tracking-[0.06em]">
             {card.state === 'new' ? 'New card' : card.state === 'relearning' || card.state === 'learning' ? 'Relearning' : 'Review'}
             {card.skill ? ` · ${card.skill}` : ''}
           </p>
@@ -110,12 +110,12 @@ export default function ReviewDeck({ exam, cards, onGrade, onReset }) {
           {revealed ? (
             <>
               <div className="mt-3 p-3 rounded-xl bg-white border border-black/5 text-sm text-neutral-700 whitespace-pre-line">{card.back || '—'}</div>
-              <p className="mt-4 text-xs text-neutral-500">How well did you remember it?</p>
+              <p className="mt-4 text-xs text-neutral-700">How well did you remember it?</p>
               <div className="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {GRADE_UI.map((g) => (
                   <button key={g.key} type="button" onClick={() => grade(g.key)} className={`min-h-[52px] rounded-2xl border px-3 py-2 text-sm font-semibold transition flex flex-col items-center justify-center ${g.cls}`}>
                     {g.label}
-                    <span className="text-[11px] font-medium opacity-80">{fmtInterval(preview[g.key])}</span>
+                    <span className="text-[11px] font-medium">{fmtInterval(preview[g.key])}</span>
                   </button>
                 ))}
               </div>

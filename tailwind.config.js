@@ -10,7 +10,7 @@ export default {
       },
       fontFamily: {
         // Editorial serif for the marketing pages only (the app keeps Inter).
-        display: ['Fraunces', 'Georgia', 'Cambria', 'Times New Roman', 'serif']
+        display: ['Fraunces', 'Fraunces Fallback', 'Georgia', 'Cambria', 'Times New Roman', 'serif']
       }
     }
   },

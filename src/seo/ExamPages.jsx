@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SiteHeader, SiteFooter } from '../landing/SiteChrome.jsx';
 import { ink, muted, eyebrow, lead, pageFont } from '../landing/theme.js';
 import { EXAM_PAGES, indefiniteArticle } from './site.js';
-import { PLAN_PAGES, planPage, planPath, plansForGuide } from './planPages.js';
+import { PLAN_PAGES, planAppPath, planPage, planPath, plansForGuide } from './planPages.js';
 import { toolPathForGuide } from '../tools/clbContent.js';
 import { useHref, useLocale, useT, useUnit } from '../i18n/LocaleContext.jsx';
 import { isPagePublished, localizedUnit } from '../i18n/publish.js';
@@ -15,6 +15,25 @@ function formatDate(iso, locale) {
   const [y, m, d] = String(iso || '').split('-').map(Number);
   if (!y || !m || !d) return null;
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(localeMeta(locale || 'en').dateLocale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+}
+
+function AuthorNote() {
+  const t = useT();
+  const href = useHref();
+  return (
+    <div className="mt-6 max-w-3xl">
+      <p className="text-[15px] leading-6 text-[#1A1714]">
+        <a href={href('/about')} className="font-semibold underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">
+          {t('blog.byline', { name: 'Jadiss EL ANTAKI' })}
+        </a>
+      </p>
+      <p className="mt-2 text-[15px] leading-6 text-[#1A1714]">
+        <a href={href('/about')} className="underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">
+          {t('author.bio')}
+        </a>
+      </p>
+    </div>
+  );
 }
 
 function Shell({ children }) {
@@ -39,7 +58,7 @@ export function Breadcrumbs({ items }) {
             {i === items.length - 1 ? (
               <span aria-current="page">{item.name}</span>
             ) : (
-              <a href={href(item.path)} className="text-[#C2410C] underline underline-offset-4">{item.name}</a>
+              <a href={href(item.path)} className="inline-flex items-center min-h-11 text-[#C2410C] underline underline-offset-4">{item.name}</a>
             )}
           </li>
         ))}
@@ -356,6 +375,32 @@ function PlannerCta({ planner, label, studyPlan }) {
         className="mt-6 inline-flex items-center gap-2 h-12 px-6 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white font-semibold"
       >
         {cta} <ArrowRight className={arrow} aria-hidden="true" />
+      </a>
+    </section>
+  );
+}
+
+function PlanCreateCta({ hrefTo, compact = false }) {
+  const t = useT();
+  const href = useHref();
+  if (compact) {
+    return (
+      <p className="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-[16px] leading-snug text-[#1A1714]">
+        <span>{t('plan.ctaCompact')}</span>
+        <a href={href(hrefTo)} className="inline-flex items-center gap-1.5 font-semibold text-[#9A3412] underline decoration-[#E7C9B4] underline-offset-4 whitespace-nowrap">
+          {t('nav.openPlanner')} <ArrowRight className={arrow} aria-hidden="true" />
+        </a>
+      </p>
+    );
+  }
+  return (
+    <section className="mt-8 rounded-3xl border border-[#E7C9B4] bg-[#FBF1E9] px-6 sm:px-8 py-7">
+      <h2 className={`font-display ${ink} text-[26px] sm:text-[30px] tracking-[-0.02em] font-medium leading-tight`}>
+        {t('plan.ctaHeading')}
+      </h2>
+      <p className="mt-3 text-[16px] leading-relaxed text-[#1A1714]">{t('plan.ctaNote')}</p>
+      <a href={href(hrefTo)} className="mt-5 inline-flex items-center gap-2 h-12 px-6 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white font-semibold whitespace-nowrap">
+        {t('nav.openPlanner')} <ArrowRight className={arrow} aria-hidden="true" />
       </a>
     </section>
   );
@@ -761,14 +806,17 @@ export function PlanPage({ guide, slug, posts = [] }) {
   const checked = formatDate(plan.lastChecked, locale);
   const related = relatedLinks(plan, locale, (label) => t('exam.guideLink', { label }));
   const guideLabel = guidePage?.label || EXAM_PAGES.find((g) => g.slug === plan.guide)?.label || plan.guide;
+  const appHref = planAppPath(plan);
+  const midPhase = plan.phases.length > 2 ? Math.floor(plan.phases.length / 2) : -1;
   return (
     <Shell>
-      <article className="mx-auto max-w-6xl px-5 sm:px-8 pt-10 sm:pt-16 pb-24">
+      <article className="mx-auto max-w-6xl px-5 sm:px-8 pt-10 sm:pt-16 pb-28 sm:pb-24" data-plan-id={`${plan.guide}/${plan.slug}`}>
         <Breadcrumbs items={planBreadcrumbs(plan, { home: t('crumb.home'), exams: t('crumb.exams'), guide: guideLabel })} />
         <header className="mt-6 max-w-3xl">
           <p className={eyebrow}>{t('exam.studyPlan', { duration: plan.duration, level: plan.level })}</p>
           <h1 className={`mt-4 font-display ${ink} text-[38px] sm:text-5xl lg:text-6xl tracking-[-0.03em] font-medium leading-[1.05]`}>{plan.h1}</h1>
           <p className={`mt-6 ${lead}`}>{plan.subhead}</p>
+          <AuthorNote />
           {checked ? <p className="mt-4 text-[14px] text-[#6B635A]">{t('exam.lastChecked')} <time dateTime={plan.lastChecked}>{checked}</time></p> : null}
         </header>
 
@@ -808,26 +856,45 @@ export function PlanPage({ guide, slug, posts = [] }) {
 
         <section aria-labelledby="schedule-title" className="mt-14 max-w-4xl">
           <SectionTitle id="schedule-title">{t('exam.plan')}</SectionTitle>
+          <p className="mt-3 text-[15px] leading-6 text-[#1A1714]">{t('plan.tickHint')}</p>
           <ol className="mt-6 space-y-10">
             {plan.phases.map((ph, i) => (
               <li key={ph.title}>
                 <h3 id={`phase-${i + 1}`} className={`font-display ${ink} text-[22px] sm:text-[24px] tracking-[-0.02em] font-medium`}>{ph.title}</h3>
                 <p className={`mt-1 text-[16px] ${muted}`}>{ph.focus}</p>
                 <ul className="mt-4 divide-y divide-[#E7E1D7] border-y border-[#E7E1D7]">
-                  {ph.tasks.map((t) => (
-                    <li key={t.when} className="py-4 grid sm:grid-cols-[9rem_1fr] gap-1 sm:gap-6">
-                      <span className={`${ink} font-semibold text-[16px]`}>{t.when}</span>
-                      <span className={`text-[16px] leading-[1.65] ${muted}`}>
-                        {t.text}
-                        <LinkList links={t.links} />
+                  {ph.tasks.map((task, j) => (
+                    <li key={`${task.when}-${j}`} className="py-4 flex gap-3">
+                      <input
+                        id={`tick-${i}-${j}`}
+                        type="checkbox"
+                        data-plan-tick={`${i}:${j}`}
+                        className="mt-1 h-5 w-5 shrink-0 accent-[#C2410C]"
+                      />
+                      <span className="grid sm:grid-cols-[9rem_1fr] gap-1 sm:gap-6 flex-1">
+                        <label htmlFor={`tick-${i}-${j}`} className={`${ink} font-semibold text-[16px] cursor-pointer`}>{task.when}</label>
+                        <span className={`text-[16px] leading-[1.65] ${muted}`}>
+                          {task.text}
+                          <LinkList links={task.links} />
+                        </span>
                       </span>
                     </li>
                   ))}
                 </ul>
+                {i === 0 ? <PlanCreateCta hrefTo={appHref} /> : null}
+                {i === midPhase ? <PlanCreateCta hrefTo={appHref} compact /> : null}
               </li>
             ))}
           </ol>
-          <p className={`mt-8 rounded-2xl border border-[#E7C9B4] bg-[#FBF1E9] px-5 py-4 text-[16px] leading-[1.6] text-[#3B352F]`}>{plan.caution}</p>
+          <PlanCreateCta hrefTo={appHref} compact />
+          <p data-plan-save hidden className="mt-6 rounded-2xl border border-[#E7C9B4] bg-white px-5 py-4 text-[16px] leading-6 text-[#1A1714]">
+            {t('plan.saveProgress')}{' '}
+            <a href={href(appHref)} className="font-semibold text-[#9A3412] underline decoration-[#E7C9B4] underline-offset-4">{t('nav.openPlanner')}</a>
+            <button type="button" data-plan-save-dismiss className="ms-4 text-[14px] font-semibold text-[#3A342E] underline underline-offset-4">
+              {t('plan.saveProgressDismiss')}
+            </button>
+          </p>
+          <p className={`mt-8 rounded-2xl border border-[#E7C9B4] bg-[#FBF1E9] px-5 py-4 text-[16px] leading-[1.6] text-[#1A1714]`}>{plan.caution}</p>
         </section>
 
         <SpecificSections mistakes={plan.mistakes} booking={plan.booking} />
@@ -905,6 +972,21 @@ export function PlanPage({ guide, slug, posts = [] }) {
           </div>
         </section>
       </article>
+      <aside
+        data-plan-sticky
+        hidden
+        className="sm:hidden fixed inset-x-0 bottom-0 z-30 border-t border-[#E7C9B4] bg-[#FBF1E9] px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+      >
+        <div className="mx-auto flex max-w-6xl items-center gap-3">
+          <a href={href(appHref)} className="inline-flex flex-1 items-center justify-center h-12 px-4 rounded-full bg-[#C2410C] text-white font-semibold whitespace-nowrap">
+            {t('nav.openPlanner')}
+          </a>
+          <button type="button" data-plan-sticky-dismiss className="shrink-0 text-[14px] font-semibold text-[#1A1714] underline underline-offset-4 whitespace-nowrap">
+            {t('plan.stickyDismiss')}
+          </button>
+        </div>
+      </aside>
+      <script src="/plan-progress.js" defer />
     </Shell>
   );
 }
@@ -924,6 +1006,7 @@ export function ExamPage({ slug, posts = [] }) {
           {c.intro.map((p) => (
             <p key={p.slice(0, 32)} className={`mt-6 ${lead}`}>{p}</p>
           ))}
+          <AuthorNote />
         </header>
 
         <section aria-label={t('exam.glance')} className="mt-10 max-w-4xl">

@@ -726,6 +726,8 @@ if (process.argv.includes('--built')) {
         assert.ok(t.includes(need), `${page.slug} missing ${need} JSON-LD`);
       }
       assert.ok(sitemap.includes(`<loc>${url}</loc>`), `sitemap missing ${url}`);
+      assert.match(html, /helps people with immigration procedures/);
+      assert.match(html, /href="\/about"/);
     }
     assert.ok(fs.existsSync(path.join(dist, 'exams/index.html')));
     assert.ok(sitemap.includes('<loc>https://openexamhub.org/exams</loc>'));
@@ -777,6 +779,16 @@ if (process.argv.includes('--built')) {
         assert.ok(text.includes(item.a), `${p}: FAQ answer not visible: ${item.q}`);
       }
       assert.ok(sitemap.includes(`<loc>${url}</loc>`), `sitemap missing ${url}`);
+      assert.match(html, /data-plan-tick=/);
+      assert.match(html, /data-plan-sticky/);
+      assert.match(html, /\/plan-progress\.js/);
+      assert.match(html, /Create my free plan/);
+      assert.match(html, /fonts\/fraunces-500-latin\.woff2/);
+      if (plan.duration === '30 days' || plan.duration === '8 weeks') {
+        assert.match(html, /from=study-plan/);
+      }
+      assert.match(html, /helps people with immigration procedures/);
+      assert.match(html, /href="\/about"/);
       const guide = read(`exams/${plan.guide}/index.html`);
       assert.ok(guide.includes(`href="${p}"`), `guide /exams/${plan.guide} does not link to ${p}`);
       assert.ok(html.includes(`href="/exams/${plan.guide}"`), `${p} does not link back to its guide`);
@@ -872,6 +884,18 @@ if (process.argv.includes('--built')) {
     const about = read('about/index.html');
     assert.match(about, /Jadiss EL ANTAKI/);
     assert.match(about, /Founder of OpenExam Hub/);
+    assert.match(about, /"@type":"Person"/);
+    assert.match(about, /https:\/\/github\.com\/JadissEL"/);
+    assert.match(about, /https:\/\/openexamhub\.org\/about/);
+    assert.match(about, /For immigration helpers and advisers/);
+    assert.match(about, /We keep checking official sources/);
+    assert.match(about, /Why not just ask an AI chatbot/);
+    assert.match(about, /ChatGPT, Gemini and Claude/);
+    assert.match(about, /your progress kept on that plan/);
+    assert.doesNotMatch(about, /never makes a mistake|automatically monitors/i);
+    assert.match(about, /href="\/exams"/);
+    assert.match(about, /Create my free plan/);
+    assert.doesNotMatch(about, /kitchen table|thousands of users/);
     assert.match(about, /Watch the demo on YouTube/);
     assert.match(about, /"@type":"VideoObject"/);
     assert.doesNotMatch(about, /<iframe/);
@@ -1054,6 +1078,7 @@ if (process.argv.includes('--built')) {
     assert.doesNotMatch(funding, /tax-deductible/i);
     assert.doesNotMatch(funding, /github\.com\/sponsors/);
     assert.doesNotMatch(funding, /Open Collective Europe/);
+    assert.match(funding, /opencollective\.com\/openexam-hub/);
     assert.match(funding, /ko-fi\.com\/openexamhub/);
     assert.match(funding, /https:\/\/opencollective\.com\/openexam-hub\/donate/);
     assert.match(funding, /src="\/opencollective-donate-blue@2x\.png"/);
@@ -1069,10 +1094,17 @@ if (process.argv.includes('--built')) {
     const home = read('index.html');
     assert.ok(home.includes(`href="${PAYPAL_URL}"`), 'homepage footer missing PayPal href');
     assert.match(home, /Fund this project/);
-    assert.match(home, /Keep OpenExam Hub free for every learner/);
+    assert.match(home, /Create my free plan/);
+    assert.match(home, /whitespace-nowrap/);
+    assert.match(home, /min-\[1100px\]:flex/);
+    assert.match(home, /opencollective\.com\/openexam-hub/);
+    assert.match(home, /ose-logo-gradient\.svg/);
     assert.match(home, /Fiscally hosted by Open Source Europe/);
-    assert.match(home, /https:\/\/www\.opensourceeurope\.org\//);
+    assert.match(home, /Support us on Open Collective/);
+    assert.match(home, /Support \/ Donate/);
+    assert.doesNotMatch(home, /Keep OpenExam Hub free for every learner/);
     assert.doesNotMatch(home, /github\.com\/sponsors/);
+    assert.doesNotMatch(home, /Support on Ko-fi/);
     assert.doesNotMatch(home, /Open Collective Europe/);
   });
 
@@ -1126,5 +1158,15 @@ console.log('\nAll blog tests passed.');
   assert.equal(isPlannerDeepLink('?exam=IELTS&level=C1'), false);
   assert.equal(isPlannerDeepLink('?exam=TEF_CANADA&level=B2&days=45'), false);
   assert.equal(isPlannerDeepLink('?exam=NOPE&level=B2&days=30'), false);
+  const { PLAN_PAGES, planAppPath } = await import('../src/seo/planPages.js');
+  for (const plan of PLAN_PAGES) {
+    const dest = planAppPath(plan);
+    if (plan.duration === '30 days' || plan.duration === '8 weeks') {
+      const q = dest.includes('?') ? `?${dest.split('?')[1]}` : '';
+      assert.equal(isPlannerDeepLink(q), true, dest);
+      assert.match(dest, /from=study-plan/);
+    }
+  }
+  assert.equal(isPlannerDeepLink('?exam=TEF_CANADA&level=B2&days=30&from=study-plan'), true);
   console.log('isPlannerDeepLink ok');
 }

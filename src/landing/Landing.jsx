@@ -115,7 +115,7 @@ function Hero({ home }) {
 
 function HowItWorks({ home }) {
   return (
-    <section id="how" className="scroll-mt-6 bg-[#F1EDE5]" aria-labelledby="how-title">
+    <section id="how" className="scroll-mt-6 bg-[#E7E0D4]" aria-labelledby="how-title">
       <div className="mx-auto max-w-6xl px-5 sm:px-8 py-12 sm:py-16">
         <div className="max-w-3xl">
           <p className={eyebrow}>{home.howEyebrow}</p>
@@ -210,7 +210,7 @@ function HomeFAQ({ home, faq }) {
   const href = useHref();
   const items = (faq.items || []).slice(0, 5);
   return (
-    <section id="common-questions" className="scroll-mt-6 bg-[#F1EDE5]" aria-labelledby="faq-title">
+    <section id="common-questions" className="scroll-mt-6 bg-[#E7E0D4]" aria-labelledby="faq-title">
       <div className="mx-auto max-w-3xl px-5 sm:px-8 py-16 sm:py-20">
         <p className={eyebrow}>{home.faqEyebrow}</p>
         <h2 id="faq-title" className={`mt-4 ${h2}`}>{home.faqTitle}</h2>
@@ -238,7 +238,7 @@ function HomeFAQ({ home, faq }) {
 function FinalCTA({ home }) {
   return (
     <section aria-labelledby="cta-title" className="relative overflow-hidden">
-      <div aria-hidden="true" className="absolute inset-0 opacity-90" style={{ background: 'linear-gradient(120deg, #FFE3CF 0%, #FCE4EE 100%)' }} />
+      <div aria-hidden="true" className="absolute inset-0 opacity-90" style={{ background: 'linear-gradient(120deg, #F6E6D0 0%, #F3D7B0 100%)' }} />
       <div className="relative mx-auto max-w-4xl px-5 sm:px-8 py-20 sm:py-24 text-center">
         <h2 id="cta-title" className={`font-display ${ink} text-[38px] leading-[1.05] sm:text-6xl tracking-[-0.03em] font-medium`}>
           <CtaTitle text={home.ctaTitle} />
@@ -271,7 +271,7 @@ export default function Landing() {
   }, [home.headTitle, href]);
   return (
     <div className="relative overflow-x-clip min-h-screen bg-[#F7F5F0] text-[#1A1714] antialiased" style={pageFont}>
-      <div aria-hidden="true" className="pointer-events-none absolute -top-56 right-[-25%] sm:right-[-12%] w-[760px] h-[760px] rounded-full opacity-[0.35] blur-3xl" style={{ background: 'radial-gradient(closest-side, #FFB27A, rgba(247,168,216,0.6) 55%, transparent)' }} />
+      <div aria-hidden="true" className="pointer-events-none absolute -top-56 right-[-25%] sm:right-[-12%] w-[760px] h-[760px] rounded-full opacity-[0.35] blur-3xl" style={{ background: 'radial-gradient(closest-side, #F59E0B, rgba(24,33,59,0.16) 55%, transparent)' }} />
       <SiteHeader />
       <main id="main" className="relative">
         <Hero home={home} />
