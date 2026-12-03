@@ -7,7 +7,9 @@ import { PLAN_PAGES, planAppPath, planPage, planPath, plansForGuide } from './pl
 import { toolPathForGuide } from '../tools/clbContent.js';
 import { useHref, useLocale, useT, useUnit } from '../i18n/LocaleContext.jsx';
 import { isPagePublished, localizedUnit } from '../i18n/publish.js';
-import { localeMeta } from '../i18n/locales.js';
+import { DEFAULT_LOCALE, localeMeta } from '../i18n/locales.js';
+import { guideBySlug } from './guides/registry.js';
+import { RichGuide } from './guides/ExamGuide.jsx';
 
 const arrow = 'w-4 h-4 rtl:-scale-x-100';
 
@@ -23,12 +25,12 @@ function AuthorNote() {
   return (
     <div className="mt-6 max-w-3xl">
       <p className="text-[15px] leading-6 text-[#1A1714]">
-        <a href={href('/about')} className="font-semibold underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">
+        <a href={href('/about')} className="inline-flex items-center min-h-11 font-semibold underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">
           {t('blog.byline', { name: 'Jadiss EL ANTAKI' })}
         </a>
       </p>
       <p className="mt-2 text-[15px] leading-6 text-[#1A1714]">
-        <a href={href('/about')} className="underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">
+        <a href={href('/about')} className="block min-h-11 py-2 underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">
           {t('author.bio')}
         </a>
       </p>
@@ -58,7 +60,7 @@ export function Breadcrumbs({ items }) {
             {i === items.length - 1 ? (
               <span aria-current="page">{item.name}</span>
             ) : (
-              <a href={href(item.path)} className="inline-flex items-center min-h-11 text-[#C2410C] underline underline-offset-4">{item.name}</a>
+<a href={href(item.path)} className="inline-flex items-center min-h-11 min-w-11 text-[#C2410C] underline underline-offset-4">{item.name}</a>
             )}
           </li>
         ))}
@@ -125,7 +127,7 @@ function FormatTable({ format, label }) {
       {format.notes ? <p className={`mt-3 text-[16px] leading-[1.7] ${muted} max-w-3xl`}>{format.notes}</p> : null}
       {format.sourceUrl ? (
         <p className="mt-3 text-[14px] text-[#6B635A]">
-          {t('exam.source')} <a href={format.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-[#C2410C] underline underline-offset-4 break-all">{format.sourceUrl}</a>
+          {t('exam.source')} <a href={format.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center min-h-11 text-[#C2410C] underline underline-offset-4 break-all">{format.sourceUrl}</a>
         </p>
       ) : null}
     </section>
@@ -193,7 +195,7 @@ function Resources({ groups, lastChecked }) {
             <ul className="mt-3 space-y-3 text-[16px] leading-snug">
               {g.items.map((r) => (
                 <li key={r.url}>
-                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="text-[#1A1714] underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">
+                  <a href={r.url} target="_blank" rel="noopener noreferrer" className="block min-h-11 py-2 text-[#1A1714] underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">
                     {r.title}
                   </a>
                   <span className="block text-[14px] text-[#6B635A]">
@@ -279,7 +281,7 @@ function GuideToolLinks({ guide }) {
       <ul className="mt-4 space-y-2 text-[16px] leading-snug">
         {links.map((l) => (
           <li key={l.href}>
-            <a href={href(l.href)} className="text-[#1A1714] underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">{t(l.labelKey)}</a>
+            <a href={href(l.href)} className="block min-h-11 py-2 text-[#1A1714] underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">{t(l.labelKey)}</a>
           </li>
         ))}
       </ul>
@@ -302,14 +304,14 @@ function RelatedTool({ guide }) {
       <p className={`mt-3 text-[16px] leading-[1.65] ${muted} max-w-2xl`}>
         {t('exam.toolBody')}{guide === 'ielts' ? t('exam.toolIelts') : guide === 'celpip' ? t('exam.toolCelpip') : ''}{t('exam.toolTail')}
       </p>
-      <a href={href(toolPathForGuide(guide))} className="mt-4 inline-flex items-center gap-1.5 font-semibold text-[#C2410C] underline underline-offset-4">
+      <a href={href(toolPathForGuide(guide))} className="mt-4 inline-flex items-center min-h-11 gap-1.5 font-semibold text-[#C2410C] underline underline-offset-4">
         {t('exam.toolOpen')} <ArrowRight className={arrow} aria-hidden="true" />
       </a>
       {GUIDE_COMPARE_LINKS[guide] ? (
         <ul className="mt-4 space-y-2 text-[16px] leading-snug">
           {GUIDE_COMPARE_LINKS[guide].map((l) => (
             <li key={l.href}>
-              <a href={href(l.href)} className="text-[#1A1714] underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">{t(l.labelKey)}</a>
+<a href={href(l.href)} className="block min-h-11 py-2 text-[#1A1714] underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">{t(l.labelKey)}</a>
             </li>
           ))}
         </ul>
@@ -689,11 +691,11 @@ function RelatedReading({ posts, related }) {
           <ul className="mt-4 space-y-3 text-[16px] leading-snug">
             {posts.map((p) => (
               <li key={p.slug}>
-                <a href={href(p.url)} className="text-[#1A1714] underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">{p.title}</a>
+                <a href={href(p.url)} className="block min-h-11 py-2 text-[#1A1714] underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">{p.title}</a>
               </li>
             ))}
             <li>
-              <a href={href('/blog')} className="text-[#C2410C] underline underline-offset-4">{t('exam.allArticles')}</a>
+              <a href={href('/blog')} className="inline-flex items-center min-h-11 text-[#C2410C] underline underline-offset-4">{t('exam.allArticles')}</a>
             </li>
           </ul>
         ) : (
@@ -709,12 +711,12 @@ function RelatedReading({ posts, related }) {
             const label = localizedUnit(locale, `exam:${r.slug}`)?.label || r.label;
             return (
               <li key={r.slug}>
-                <a href={href(`/exams/${r.slug}`)} className="text-[#1A1714] underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">{t('exam.guideLink', { label })}</a>
+                <a href={href(`/exams/${r.slug}`)} className="block min-h-11 py-2 text-[#1A1714] underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">{t('exam.guideLink', { label })}</a>
               </li>
             );
           })}
           <li>
-            <a href={href('/exams')} className="text-[#C2410C] underline underline-offset-4">{t('exam.allGuides')}</a>
+            <a href={href('/exams')} className="inline-flex items-center min-h-11 text-[#C2410C] underline underline-offset-4">{t('exam.allGuides')}</a>
           </li>
         </ul>
       </div>
@@ -738,11 +740,11 @@ function StudyPlans({ guide }) {
           return (
             <li key={p.slug} className="rounded-2xl border border-[#E7E1D7] bg-white/70 p-6">
               <h3 className={`font-display ${ink} text-[22px] tracking-[-0.02em] font-medium`}>
-                <a href={href(to)} className="hover:text-[#C2410C]">{unit.label}</a>
+                <a href={href(to)} className="inline-flex items-center min-h-11 hover:text-[#C2410C]">{unit.label}</a>
               </h3>
               <p className={`mt-2 text-[16px] leading-[1.6] ${muted}`}>{unit.description}</p>
               <p className="mt-4 text-[15px]">
-                <a href={href(to)} className="inline-flex items-center gap-1.5 font-semibold text-[#C2410C] underline underline-offset-4">
+                <a href={href(to)} className="inline-flex items-center min-h-11 gap-1.5 font-semibold text-[#C2410C] underline underline-offset-4">
                   {t('exam.openPlan', { duration: unit.duration })} <ArrowRight className={arrow} aria-hidden="true" />
                 </a>
               </p>
@@ -993,9 +995,35 @@ export function PlanPage({ guide, slug, posts = [] }) {
 
 export function ExamPage({ slug, posts = [] }) {
   const t = useT();
+  const locale = useLocale();
   const c = useUnit(`exam:${slug}`);
   if (!c) return null;
   const blogPosts = relatedPosts(posts, c.tags);
+  const guide = locale === DEFAULT_LOCALE ? guideBySlug(slug) : null;
+  if (guide) {
+    return (
+      <Shell>
+        <RichGuide
+          doc={guide}
+          facts={c.facts}
+          author={<AuthorNote />}
+          crumbs={<Breadcrumbs items={examBreadcrumbs(c, { home: t('crumb.home'), exams: t('crumb.exams') })} />}
+          format={<FormatTable format={c.format} label={c.label} />}
+          studyPlans={<StudyPlans guide={slug} />}
+          tools={(
+            <>
+              <RelatedTool guide={slug} />
+              <GuideToolLinks guide={slug} />
+              <CompareNote guide={slug} posts={posts} />
+            </>
+          )}
+          resources={<Resources groups={c.resources} lastChecked={c.lastChecked} />}
+          cta={<PlannerCta planner={c.planner} label={c.label} studyPlan={plansForGuide(slug)[0]} />}
+          related={<RelatedReading posts={blogPosts} related={c.related} />}
+        />
+      </Shell>
+    );
+  }
   return (
     <Shell>
       <article className="mx-auto max-w-6xl px-5 sm:px-8 pt-10 sm:pt-16 pb-24">

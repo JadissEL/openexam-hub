@@ -100,6 +100,8 @@ function deleLevelTable() {
 
 const CONTENT = {
   'tef-canada': () => {
+    // The long English prep page lives in src/seo/guides/tef.js. This object
+    // stays the translation unit, so a locale overlay does not go stale.
     const profile = officialProfile('TEF_CANADA');
     return {
       h1: 'TEF Canada: format, scores and free official practice',
