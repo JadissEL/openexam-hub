@@ -27,6 +27,7 @@ import { localizePath } from '../src/i18n/paths.js';
 import { isPagePublished, localizedRouteMeta } from '../src/i18n/publish.js';
 import { registerCatalog, translate } from '../src/i18n/runtime.js';
 import { loadCatalog } from './load-catalog.mjs';
+import { guideBySlug, guideJsonLd } from '../src/seo/guides/registry.js';
 
 const HYDRATED = ['/about', '/contact', '/faq', '/funding', '/privacy', '/terms'];
 
@@ -364,6 +365,7 @@ export async function prerenderPages(distDir, template, args) {
   for (const page of EXAM_PAGES) {
     const p = `/exams/${page.slug}`;
     const c = locUnit(`exam:${page.slug}`) || ssr.examContent(page.slug);
+    const guide = locale === 'en' ? guideBySlug(page.slug) : null;
     const jsonLd = [
       crumbs([
         { name: homeName, path: '/' },
@@ -380,10 +382,16 @@ export async function prerenderPages(distDir, template, args) {
         inLanguage: lang,
         isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
         about: { '@type': 'Thing', name: c.label },
-        ...(c.lastChecked ? { lastReviewed: c.lastChecked } : {})
+        ...((guide ? guide.lastReviewed : c.lastChecked) ? { lastReviewed: guide ? guide.lastReviewed : c.lastChecked } : {})
       }
     ];
-    const faq = faqPageJsonLd(c.faq);
+    if (guide) {
+      jsonLd.push(...guideJsonLd(guide, {
+        url: `${SITE_ORIGIN}${p}`,
+        description: c.description
+      }));
+    }
+    const faq = faqPageJsonLd(guide ? guide.faq : c.faq);
     if (faq) jsonLd.push(faq);
     emit(p, () => stripModuleScripts(injectRoot(headFor(p, jsonLd), ssr.renderPage(p, posts, locale))));
   }

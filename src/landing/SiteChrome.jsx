@@ -24,7 +24,7 @@ const OC_URL = 'https://opencollective.com/openexam-hub';
 export function Wordmark({ className = '', priority = false }) {
   const href = useHref();
   return (
-    <a href={href('/')} className={`inline-flex items-center gap-2.5 shrink-0 whitespace-nowrap font-semibold tracking-tight text-[#1A1714] ${className}`}>
+    <a href={href('/')} className={`inline-flex items-center min-h-11 gap-2.5 shrink-0 whitespace-nowrap font-semibold tracking-tight text-[#1A1714] ${className}`}>
       <img
         src="/brand/mark.svg"
         alt=""
@@ -168,7 +168,7 @@ function FooterLink({ href, external, children }) {
   return (
     <li>
       <a
-        className="inline-flex items-center min-h-11 hover:text-[#C2410C]"
+        className="inline-flex items-center min-h-11 min-w-11 hover:text-[#C2410C]"
         href={external ? href : to(href)}
         {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       >
@@ -263,7 +263,7 @@ export function SiteFooter() {
             <FooterLink href="/privacy">{t('footer.privacy')}</FooterLink>
             <FooterLink href="/terms">{t('footer.terms')}</FooterLink>
             <li>
-              <button type="button" data-oe-consent-open className="inline-flex items-center min-h-11 hover:text-[#C2410C] text-left">
+              <button type="button" data-oe-consent-open className="inline-flex items-center min-h-11 min-w-11 hover:text-[#C2410C] text-left">
                 {t('footer.cookies')}
               </button>
             </li>
