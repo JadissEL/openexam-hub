@@ -82,10 +82,13 @@ async function bundleSsr() {
   return outfile;
 }
 
-function nameFor(p) {
-  const labels = { '/about': 'About', '/faq': 'FAQ', '/funding': 'Funding', '/privacy': 'Privacy', '/terms': 'Terms', '/app': 'Planner', '/exams': 'Exams' };
-  return labels[p];
-}
+const INFO_CRUMB = {
+  '/about': 'crumb.about',
+  '/faq': 'crumb.faq',
+  '/funding': 'crumb.funding',
+  '/privacy': 'crumb.privacy',
+  '/terms': 'crumb.terms'
+};
 
 export async function prerenderPages(distDir, template, args) {
   if (!args._localeLoop) {
@@ -117,6 +120,7 @@ export async function prerenderPages(distDir, template, args) {
   const lang = localeMeta(locale).htmlLang;
   const written = [];
   const homeName = translate(locale, 'crumb.home');
+  const locUnit = (id) => ssr.localizedUnit(locale, id);
 
   const headFor = (p, jsonLd = [], type = 'website') => {
     if (locale !== 'en' && !isPagePublished(locale, p)) return null;
@@ -156,8 +160,8 @@ export async function prerenderPages(distDir, template, args) {
 
   for (const p of HYDRATED) {
     if (locale !== 'en' && !isPagePublished(locale, p)) continue;
-    const jsonLd = [crumbs([{ name: homeName, path: '/' }, { name: nameFor(p), path: p }])];
-    if (p === '/faq') jsonLd.push(faqPageJsonLd(ssr.FAQ));
+    const jsonLd = [crumbs([{ name: homeName, path: '/' }, { name: translate(locale, INFO_CRUMB[p]), path: p }])];
+    if (p === '/faq') jsonLd.push(faqPageJsonLd(locUnit('landing:faq').items));
     const withBooks = p === '/funding' && books;
     if (withBooks) globalThis.__OEH_BOOKS__ = books;
     let html;
@@ -174,15 +178,16 @@ export async function prerenderPages(distDir, template, args) {
   {
     const p = ssr.TOOL_PATH;
     const url = `${SITE_ORIGIN}${p}`;
+    const tool = locUnit('tool:clb');
     const toolLd = [
-      crumbs([{ name: homeName, path: '/' }, { name: 'CLB / NCLC score converter', path: p }]),
+      crumbs([{ name: homeName, path: '/' }, { name: tool.crumb, path: p }]),
       {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
         '@id': `${url}#webapp`,
-        name: ssr.TOOL_H1,
+        name: tool.h1,
         url,
-        description: ssr.TOOL_DESCRIPTION,
+        description: tool.description,
         applicationCategory: 'EducationalApplication',
         operatingSystem: 'Any',
         browserRequirements: 'Requires JavaScript',
@@ -193,7 +198,7 @@ export async function prerenderPages(distDir, template, args) {
         isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
         publisher: { '@id': `${SITE_ORIGIN}/#organization` }
       },
-      faqPageJsonLd(ssr.TOOL_FAQ)
+      faqPageJsonLd(tool.faq)
     ];
     emit(p, () => injectRoot(headFor(p, toolLd), ssr.renderPage(p, posts, locale)));
   }
@@ -202,15 +207,16 @@ export async function prerenderPages(distDir, template, args) {
   {
     const p = ssr.CRS_TOOL_PATH;
     const url = `${SITE_ORIGIN}${p}`;
+    const crs = locUnit('tool:crs');
     const ld = [
-      crumbs([{ name: homeName, path: '/' }, { name: 'CRS language points', path: p }]),
+      crumbs([{ name: homeName, path: '/' }, { name: crs.crumb, path: p }]),
       {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
         '@id': `${url}#webapp`,
-        name: ssr.CRS_TOOL_H1,
+        name: crs.h1,
         url,
-        description: ssr.CRS_TOOL_DESCRIPTION,
+        description: crs.description,
         applicationCategory: 'EducationalApplication',
         operatingSystem: 'Any',
         browserRequirements: 'Requires JavaScript',
@@ -221,7 +227,7 @@ export async function prerenderPages(distDir, template, args) {
         isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
         publisher: { '@id': `${SITE_ORIGIN}/#organization` }
       },
-      faqPageJsonLd(ssr.CRS_TOOL_FAQ)
+      faqPageJsonLd(crs.faq)
     ];
     emit(p, () => injectRoot(headFor(p, ld), ssr.renderPage(p, posts, locale)));
   }
@@ -230,15 +236,16 @@ export async function prerenderPages(distDir, template, args) {
   {
     const p = ssr.CEFR_TOOL_PATH;
     const url = `${SITE_ORIGIN}${p}`;
+    const cefr = locUnit('tool:cefr');
     const ld = [
-      crumbs([{ name: homeName, path: '/' }, { name: 'CEFR level converter', path: p }]),
+      crumbs([{ name: homeName, path: '/' }, { name: cefr.crumb, path: p }]),
       {
         '@context': 'https://schema.org',
         '@type': 'WebApplication',
         '@id': `${url}#webapp`,
-        name: ssr.CEFR_TOOL_H1,
+        name: cefr.h1,
         url,
-        description: ssr.CEFR_TOOL_DESCRIPTION,
+        description: cefr.description,
         applicationCategory: 'EducationalApplication',
         operatingSystem: 'Any',
         browserRequirements: 'Requires JavaScript',
@@ -249,41 +256,46 @@ export async function prerenderPages(distDir, template, args) {
         isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
         publisher: { '@id': `${SITE_ORIGIN}/#organization` }
       },
-      faqPageJsonLd(ssr.CEFR_TOOL_FAQ)
+      faqPageJsonLd(cefr.faq)
     ];
     emit(p, () => injectRoot(headFor(p, ld), ssr.renderPage(p, posts, locale)));
   }
 
   // /compare/<slug>: static comparison pages (IDEA-13). Full HTML, no module script, no ads.
   for (const page of ssr.COMPARE_PAGES) {
+    const localized = locUnit(`compare:${page.slug}`) || page;
     const p = ssr.comparePath(page);
     const url = `${SITE_ORIGIN}${p}`;
     const jsonLd = [
-      crumbs(ssr.compareBreadcrumbs(page)),
+      crumbs(ssr.compareBreadcrumbs(localized).map((item, i, all) => (
+        i === 0 ? { ...item, name: homeName } : i === 1 && i < all.length - 1 ? { ...item, name: translate(locale, 'footer.compare') } : item
+      ))),
       {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
         '@id': `${url}#webpage`,
         url,
-        name: page.h1,
-        description: page.description,
+        name: localized.h1,
+        description: localized.description,
         inLanguage: lang,
         isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
         lastReviewed: ssr.COMPARE_LAST_VERIFIED
       }
     ];
-    const faq = faqPageJsonLd(page.faq);
+    const faq = faqPageJsonLd(localized.faq);
     if (faq) jsonLd.push(faq);
     emit(p, () => stripModuleScripts(injectRoot(headFor(p, jsonLd), ssr.renderPage(p, posts, locale))));
   }
 
   {
-    const page = ssr.CLB_TABLE_PAGE;
+    const page = locUnit('compare:clb-equivalency-table') || ssr.CLB_TABLE_PAGE;
     const p = page.path;
     const url = `${SITE_ORIGIN}${p}`;
     const csvUrl = `${SITE_ORIGIN}${page.csvPath}`;
     const jsonLd = [
-      crumbs(ssr.compareBreadcrumbs(page)),
+      crumbs(ssr.compareBreadcrumbs(page).map((item, i, all) => (
+        i === 0 ? { ...item, name: homeName } : i === 1 && i < all.length - 1 ? { ...item, name: translate(locale, 'footer.compare') } : item
+      ))),
       {
         '@context': 'https://schema.org',
         '@type': 'Dataset',
@@ -305,16 +317,17 @@ export async function prerenderPages(distDir, template, args) {
     fs.writeFileSync(path.join(distDir, page.csvPath.slice(1)), ssr.clbCsv());
   }
   {
-    const p = ssr.COMPARE_HUB.path;
+    const hub = locUnit('compare:hub');
+    const p = hub.path;
     const jsonLd = [
-      crumbs([{ name: homeName, path: '/' }, { name: ssr.COMPARE_HUB.label, path: p }]),
+      crumbs([{ name: homeName, path: '/' }, { name: hub.label, path: p }]),
       {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         '@id': `${SITE_ORIGIN}${p}#webpage`,
         url: `${SITE_ORIGIN}${p}`,
-        name: ssr.COMPARE_HUB.h1,
-        description: ssr.COMPARE_HUB.description,
+        name: hub.h1,
+        description: hub.description,
         inLanguage: lang,
         isPartOf: { '@id': `${SITE_ORIGIN}/#website` }
       }
@@ -329,23 +342,23 @@ export async function prerenderPages(distDir, template, args) {
 
   for (const page of EXAM_PAGES) {
     const p = `/exams/${page.slug}`;
-    const c = ssr.examContent(page.slug);
+    const c = locUnit(`exam:${page.slug}`) || ssr.examContent(page.slug);
     const jsonLd = [
       crumbs([
         { name: homeName, path: '/' },
         { name: translate(locale, 'crumb.exams'), path: '/exams' },
-        { name: page.label, path: p }
+        { name: c.label, path: p }
       ]),
       {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
         '@id': `${SITE_ORIGIN}${p}#webpage`,
         url: `${SITE_ORIGIN}${p}`,
-        name: page.title,
-        description: page.description,
+        name: c.title,
+        description: c.description,
         inLanguage: lang,
         isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
-        about: { '@type': 'Thing', name: page.label },
+        about: { '@type': 'Thing', name: c.label },
         ...(c.lastChecked ? { lastReviewed: c.lastChecked } : {})
       }
     ];
@@ -358,24 +371,26 @@ export async function prerenderPages(distDir, template, args) {
     const p = ssr.planPath(plan);
     const guide = EXAM_PAGES.find((g) => g.slug === plan.guide);
     if (!guide) throw new Error(`prerender: plan ${p} has no parent guide`);
+    const localized = locUnit(`plan:${plan.guide}/${plan.slug}`) || plan;
+    const guideUnit = locUnit(`exam:${plan.guide}`);
     const url = `${SITE_ORIGIN}${p}`;
     const jsonLd = [
       crumbs([
         { name: homeName, path: '/' },
         { name: translate(locale, 'crumb.exams'), path: '/exams' },
-        { name: guide.label, path: `/exams/${guide.slug}` },
-        { name: plan.breadcrumb, path: p }
+        { name: guideUnit?.label || guide.label, path: `/exams/${guide.slug}` },
+        { name: localized.breadcrumb, path: p }
       ]),
       {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
         '@id': `${url}#webpage`,
         url,
-        name: plan.title,
-        description: plan.description,
+        name: localized.title,
+        description: localized.description,
         inLanguage: lang,
         isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
-        about: { '@type': 'Thing', name: guide.label },
+        about: { '@type': 'Thing', name: guideUnit?.label || guide.label },
         lastReviewed: plan.lastChecked
       },
       {
@@ -383,8 +398,8 @@ export async function prerenderPages(distDir, template, args) {
         '@context': 'https://schema.org',
         '@type': 'Course',
         '@id': `${url}#course`,
-        name: plan.label,
-        description: plan.description,
+        name: localized.label,
+        description: localized.description,
         url,
         inLanguage: lang,
         isAccessibleForFree: true,
@@ -393,7 +408,7 @@ export async function prerenderPages(distDir, template, args) {
         offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', category: 'Free' }
       }
     ];
-    const faq = faqPageJsonLd(plan.faq);
+    const faq = faqPageJsonLd(localized.faq);
     if (faq) jsonLd.push(faq);
     emit(p, () => stripModuleScripts(injectRoot(headFor(p, jsonLd), ssr.renderPage(p, posts, locale))));
   }

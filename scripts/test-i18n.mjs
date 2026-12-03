@@ -150,6 +150,92 @@ for (const locale of ENABLED_LOCALES) {
   });
 }
 
+/** English UI chrome that must not survive on a localized page. */
+const ENGLISH_UI = [
+  enMessages['blog.ctaTitle'],
+  enMessages['blog.ctaBody'],
+  enMessages['blog.buildStudyPlan'],
+  enMessages['blog.notFoundH1'],
+  enMessages['blog.notFoundBody'],
+  enMessages['blog.back'],
+  enMessages['blog.onThisPage'],
+  enMessages['blog.filterByExam'],
+  enMessages['blog.fromHub'],
+  enMessages['blog.emptyTitle'],
+  enMessages['blog.emptyBody'],
+  enMessages['blog.readFaq'],
+  enMessages['blog.allPosts'],
+  enMessages['blog.allExams'],
+  enMessages['blog.draftBadge'],
+  enMessages['blog.rss'],
+  enMessages['blog.guidesOne'],
+  enMessages['blog.guidesMany'],
+  enMessages['blog.indexIntro'],
+  enMessages['blog.compareToefl'],
+  enMessages['blog.howWorks'],
+  enMessages['blog.questions'],
+  enMessages['blog.sourcesLead'].split('{')[0],
+  enMessages['exam.ctaPlanBody'],
+  'aria-label="Breadcrumb"',
+  'aria-label="Filter by exam"',
+  'aria-label="Articles"',
+  'Turn this into a ',
+  'Turn this into an ',
+  'plans are coming soon',
+  'The planner doesn’t cover',
+  'The official material above is free to use now',
+  ' min read'
+];
+
+const CHROME_KEYS = [
+  'blog.ctaTitle', 'blog.ctaBody', 'blog.buildStudyPlan', 'blog.notFoundH1', 'blog.notFoundBody',
+  'blog.back', 'blog.onThisPage', 'blog.filterByExam', 'blog.fromHub', 'blog.emptyTitle',
+  'blog.emptyBody', 'blog.readFaq', 'blog.allPosts', 'blog.guidesOne', 'blog.guidesMany',
+  'blog.indexIntro', 'blog.compareToefl', 'blog.howWorks', 'blog.questions', 'blog.sourcesLead',
+  'blog.minutes', 'blog.guidePractice', 'blog.guidesTitle', 'blog.unknownExam', 'blog.toeflGuide',
+  'exam.ctaPlanTitle', 'exam.ctaPlanTitleAn', 'exam.ctaSoonTitle', 'exam.ctaPlanBody',
+  'exam.ctaRelatedBody', 'exam.ctaNoneBody'
+];
+
+test('public components do not hardcode English locale chrome', () => {
+  const files = ['src/blog/BlogApp.jsx', 'src/seo/ExamPages.jsx'];
+  const problems = [];
+  for (const rel of files) {
+    const text = fs.readFileSync(path.join(root, rel), 'utf8');
+    for (const phrase of ENGLISH_UI) {
+      if (phrase && text.includes(phrase)) problems.push(`${rel} contains ${JSON.stringify(phrase)}`);
+    }
+  }
+  assert.deepEqual(problems, []);
+});
+
+for (const locale of ENABLED_LOCALES) {
+  test(`${locale} chrome strings differ from English`, () => {
+    const problems = [];
+    for (const key of CHROME_KEYS) {
+      const english = enMessages[key];
+      const translated = translate(locale, key);
+      if (english.length > 20 && translated.trim() === english.trim()) problems.push(key);
+    }
+    assert.deepEqual(problems, []);
+  });
+}
+
+function localeHtmlFiles(dist, locale) {
+  const dir = path.join(dist, locale);
+  const out = [];
+  const walk = (current) => {
+    if (!fs.existsSync(current)) return;
+    for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+      const full = path.join(current, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name === 'index.html') out.push(full);
+    }
+  };
+  walk(dir);
+  return out;
+}
+
 if (built) {
   const dist = path.join(root, 'dist');
   test('built locale pages match the sitemap and hreflang set', () => {
@@ -179,6 +265,24 @@ if (built) {
       }
     }
     assert.deepEqual([...locs].sort(), [...expected].sort());
+  });
+
+  test('built locale pages do not contain known English UI strings', () => {
+    const dist = path.join(root, 'dist');
+    const problems = [];
+    for (const locale of ENABLED_LOCALES) {
+      const files = localeHtmlFiles(dist, locale);
+      assert.ok(files.length > 0, `no built HTML for ${locale}`);
+      for (const file of files) {
+        const html = fs.readFileSync(file, 'utf8');
+        for (const phrase of ENGLISH_UI) {
+          if (phrase && html.includes(phrase)) {
+            problems.push(`${path.relative(dist, file)} contains ${JSON.stringify(phrase)}`);
+          }
+        }
+      }
+    }
+    assert.deepEqual(problems, []);
   });
 }
 

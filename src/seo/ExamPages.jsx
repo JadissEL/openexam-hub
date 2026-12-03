@@ -28,9 +28,10 @@ function Shell({ children }) {
 }
 
 export function Breadcrumbs({ items }) {
+  const t = useT();
   const href = useHref();
   return (
-    <nav aria-label="Breadcrumb" className="text-[14px] text-[#6B635A]">
+    <nav aria-label={t('nav.breadcrumb')} className="text-[14px] text-[#6B635A]">
       <ol className="flex flex-wrap items-center gap-x-2 gap-y-1">
         {items.map((item, i) => (
           <li key={item.path} className="flex items-center gap-2">
@@ -317,15 +318,15 @@ function PlannerCta({ planner, label, relatedPlanner }) {
     <section aria-labelledby="plan-title" className="mt-14 rounded-3xl bg-[#1A1714] text-white px-6 sm:px-8 py-8 sm:py-10">
       <h2 id="plan-title" className="font-display text-[28px] sm:text-[32px] tracking-[-0.02em] font-medium">
         {planner
-          ? `Turn this into ${indefiniteArticle(planner.label)} ${planner.label} study plan`
-          : `Personalised ${label} plans are coming soon`}
+          ? t(indefiniteArticle(planner.label) === 'an' ? 'exam.ctaPlanTitleAn' : 'exam.ctaPlanTitle', { label: planner.label })
+          : t('exam.ctaSoonTitle', { label })}
       </h2>
       <p className="mt-3 text-[16px] sm:text-[17px] leading-relaxed text-[#D9D2C8] max-w-xl">
         {planner
-          ? 'OpenExam Hub builds a free day-by-day plan from official, free material like the links on this page. Pick your level and exam date. Free account, no paywall.'
+          ? t('exam.ctaPlanBody')
           : relatedPlanner
-            ? `The official material above is free to use now. Until a ${label} plan is ready, you can build a ${relatedPlanner.label} plan — it uses many of the same official sources.`
-            : `The planner doesn’t cover ${label} yet. The official material above is free to use now.`}
+            ? t('exam.ctaRelatedBody', { label, related: relatedPlanner.label })
+            : t('exam.ctaNoneBody', { label })}
       </p>
       <a
         href={href(cta ? `/app?exam=${encodeURIComponent(cta.exam)}` : '/app')}
