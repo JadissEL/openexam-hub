@@ -666,13 +666,13 @@ function CompareNote({ guide, posts = [] }) {
         const to = c.href || `/exams/${c.slug}`;
         return (
           <p key={to} className={`text-[16px] leading-[1.7] ${muted}`}>
-            {c.lead} <a href={href(to)} className="text-[#C2410C] underline underline-offset-4">{c.anchor}</a>. {c.tail}
+            {c.lead} <a href={href(to)} className="inline-flex items-center min-h-11 text-[#C2410C] underline underline-offset-4">{c.anchor}</a>. {c.tail}
           </p>
         );
       })}
       {notes.map((n) => (
         <p key={n.slug} className={`text-[16px] leading-[1.7] ${muted}`}>
-          {n.lead} <a href={href(n.post.url)} className="text-[#C2410C] underline underline-offset-4">{n.anchor}</a> {n.tail}
+          {n.lead} <a href={href(n.post.url)} className="inline-flex items-center min-h-11 text-[#C2410C] underline underline-offset-4">{n.anchor}</a> {n.tail}
         </p>
       ))}
     </section>
@@ -700,7 +700,7 @@ function RelatedReading({ posts, related }) {
           </ul>
         ) : (
           <p className={`mt-4 text-[16px] ${muted}`}>
-            {t('exam.noArticles')} <a href={href('/blog')} className="text-[#C2410C] underline underline-offset-4">{t('exam.browseBlog')}</a>.
+            {t('exam.noArticles')} <a href={href('/blog')} className="inline-flex items-center min-h-11 text-[#C2410C] underline underline-offset-4">{t('exam.browseBlog')}</a>.
           </p>
         )}
       </div>
@@ -947,7 +947,7 @@ export function PlanPage({ guide, slug, posts = [] }) {
               </ul>
             ) : (
               <p className={`mt-4 text-[16px] ${muted}`}>
-                {t('exam.noArticles')} <a href={href('/blog')} className="text-[#C2410C] underline underline-offset-4">{t('exam.browseBlog')}</a>.
+                {t('exam.noArticles')} <a href={href('/blog')} className="inline-flex items-center min-h-11 text-[#C2410C] underline underline-offset-4">{t('exam.browseBlog')}</a>.
               </p>
             )}
           </div>
@@ -1018,7 +1018,7 @@ export function ExamPage({ slug, posts = [] }) {
             </>
           )}
           resources={<Resources groups={c.resources} lastChecked={c.lastChecked} />}
-          cta={<PlannerCta planner={c.planner} label={c.label} studyPlan={plansForGuide(slug)[0]} />}
+          cta={<PlannerCta planner={guide.planner || c.planner} label={c.label} studyPlan={plansForGuide(slug)[0]} />}
           related={<RelatedReading posts={blogPosts} related={c.related} />}
         />
       </Shell>

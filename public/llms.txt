@@ -13,6 +13,7 @@
 - [Goethe-Zertifikat](https://openexamhub.org/exams/goethe): free official practice tests A1–C2
 - [telc](https://openexamhub.org/exams/telc): official practice tests and handbooks
 - [DELE](https://openexamhub.org/exams/dele): exam format by level and official resources
+- [Greek citizenship test (PEGP)](https://openexamhub.org/exams/pegp): papers, pass marks and the official application
 
 ## Free tools
 - [IELTS, CELPIP, PTE Academic and TCF to CEFR converter](https://openexamhub.org/tools/cefr-converter): CEFR level only from tables the test owners (and Campus France for TCF) publish; no cross-test conversion, no TEF or PTE Core

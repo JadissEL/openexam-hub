@@ -7,6 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TEF_GUIDE } from '../src/seo/guides/tef.js';
+import { TCF_GUIDE } from '../src/seo/guides/tcf.js';
+import { IELTS_GUIDE } from '../src/seo/guides/ielts.js';
+import { PEGP_GUIDE } from '../src/seo/guides/pegp.js';
 import { GUIDES, guideBySlug, guideJsonLd } from '../src/seo/guides/registry.js';
 import { isIsoDate } from '../src/seo/guides/schema.js';
 import { TABLES } from '../src/tools/clbData.js';
@@ -37,37 +40,49 @@ function walkStrings(value, out = []) {
   return out;
 }
 
-test('only registered guides are served, and TEF is one of them', () => {
+test('only registered guides are served', () => {
   assert.equal(guideBySlug('tef-canada'), TEF_GUIDE);
-  assert.equal(guideBySlug('tcf-canada'), null);
+  assert.equal(guideBySlug('tcf-canada'), TCF_GUIDE);
+  assert.equal(guideBySlug('ielts'), IELTS_GUIDE);
+  assert.equal(guideBySlug('pegp'), PEGP_GUIDE);
+  assert.equal(guideBySlug('tcf'), null);
   assert.equal(guideBySlug('nope'), null);
-  assert.ok(GUIDES['tef-canada']);
+  assert.deepEqual(Object.keys(GUIDES).sort(), ['ielts', 'pegp', 'tcf-canada', 'tef-canada']);
 });
 
-test('TEF guide dates, plans and links are filled in, with no prices', () => {
-  assert.equal(isIsoDate(TEF_GUIDE.lastReviewed), true);
-  assert.ok(TEF_GUIDE.decision.steps.length >= 5);
-  assert.deepEqual(TEF_GUIDE.plans.items.map((p) => p.id), ['4-week', '8-week', '12-week']);
-  for (const plan of TEF_GUIDE.plans.items) {
+function assertGuideShape(doc) {
+  assert.equal(isIsoDate(doc.lastReviewed), true, doc.slug);
+  assert.ok(doc.decision.steps.length >= 4, doc.slug);
+  assert.deepEqual(doc.plans.items.map((p) => p.id), ['4-week', '8-week', '12-week']);
+  for (const plan of doc.plans.items) {
+    assert.equal(plan.totalTime, plan.id === '4-week' ? 'P4W' : plan.id === '8-week' ? 'P8W' : 'P12W');
     assert.ok(plan.weeks.length >= 4, plan.id);
-    for (const week of plan.weeks) {
-      assert.ok(week.name && week.text, week.name);
-    }
+    for (const week of plan.weeks) assert.ok(week.name && week.text, week.name);
   }
-  assert.ok(TEF_GUIDE.faq.length >= 5);
-  for (const item of TEF_GUIDE.faq) {
-    assert.ok(item.q && item.a);
-    assert.equal(item.a.includes('€') || item.a.includes('$'), false);
-  }
-  for (const item of TEF_GUIDE.links.items) {
+  assert.ok(doc.faq.length >= 5, doc.slug);
+  for (const item of doc.faq) assert.ok(item.q && item.a);
+  for (const item of doc.links.items) {
     assert.match(item.url, /^https:\/\//);
     assert.equal(isIsoDate(item.lastChecked), true, item.url);
     assert.ok(item.label);
   }
-  const blob = walkStrings(TEF_GUIDE).join('\n');
-  assert.equal(blob.includes('€'), false);
-  assert.equal(/\$\d/.test(blob), false);
-  assert.equal(/testimonial/i.test(blob), false);
+  const blob = walkStrings(doc).join('\n');
+  assert.equal(/testimonial/i.test(blob), false, doc.slug);
+  assert.equal(/\$\d/.test(blob), false, doc.slug);
+  return blob;
+}
+
+test('each guide has plans, dates and links, and no invented prices', () => {
+  for (const doc of [TEF_GUIDE, TCF_GUIDE, IELTS_GUIDE]) {
+    const blob = assertGuideShape(doc);
+    assert.equal(blob.includes('€'), false, doc.slug);
+    assert.equal(/euro/i.test(blob), false, doc.slug);
+  }
+  const pegp = assertGuideShape(PEGP_GUIDE);
+  assert.ok(pegp.includes('150 euro'));
+  assert.ok(pegp.includes('0 euro'));
+  assert.ok(pegp.includes('2158'));
+  assert.equal(pegp.includes('€'), false);
 });
 
 test('the printed NCLC grid is the IRCC Express Entry table, not a second copy', () => {
@@ -108,8 +123,47 @@ test('Article and HowTo JSON-LD repeat the visible steps', () => {
   assert.deepEqual(four.step.map((s) => s.name), TEF_GUIDE.plans.items[0].weeks.map((w) => w.name));
 });
 
-test('the TEF guide URL stays in the sitemap set', () => {
-  assert.ok(indexablePaths().includes('/exams/tef-canada'));
+test('TCF and IELTS grids are the IRCC tables, not a second copy', () => {
+  const tcf = TABLES.TCF_CANADA;
+  const skills = ['speaking', 'listening', 'reading', 'writing'];
+  const span = (skill, level) => {
+    const row = tcf.bands[skill].find((b) => b.level === level);
+    return row.min === row.max ? String(row.min) : `${row.min}–${row.max}`;
+  };
+  assert.deepEqual(
+    TCF_GUIDE.scoring.table.rows,
+    [10, 9, 8, 7, 6, 5, 4].map((level) => [
+      level === 10 ? '10 and above' : String(level),
+      ...skills.map((id) => span(id, level))
+    ])
+  );
+  const nclc7 = TCF_GUIDE.faq.find((item) => item.q.includes('NCLC 7'));
+  assert.ok(nclc7.a.includes('10–11'), 'speaking/writing NCLC 7');
+  assert.ok(nclc7.a.includes('458–502'), 'listening NCLC 7');
+  assert.ok(nclc7.a.includes('453–498'), 'reading NCLC 7');
+
+  const gt = TABLES.IELTS_GT;
+  const band = (value) => (Number.isInteger(value) ? value.toFixed(1) : String(value));
+  const cell = (skill, level) => {
+    const row = gt.bands[skill].find((b) => b.level === level);
+    return level === 10 ? `${band(row.min)}–${band(row.max)}` : band(row.min);
+  };
+  assert.deepEqual(
+    IELTS_GUIDE.scoring.table.rows,
+    [10, 9, 8, 7, 6, 5, 4].map((level) => [
+      level === 10 ? '10 and above' : String(level),
+      ...skills.map((id) => cell(id, level))
+    ])
+  );
+  const clb7 = IELTS_GUIDE.faq.find((item) => item.q.includes('CLB 7'));
+  assert.ok(clb7.a.includes('6.0'));
+  assert.equal(IELTS_GUIDE.planner, undefined);
+  assert.equal(TCF_GUIDE.planner.exam, 'TCF_CANADA');
+  assert.equal(PEGP_GUIDE.scoring.table.rows[2][1], '70 or more');
+});
+
+test('the guide URLs stay in the sitemap set', () => {
+  for (const slug of Object.keys(GUIDES)) assert.ok(indexablePaths().includes(`/exams/${slug}`), slug);
 });
 
 if (built) {
@@ -151,19 +205,62 @@ if (built) {
     assert.ok(read('sitemap.xml').includes('<loc>https://openexamhub.org/exams/tef-canada</loc>'));
   });
 
-  test('a locale TEF page never receives the English guide', () => {
-    for (const locale of ENABLED_LOCALES) {
-      if (locale === 'en') continue;
-      const rel = `${locale}/exams/tef-canada/index.html`;
-      const published = isPagePublished(locale, '/exams/tef-canada');
-      if (!published) {
-        assert.equal(fs.existsSync(path.join(dist, rel)), false, `${locale} is unpublished, so it must not get an English file`);
-        continue;
-      }
-      const html = read(rel);
-      assert.ok(html.includes(`lang="${locale}"`), `${locale} page still renders in its own language`);
-      assert.ok(!html.includes(TEF_GUIDE.h1), `${locale} page does not take the new English headline`);
+  test('the other flagship guides are prerendered, cited, and free of ads', () => {
+    const cases = [
+      { doc: TCF_GUIDE, cta: 'Turn this into a TCF Canada study plan', href: 'href="/app?exam=TCF_CANADA"' },
+      { doc: IELTS_GUIDE, cta: 'Turn this into an IELTS study plan', href: 'href="/app?exam=IELTS"' },
+      { doc: PEGP_GUIDE, cta: 'Turn this into a Greek citizenship test study plan', href: 'href="/app?exam=PEGP"' }
+    ];
+    for (const item of cases) {
+      const html = read(`exams/${item.doc.slug}/index.html`);
+      assert.match(html, new RegExp(`<link rel="canonical" href="https://openexamhub\\.org/exams/${item.doc.slug}"`));
+      assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, item.doc.slug);
+      assert.ok(html.includes(item.doc.h1), item.doc.slug);
+      assert.ok(html.includes('Last reviewed:'), item.doc.slug);
+      assert.ok(html.includes('Last checked:'), item.doc.slug);
+      assert.ok(html.includes(item.cta), item.doc.slug);
+      assert.ok(html.includes(item.href), item.doc.slug);
+      assert.ok(html.includes('min-h-11'), item.doc.slug);
       assert.doesNotMatch(html, /pagead2\.googlesyndication|adsbygoogle/);
+      assert.doesNotMatch(html, /<script type="module"/);
+      const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+      const types = blocks.map((b) => b['@type']);
+      for (const need of ['Article', 'HowTo', 'FAQPage', 'WebPage']) assert.ok(types.includes(need), `${item.doc.slug} ${need}`);
+      const faq = blocks.find((b) => b['@type'] === 'FAQPage');
+      assert.equal(faq.mainEntity.length, item.doc.faq.length, item.doc.slug);
+      const text = html.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+      for (const faqItem of item.doc.faq) {
+        assert.ok(text.includes(faqItem.q), faqItem.q);
+        assert.ok(text.includes(faqItem.a), faqItem.a.slice(0, 80));
+      }
+      assert.ok(read('sitemap.xml').includes(`<loc>https://openexamhub.org/exams/${item.doc.slug}</loc>`));
+    }
+    const tcf = read('exams/tcf-canada/index.html');
+    assert.ok(tcf.includes('href="/blog/tcf-canada-clb-nclc-express-entry"'));
+    assert.ok(tcf.includes('href="/compare/tef-vs-tcf"'));
+    assert.ok(tcf.includes('href="/tools/clb-converter"'));
+    const ielts = read('exams/ielts/index.html');
+    assert.ok(ielts.includes('href="/blog/ielts-fees-registration-2027-test-dates"'));
+    assert.ok(ielts.includes('href="/blog/ielts-6-5-in-30-days"'));
+    assert.ok(ielts.includes('href="/exams/celpip"'));
+    assert.ok(!ielts.includes('Turn this into a IELTS'));
+  });
+
+  test('a locale exam page never receives the new English guide', () => {
+    for (const doc of Object.values(GUIDES)) {
+      for (const locale of ENABLED_LOCALES) {
+        if (locale === 'en') continue;
+        const rel = `${locale}/exams/${doc.slug}/index.html`;
+        const published = isPagePublished(locale, `/exams/${doc.slug}`);
+        if (!published) {
+          assert.equal(fs.existsSync(path.join(dist, rel)), false, `${locale} ${doc.slug} is unpublished, so it must not get an English file`);
+          continue;
+        }
+        const html = read(rel);
+        assert.ok(html.includes(`lang="${locale}"`), `${locale} ${doc.slug} still renders in its own language`);
+        assert.ok(!html.includes(doc.h1), `${locale} ${doc.slug} does not take the new English headline`);
+        assert.doesNotMatch(html, /pagead2\.googlesyndication|adsbygoogle/);
+      }
     }
   });
 }

@@ -6,7 +6,7 @@
  * or any other locale. When a locale is refreshed, it can grow into this
  * shape later. Until then the English page is the long one.
  *
- * To add the next exam (TCF, IELTS, a Greek citizenship test, and so on):
+ * To add the next exam:
  * 1. Copy src/seo/guides/tef.js to src/seo/guides/<slug>.js. The slug must
  *    already exist in EXAM_PAGES (src/seo/site.js).
  * 2. Replace every fact with a page you have opened. Set lastReviewed, and
@@ -17,10 +17,16 @@
  *    Run `npm test` and `npm run build`.
  */
 import { TEF_GUIDE } from './tef.js';
+import { TCF_GUIDE } from './tcf.js';
+import { IELTS_GUIDE } from './ielts.js';
+import { PEGP_GUIDE } from './pegp.js';
 import { guideJsonLd } from './schema.js';
 
 export const GUIDES = {
-  'tef-canada': TEF_GUIDE
+  'tef-canada': TEF_GUIDE,
+  'tcf-canada': TCF_GUIDE,
+  ielts: IELTS_GUIDE,
+  pegp: PEGP_GUIDE
 };
 
 export function guideBySlug(slug) {
