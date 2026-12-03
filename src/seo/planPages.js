@@ -6,6 +6,7 @@
  * library seed) or an official exam-body / government page. Schedules are suggestions for practice,
  * not predictions: no pass rates, no score promises, no testimonials.
  */
+import { applyPlanExtras, extraPlans } from './planExtras.js';
 
 // ------------------------------------------------------------------ official URLs
 const IRCC_TESTS =
@@ -555,6 +556,9 @@ export const PLAN_PAGES = [
     ]
   }
 ];
+
+PLAN_PAGES.push(...extraPlans());
+for (const plan of PLAN_PAGES) applyPlanExtras(plan);
 
 export function planPath(p) {
   return `/exams/${p.guide}/${p.slug}`;

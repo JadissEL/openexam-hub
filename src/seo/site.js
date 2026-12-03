@@ -131,6 +131,21 @@ export const PAGE_META = {
     description:
       'Why OpenExam Hub exists, who builds it, and how it turns free official material from exam bodies and public broadcasters into a study plan. Independent and open source.'
   },
+  '/contact': {
+    title: 'Contact OpenExam Hub',
+    description:
+      'Write to OpenExam Hub at partners@openexamhub.org, or open an issue on the public GitHub repository. Independent study planner, not an exam body.'
+  },
+  '/study-plans': {
+    title: 'Study plans · OpenExam Hub',
+    description:
+      'Free study plans for TCF Canada, TEF Canada, TCF tout public, IELTS, Goethe-Zertifikat B1, and DELF/DALF. Each plan is written for one exam and cites official sources.'
+  },
+  '/tools': {
+    title: 'Free exam tools · OpenExam Hub',
+    description:
+      'Free tools: CLB and NCLC score converter, CRS language points, CEFR level converter, and side-by-side comparisons. Official tables only.'
+  },
   '/faq': {
     title: 'FAQ · Is OpenExam Hub free? Which exams are covered? · OpenExam Hub',
     description:

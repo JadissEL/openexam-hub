@@ -4,7 +4,7 @@ import { SiteHeader, SiteFooter } from './SiteChrome.jsx';
 import { BrowserFrame } from './frames.jsx';
 import { GithubMark } from './icons.jsx';
 import { ink, muted, eyebrow, h2, lead, pageFont } from './theme.js';
-import { APP_PATH, CONTACT_EMAIL, REPO_URL } from './content.js';
+import { APP_PATH, CONTACT_EMAIL, PARTNERS_EMAIL, REPO_URL } from './content.js';
 import { DONATION_LINKS, donationCopy } from '../donations.js';
 import { FundProjectButton } from '../FundProject.jsx';
 import { BooksPanel, usePublicBooks } from '../BooksPanel.jsx';
@@ -67,10 +67,11 @@ function Story({ page }) {
           </p>
           <p>{page.p2}</p>
           <p>{page.p3}</p>
+          {page.founder ? <p>{page.founder}</p> : null}
           <div className="pt-4 flex items-center gap-4">
             <span aria-hidden="true" className="w-12 h-12 rounded-full bg-[#1A1714] text-white font-display text-lg flex items-center justify-center">J</span>
             <div className="leading-tight">
-              <p className={`${ink} font-semibold text-[17px]`}>Jadiss El Antaki</p>
+              <p className={`${ink} font-semibold text-[17px]`}>Jadiss EL ANTAKI</p>
               <p className="text-[15px] text-[#6B635A]">
                 {withTokens(page.role, {
                   write: <a className="underline underline-offset-4 hover:text-[#C2410C]" href={`mailto:${CONTACT_EMAIL}`}>{page.roleWrite}</a>
@@ -280,8 +281,33 @@ export function FundingPage() {
   );
 }
 
+export function ContactPage() {
+  const page = useUnit('landing:contact');
+  return (
+    <PageShell title={page.title} eyebrowText={page.eyebrow} intro={page.intro}>
+      <section className="mx-auto max-w-6xl px-5 sm:px-8 pb-24 grid gap-10 md:grid-cols-2">
+        <div>
+          <h2 className={h2}>{page.partnersTitle}</h2>
+          <p className={`mt-4 text-[18px] leading-[1.7] ${muted}`}>{page.partnersBody}</p>
+          <p className="mt-4 text-[18px]">
+            <a className="text-[#C2410C] underline underline-offset-4" href={`mailto:${PARTNERS_EMAIL}`}>{PARTNERS_EMAIL}</a>
+          </p>
+        </div>
+        <div>
+          <h2 className={h2}>{page.issuesTitle}</h2>
+          <p className={`mt-4 text-[18px] leading-[1.7] ${muted}`}>{page.issuesBody}</p>
+          <p className="mt-4 text-[18px]">
+            <a className="text-[#C2410C] underline underline-offset-4" href={`${REPO_URL}/issues`}>{page.issuesLink}</a>
+          </p>
+        </div>
+      </section>
+    </PageShell>
+  );
+}
+
 export default function InfoPage({ kind }) {
   if (kind === 'faq') return <FaqPage />;
   if (kind === 'funding') return <FundingPage />;
+  if (kind === 'contact') return <ContactPage />;
   return <AboutPage />;
 }

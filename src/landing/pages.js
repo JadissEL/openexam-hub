@@ -63,7 +63,8 @@ export const ABOUT = {
   p1: 'OpenExam Hub started at our kitchen table when my wife was preparing for her language certification exams. We saw first-hand how stressful it is to hunt for reliable study material without getting pulled into expensive coaching agencies or ending up on broken links.',
   p2: 'The strange part is that the good material already exists. The CCI Paris, France Éducation international, ETS, Paragon Testing Enterprises, Instituto Cervantes, the Goethe-Institut, the British Council and public broadcasters publish free sample papers and practice for these exams. It is just scattered across dozens of pages, in different languages, with no plan attached.',
   p3: 'So we built the tool we wished we’d had: pick your exam, your level and your date, and get a schedule that points only to those official, free pages. No paywall, now or later. Free. Create a free account to generate your plan.',
-  role: 'Built OpenExam Hub · {write}',
+  role: 'Founder of OpenExam Hub · {write}',
+  founder: 'Jadiss EL ANTAKI is the founder. This page does not list degrees, employers or press quotes. The project is the kitchen-table tool described above, and the code is public.',
   roleWrite: 'write to me',
   peekEyebrow: 'What you actually get',
   peekTitle: 'Real resources, checked every night.',
@@ -77,6 +78,17 @@ export const ABOUT = {
   moreBody: 'Questions about what OpenExam Hub costs, which exams it covers, and how plans are made are answered on the {faq}. Guides on exam scores, fees and requirements are on the {blog}.',
   moreFaq: 'FAQ',
   moreBlog: 'blog'
+};
+
+export const CONTACT = {
+  title: 'Contact',
+  eyebrow: 'Write to OpenExam Hub',
+  intro: 'OpenExam Hub is an independent study planner. It does not register candidates and it does not award results. For a partnership, use the address below. For a correction or a bug, use the public issue tracker.',
+  partnersTitle: 'Partnerships',
+  partnersBody: 'Write to the partnerships address. Say who you are and what you are proposing. There is no form on this page, so the message stays in your own mail.',
+  issuesTitle: 'Corrections and bugs',
+  issuesBody: 'A wrong date, a broken official link, or a bug in the planner belongs in the public issue list. Please include the page address and what you expected to see.',
+  issuesLink: 'Open an issue on GitHub'
 };
 
 export const FUNDING = {

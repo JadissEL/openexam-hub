@@ -434,8 +434,8 @@ export function postHeadTitle(post) {
 }
 
 export function articleJsonLd(post) {
-  // Dates, language and headline come from the post frontmatter. Posts have no named author
-  // field, so the author is the publishing organisation (no invented people).
+  // Dates, language and headline come from the post frontmatter. The visible byline and
+  // this author are the founder; the publisher stays the organisation.
   const data = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -456,7 +456,7 @@ export function articleJsonLd(post) {
         : { '@type': 'Thing', name: examLabel(id) };
     }),
     isPartOf: { '@type': 'Blog', '@id': `${SITE_ORIGIN}/blog#blog`, name: 'OpenExam Hub Blog', url: `${SITE_ORIGIN}/blog` },
-    author: { '@type': 'Organization', '@id': ORG_ID, name: 'OpenExam Hub', url: `${SITE_ORIGIN}/` },
+    author: { '@type': 'Person', name: 'Jadiss EL ANTAKI', url: `${SITE_ORIGIN}/about` },
     publisher: {
       '@type': 'Organization',
       '@id': ORG_ID,

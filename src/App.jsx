@@ -82,6 +82,7 @@ import { BooksPanel } from './BooksPanel.jsx';
 import { PICKER_EXAMS, DEFAULT_PICKER_EXAM, examLabel, pickerExam, normalizeVariant, defaultVariant, parsePlannerQuery, parsePlannerDays, parsePlannerVariant, IELTS_BANDS, ieltsBandLevel } from '../lib/exams.js';
 import StudyToday from './StudyToday.jsx';
 import DashboardAd from './DashboardAd.jsx';
+import { canShowDashboardAd } from './adPolicy.js';
 import AuthGate from './AuthGate.jsx';
 import { track, trackAuth } from './analytics.js';
 import ReviewDeck, { SaveToDeckButton, cardFromPractice, cardIdFor } from './ReviewDeck.jsx';
@@ -3103,7 +3104,12 @@ Never include pirated PDFs, paywalled courses, or third-party blogs. Output stri
               </>
             )}
             {/* AdSense: signed-in dashboard only; renders nothing until configured and consented. */}
-            <DashboardAd enabled={isRegisteredUser(firebaseUser)} />
+            <DashboardAd enabled={canShowDashboardAd({
+              signedIn: isRegisteredUser(firebaseUser),
+              authReady,
+              pathname: typeof window !== 'undefined' ? window.location.pathname : '/app',
+              screen: !authReady ? 'loading' : showAuthModal ? 'login' : noticeIsError ? 'error' : !activeRoadmap ? 'empty' : 'ready'
+            })} />
           </aside>
           )}
         </div>

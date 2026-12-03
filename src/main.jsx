@@ -16,6 +16,7 @@ const loaders = {
   blog: () => import('./blog/BlogClient.jsx'),
   exams: () => import('./seo/ExamRoute.jsx'),
   tools: () => import('./tools/ClbConverter.jsx'),
+  toolsIndex: () => import('./tools/ToolsIndex.jsx'),
   crs: () => import('./tools/CrsLanguagePoints.jsx'),
   cefr: () => import('./tools/CefrConverter.jsx'),
   compare: () => import('./compare/CompareRoute.jsx'),
@@ -33,6 +34,9 @@ function resolveRoute(pathname) {
   if (p === '/privacy') return { key: 'legal', props: { kind: 'privacy' } };
   if (p === '/terms') return { key: 'legal', props: { kind: 'terms' } };
   if (p === '/about') return { key: 'info', props: { kind: 'about' } };
+  if (p === '/contact') return { key: 'info', props: { kind: 'contact' } };
+  if (p === '/study-plans') return { key: 'exams', props: { pathname: p } };
+  if (p === '/tools') return { key: 'toolsIndex', props: {} };
   if (p === '/faq') return { key: 'info', props: { kind: 'faq' } };
   if (p === '/funding') return { key: 'info', props: { kind: 'funding' } };
   if (p === '/exams' || /^\/exams\/[a-z0-9-]+(\/[a-z0-9-]+)?$/.test(p)) return { key: 'exams', props: { pathname: p } };

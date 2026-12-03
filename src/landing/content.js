@@ -3,6 +3,7 @@ import { AI_FRUGALITY_FAQ } from '../aiFrugality.js';
 // If something here stops being true in the code, change it here.
 
 export const CONTACT_EMAIL = 'hello@openexamhub.org';
+export const PARTNERS_EMAIL = 'partners@openexamhub.org';
 export const SUPPORT_EMAIL = 'support@openexamhub.org';
 export const LEGAL_EMAIL = 'legal@openexamhub.org';
 export const REPO_URL = 'https://github.com/JadissEL/openexam-hub';

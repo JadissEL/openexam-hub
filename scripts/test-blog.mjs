@@ -37,7 +37,8 @@ import { relatedPostsFor, RELATED_POST_SLUGS } from '../src/blog/related.js';
 // Exam bodies, public broadcasters and governments only (study plans link nothing else).
 const PLAN_LINK_HOSTS = [
   'canada.ca', 'france-education-international.fr', 'lefrancaisdesaffaires.fr', 'tv5monde.com', 'rfi.fr',
-  'ielts.org', 'britishcouncil.org', 'cambridgeenglish.org', 'goethe.de', 'dw.com', 'vhs-lernportal.de'
+  'ielts.org', 'britishcouncil.org', 'cambridgeenglish.org', 'goethe.de', 'dw.com', 'vhs-lernportal.de',
+  'ambafrance-ca.org', 'uca.fr'
 ];
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -299,7 +300,9 @@ test('BlogPosting and FAQPage JSON-LD are valid', () => {
   assert.equal(article.headline, example.title);
   assert.equal(article.mainEntityOfPage['@id'], `${SITE_ORIGIN}/blog/${example.slug}`);
   assert.equal(article.dateModified, example.updated);
-  assert.equal(article.author['@type'], 'Organization');
+  assert.equal(article.author['@type'], 'Person');
+  assert.equal(article.author.name, 'Jadiss EL ANTAKI');
+  assert.equal(article.author.url, 'https://openexamhub.org/about');
   assert.equal(article.datePublished, example.date);
   const faq = faqJsonLd(example);
   assert.equal(faq['@type'], 'FAQPage');
@@ -741,7 +744,7 @@ if (process.argv.includes('--built')) {
 
   test('study plan pages are prerendered, linked from their guide, in the sitemap, with visible FAQ JSON-LD', () => {
     const sitemap = read('sitemap.xml');
-    assert.equal(PLAN_PAGES.length, 5);
+    assert.equal(PLAN_PAGES.length, 6);
     for (const plan of PLAN_PAGES) {
       const p = planPath(plan);
       const rel = `${p.slice(1)}/index.html`;
@@ -841,7 +844,7 @@ if (process.argv.includes('--built')) {
   });
 
   test('info pages are prerendered with their own title and canonical; FAQ has FAQPage JSON-LD', () => {
-    for (const p of ['/about', '/faq', '/funding', '/privacy', '/terms']) {
+    for (const p of ['/about', '/contact', '/faq', '/funding', '/privacy', '/terms']) {
       const html = read(`${p.slice(1)}/index.html`);
       assert.match(html, new RegExp(`<link rel="canonical" href="https://openexamhub\\.org${p}"`));
       assert.doesNotMatch(html, /<div id="root"><\/div>/, `${p} body should be prerendered`);
@@ -866,6 +869,23 @@ if (process.argv.includes('--built')) {
     const app = read('app/index.html');
     assert.match(app, /<link rel="canonical" href="https:\/\/openexamhub\.org\/app"/);
     assert.match(app, /<title>Study planner · OpenExam Hub<\/title>/);
+    const about = read('about/index.html');
+    assert.match(about, /Jadiss EL ANTAKI/);
+    assert.match(about, /Founder of OpenExam Hub/);
+    const contact = read('contact/index.html');
+    assert.match(contact, /partners@openexamhub\.org/);
+    assert.match(contact, /github\.com\/JadissEL\/openexam-hub\/issues/);
+    const post = read('blog/tef-canada-clb-nclc-express-entry/index.html');
+    assert.match(post, /Jadiss EL ANTAKI/);
+    assert.match(read('study-plans/index.html'), /<h1/);
+    assert.doesNotMatch(read('study-plans/index.html'), /<script type="module"/);
+    assert.match(read('tools/index.html'), /CLB/);
+    assert.match(read('tools/index.html'), /tab=/);
+    for (const guide of ['tcf', 'tcf-canada', 'delf', 'goethe', 'telc']) {
+      const html = read(`exams/${guide}/index.html`);
+      assert.doesNotMatch(html, /coming soon/i, `${guide} still says coming soon`);
+      assert.match(html, /Common mistakes|Erreurs fréquentes|Dates and fees/);
+    }
   });
 
   test('built sitemap lists every indexable page and post, and nothing else (never the 7-URL stub)', () => {
@@ -1046,7 +1066,11 @@ if (process.argv.includes('--built')) {
     assert.match(html, /<script type="module"/);
     assert.doesNotMatch(html, /pagead2\.googlesyndication|adsbygoogle/);
     assert.ok(types(jsonLdBlocks(html)).includes('WebSite'));
-    assert.match(read('app/index.html'), /<div id="root"><\/div>/, '/app shell stays empty');
+    const app = read('app/index.html');
+    assert.match(app, /<div id="root" data-prerendered="app">/);
+    assert.match(app, /What the planner does/);
+    assert.match(app, /Example output/);
+    assert.doesNotMatch(app, /adsbygoogle|pagead2\.googlesyndication/);
   });
 
   test('every prerendered JSON-LD block parses', () => {

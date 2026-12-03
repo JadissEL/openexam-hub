@@ -368,6 +368,11 @@ export function BlogPost({ post, posts = [] }) {
           </h1>
           <p className={`mt-6 ${lead}`}>{post.description}</p>
           <p className={`mt-6 text-[15px] ${muted}`}>
+            {t('blog.byline', { name: 'Jadiss EL ANTAKI' })}
+            {' · '}
+            <a href={href('/about')} className="underline underline-offset-4">{t('nav.about')}</a>
+          </p>
+          <p className={`mt-2 text-[15px] ${muted}`}>
             <span className="font-semibold text-[#1A1714]">{t('blog.asOf', { date: verified })}</span>
             {' '}{t('blog.published', { date: published })}
             {updated ? ` · ${t('blog.updated', { date: updated })}` : ''}.

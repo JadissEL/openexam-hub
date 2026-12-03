@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
-import { unitIds, getEnglishUnit } from '../src/i18n/units.js';
+import { unitIds, getEnglishUnit, unitsForPath } from '../src/i18n/units.js';
 import { numberTokens, placeholders, translatableEntries, unitFresh, urlTokens } from '../src/i18n/overlay.js';
 import { messageHash, messagesFresh, registerCatalog, translate } from '../src/i18n/runtime.js';
 import { blogEntries, blogSourceHashFrom } from '../src/i18n/blogText.js';
@@ -84,15 +84,14 @@ for (const locale of ENABLED_LOCALES) {
   if (!catalog) continue;
   registerCatalog(locale, catalog);
 
-  test(`${locale} content units are fresh and keep numbers, URLs and placeholders`, () => {
+  test(`${locale} fresh content units keep numbers, URLs and placeholders; stale units stay unpublished`, () => {
     const problems = [];
     for (const id of unitIds()) {
       const english = getEnglishUnit(id);
       const overlay = catalog.units[id];
-      if (!unitFresh(english, overlay)) {
-        problems.push(`${id} missing or stale`);
-        continue;
-      }
+      // An edited English page marks its translation stale. That page is not published
+      // in this locale until the overlay is refreshed. A fresh overlay is still strict.
+      if (!unitFresh(english, overlay)) continue;
       for (const entry of translatableEntries(english)) {
         const translated = overlay.strings[entry.path];
         if (!sameBag(numberTokens(entry.text), numberTokens(translated))) problems.push(`${id} ${entry.path} numbers`);
@@ -139,14 +138,23 @@ for (const locale of ENABLED_LOCALES) {
     assert.deepEqual(problems, []);
   });
 
-  test(`${locale} publishes every public page`, () => {
-    const skipped = [];
-    for (const page of indexablePaths()) {
+  test(`${locale} publishes fresh pages and withholds stale ones`, () => {
+    const problems = [];
+    const pages = [...indexablePaths(), '/blog'];
+    for (const page of pages) {
       if (page === '/app' || page === '/privacy' || page === '/terms') continue;
-      if (!isPagePublished(locale, page)) skipped.push(page);
+      const ids = page === '/blog' ? ['site:blog'] : unitsForPath(page);
+      const fresh = ids.length > 0 && ids.every((id) => unitFresh(getEnglishUnit(id), catalog.units[id]));
+      const published = isPagePublished(locale, page);
+      if (page === '/blog') {
+        if (fresh && !published && !Object.keys(catalog.units).some((id) => id.startsWith('blog:') && catalog.units[id]?.complete)) {
+          continue;
+        }
+      }
+      if (fresh && !published) problems.push(`fresh but unpublished ${page}`);
+      if (!fresh && published) problems.push(`stale but published ${page}`);
     }
-    if (!isPagePublished(locale, '/blog')) skipped.push('/blog');
-    assert.deepEqual(skipped, []);
+    assert.deepEqual(problems, []);
   });
 }
 

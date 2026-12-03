@@ -3,7 +3,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SiteHeader, SiteFooter } from '../landing/SiteChrome.jsx';
 import { ink, muted, eyebrow, lead, pageFont } from '../landing/theme.js';
 import { EXAM_PAGES, indefiniteArticle } from './site.js';
-import { planPage, planPath, plansForGuide } from './planPages.js';
+import { PLAN_PAGES, planPage, planPath, plansForGuide } from './planPages.js';
 import { toolPathForGuide } from '../tools/clbContent.js';
 import { useHref, useLocale, useT, useUnit } from '../i18n/LocaleContext.jsx';
 import { isPagePublished, localizedUnit } from '../i18n/publish.js';
@@ -310,31 +310,91 @@ function Faq({ faq }) {
   );
 }
 
-function PlannerCta({ planner, label, relatedPlanner }) {
+function PlannerCta({ planner, label, studyPlan }) {
   const t = useT();
   const href = useHref();
-  const cta = planner || relatedPlanner;
+  const title = planner
+    ? `Turn this into ${indefiniteArticle(planner.label)} ${planner.label} study plan`
+    : studyPlan
+      ? `A written ${label} study plan, from official material`
+      : `Official ${label} material`;
+  const body = planner
+    ? 'OpenExam Hub builds a free day-by-day plan from official, free material like the links on this page. Pick your level and exam date. Free account, no paywall.'
+    : studyPlan
+      ? 'The study plan on this page is a practice schedule built from official free material. The app does not generate a separate personalised plan for this exam, and the schedule does not predict your result.'
+      : `OpenExam Hub does not build a personalised ${label} plan. Use the official pages linked on this page, and confirm dates and fees with the exam body or your test centre.`;
+  const to = planner
+    ? `/app?exam=${encodeURIComponent(planner.exam)}`
+    : studyPlan
+      ? planPath(studyPlan)
+      : '/exams';
+  const cta = planner
+    ? t('exam.buildPlan', { label: planner.label })
+    : studyPlan
+      ? studyPlan.label
+      : t('nav.exams');
   return (
     <section aria-labelledby="plan-title" className="mt-14 rounded-3xl bg-[#1A1714] text-white px-6 sm:px-8 py-8 sm:py-10">
       <h2 id="plan-title" className="font-display text-[28px] sm:text-[32px] tracking-[-0.02em] font-medium">
         {planner
           ? t(indefiniteArticle(planner.label) === 'an' ? 'exam.ctaPlanTitleAn' : 'exam.ctaPlanTitle', { label: planner.label })
-          : t('exam.ctaSoonTitle', { label })}
+          : title}
       </h2>
       <p className="mt-3 text-[16px] sm:text-[17px] leading-relaxed text-[#D9D2C8] max-w-xl">
-        {planner
-          ? t('exam.ctaPlanBody')
-          : relatedPlanner
-            ? t('exam.ctaRelatedBody', { label, related: relatedPlanner.label })
-            : t('exam.ctaNoneBody', { label })}
+        {planner ? t('exam.ctaPlanBody') : body}
       </p>
       <a
-        href={href(cta ? `/app?exam=${encodeURIComponent(cta.exam)}` : '/app')}
+        href={href(to)}
         className="mt-6 inline-flex items-center gap-2 h-12 px-6 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white font-semibold"
       >
-        {planner ? t('exam.buildPlan', { label: planner.label }) : relatedPlanner ? t('exam.buildPlan', { label: relatedPlanner.label }) : t('exam.openPlanner')} <ArrowRight className={arrow} aria-hidden="true" />
+        {cta} <ArrowRight className={arrow} aria-hidden="true" />
       </a>
     </section>
+  );
+}
+
+function SpecificSections({ difference, mistakes, booking }) {
+  const t = useT();
+  if (!difference?.length && !mistakes?.length && !booking) return null;
+  return (
+    <>
+      {difference?.length ? (
+        <section aria-labelledby="difference-title" className="mt-14 max-w-3xl">
+          <SectionTitle id="difference-title">{t('exam.difference')}</SectionTitle>
+          {difference.map((p) => (
+            <p key={p.slice(0, 48)} className={`mt-4 text-[17px] leading-[1.7] ${muted}`}>{p}</p>
+          ))}
+        </section>
+      ) : null}
+      {mistakes?.length ? (
+        <section aria-labelledby="mistakes-title" className="mt-14 max-w-3xl">
+          <SectionTitle id="mistakes-title">{t('exam.mistakes')}</SectionTitle>
+          <ul className="mt-5 space-y-5">
+            {mistakes.map((item) => (
+              <li key={item.title}>
+                <h3 className={`font-semibold text-[18px] ${ink}`}>{item.title}</h3>
+                <p className={`mt-1 text-[16px] leading-[1.7] ${muted}`}>{item.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {booking ? (
+        <section aria-labelledby="booking-title" className="mt-14 max-w-3xl">
+          <SectionTitle id="booking-title">{t('exam.booking')}</SectionTitle>
+          <p className={`mt-4 text-[17px] leading-[1.7] ${muted}`}>{booking.lead}</p>
+          <ul className="mt-4 space-y-2 text-[16px] leading-snug">
+            {booking.links.map((link) => (
+              <li key={link.url}>
+                <a href={link.url} target="_blank" rel="noopener noreferrer" className="text-[#C2410C] underline underline-offset-4 break-words">
+                  {link.label} <ArrowUpRight className="inline w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </>
   );
 }
 
@@ -727,6 +787,7 @@ export function PlanPage({ guide, slug, posts = [] }) {
               </div>
             ))}
           </dl>
+          {plan.approach ? <p className={`mt-4 text-[17px] leading-[1.7] ${muted}`}>{plan.approach}</p> : null}
           <p className="mt-3 text-[14px] text-[#6B635A]">{plan.factsNote} {(() => {
             const linkText = t('exam.guideLink', { label: guideLabel });
             const more = t('exam.factsMore', { label: guideLabel });
@@ -760,6 +821,8 @@ export function PlanPage({ guide, slug, posts = [] }) {
           </ol>
           <p className={`mt-8 rounded-2xl border border-[#E7C9B4] bg-[#FBF1E9] px-5 py-4 text-[16px] leading-[1.6] text-[#3B352F]`}>{plan.caution}</p>
         </section>
+
+        <SpecificSections mistakes={plan.mistakes} booking={plan.booking} />
 
         <section aria-labelledby="materials-title" className="mt-14 max-w-3xl">
           <SectionTitle id="materials-title">{t('exam.materials')}</SectionTitle>
@@ -872,8 +935,9 @@ export function ExamPage({ slug, posts = [] }) {
         <CompareNote guide={slug} posts={posts} />
         <FormatTable format={c.format} label={c.label} />
         <DeleLevels rows={c.deleLevels} scoring={c.scoring} />
+        <SpecificSections difference={c.difference} mistakes={c.mistakes} booking={c.booking} />
         <Resources groups={c.resources} lastChecked={c.lastChecked} />
-        <PlannerCta planner={c.planner} label={c.label} relatedPlanner={c.relatedPlanner} />
+        <PlannerCta planner={c.planner} label={c.label} studyPlan={plansForGuide(slug)[0]} />
         <Faq faq={c.faq} />
 
         <section aria-labelledby="sources-title" className="mt-14 pt-10 border-t border-[#E7E1D7] max-w-3xl">
@@ -938,6 +1002,33 @@ export function ExamsIndex({ posts = [] }) {
           })}
         </ul>
       </div>
+    </Shell>
+  );
+}
+
+export function StudyPlansIndex() {
+  const t = useT();
+  const href = useHref();
+  return (
+    <Shell>
+      <article className="mx-auto max-w-6xl px-5 sm:px-8 pt-10 sm:pt-16 pb-24">
+        <header className="max-w-3xl">
+          <p className={eyebrow}>{t('nav.plans')}</p>
+          <h1 className={`mt-4 font-display ${ink} text-[38px] sm:text-5xl tracking-[-0.03em] font-medium leading-[1.05]`}>{t('plans.h1')}</h1>
+          <p className={`mt-6 ${lead}`}>{t('plans.lead')}</p>
+        </header>
+        <ul className="mt-12 grid gap-4">
+          {PLAN_PAGES.map((plan) => (
+            <li key={planPath(plan)} className="rounded-2xl border border-[#E7E1D7] bg-white/70 p-6">
+              <h2 className={`font-display ${ink} text-[24px] tracking-[-0.02em] font-medium`}>
+                <a href={href(planPath(plan))} className="hover:text-[#C2410C]">{plan.h1}</a>
+              </h2>
+              <p className={`mt-2 text-[16px] leading-[1.6] ${muted}`}>{plan.description}</p>
+              <p className="mt-3 text-[14px] text-[#6B635A]">{plan.duration} · {plan.level}</p>
+            </li>
+          ))}
+        </ul>
+      </article>
     </Shell>
   );
 }

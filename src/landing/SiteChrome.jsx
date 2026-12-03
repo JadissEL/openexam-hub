@@ -65,11 +65,12 @@ export function SiteHeader() {
   const t = useT();
   const href = useHref();
   const nav = [
-    { href: '/#how', label: t('nav.how') },
     { href: '/exams', label: t('nav.exams') },
+    { href: '/study-plans', label: t('nav.plans') },
+    { href: '/tools', label: t('nav.tools') },
     { href: '/blog', label: t('nav.blog') },
     { href: '/about', label: t('nav.about') },
-    { href: '/faq', label: t('nav.faq') }
+    { href: '/contact', label: t('nav.contact') }
   ];
   return (
     <header className="relative z-20">
@@ -140,6 +141,8 @@ export function SiteFooter() {
       title: t('footer.product'),
       links: [
         { href: '/exams', label: t('footer.allExams') },
+        { href: '/study-plans', label: t('footer.plans') },
+        { href: '/tools', label: t('footer.tools') },
         { href: '/tools/clb-converter', label: t('footer.clb') },
         { href: '/tools/crs-language-points', label: t('footer.crs') },
         { href: '/tools/cefr-converter', label: t('footer.cefr') },
@@ -153,6 +156,7 @@ export function SiteFooter() {
       links: [
         { href: '/about', label: t('footer.about') },
         { href: '/blog', label: t('footer.blog') },
+        { href: '/contact', label: t('footer.contact') },
         { href: TRANSPARENCY_PATH, label: t('footer.transparency') },
         { href: '/funding', label: t('footer.funding') },
         { href: REPO_URL, label: t('footer.github'), external: true },

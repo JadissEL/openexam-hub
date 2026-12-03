@@ -11,6 +11,7 @@ import { examLabel, parsePlannerQuery, parsePlannerVariant, isPlannerDeepLink } 
 import { trackAuth, track, count } from './analytics.js';
 import PlanPreview from './PlanPreview.jsx';
 import { authFormError } from './authForm.js';
+import { PlannerExplainer } from './app/PublicPlanner.jsx';
 
 // Sign-up / log-in page shown on /app to anyone who is not signed in with a real account.
 // The dashboard (tabs, plans, ads, data fetches) is never rendered behind it. The URL (including
@@ -466,6 +467,7 @@ export default function AuthGate({ auth, sampleRoadmap }) {
               Free, no payment details. <a href="/privacy" className="underline">Privacy</a> · <a href="/terms" className="underline">Terms</a> ·{' '}
               <button type="button" data-oe-consent-open className="underline">Cookie settings</button>
             </p>
+            <PlannerExplainer />
           </>
         )}
       </main>

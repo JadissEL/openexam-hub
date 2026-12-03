@@ -10,6 +10,7 @@
 import { officialProfile, LEVELS } from '../../lib/exams.js';
 import seed from '../../scripts/seed-candidates.json' with { type: 'json' };
 import { EXAM_PAGES, examPageBySlug } from './site.js';
+import { EXAM_SPECIFIC } from './examSpecific.js';
 
 const IRCC_LANGUAGE_TESTS =
   'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html';
@@ -366,7 +367,7 @@ const CONTENT = {
     runBy: { name: 'France Éducation international', url: DELF_DALF_CA },
     intro: [
       'DELF (Diplôme d’études en langue française) and DALF (Diplôme approfondi de langue française) are the official French diplomas of France Éducation international. DELF tout public covers levels A1 to B2; DALF covers C1 and C2. Both assess reading, listening, writing and speaking.',
-      'Personalised DELF and DALF study plans are coming soon. In the meantime, the free official sample papers and listening practice are listed below, and you can build a TCF plan — it uses many of the same official French sources.'
+      'Each diploma is one level. The study plan on this site walks through the official sample papers. The app does not generate a separate personalised DELF plan.'
     ],
     facts: [
       ['Awarded by', 'France Éducation international'],
@@ -385,7 +386,7 @@ const CONTENT = {
       },
       {
         q: 'Can OpenExam Hub make a DELF study plan?',
-        a: 'Personalised DELF and DALF plans are coming soon. The official sample papers below are free to use now. Until those plans are ready, you can build a TCF plan, which uses many of the same official French sources.'
+        a: 'The app does not generate a personalised DELF plan. Use the official sample papers and the study plan linked on this page. A TCF plan is a different exam.'
       },
       NOT_AFFILIATED('France Éducation international')
     ],
@@ -505,12 +506,14 @@ export function examContent(slug) {
   if (!page || !build) return null;
   const body = build();
   const { groups, checked } = resourcesFor(body.examIds);
+  const specific = EXAM_SPECIFIC[slug] || {};
+  const merged = { ...body, ...specific };
   return {
     ...page,
-    ...body,
+    ...merged,
     resources: groups,
     lastChecked: checked,
-    related: (body.related || []).map(examPageBySlug).filter(Boolean)
+    related: (merged.related || body.related || []).map(examPageBySlug).filter(Boolean)
   };
 }
 

@@ -13,7 +13,7 @@ import { TOOL_H1, TOOL_DESCRIPTION, TOOL_FAQ, TOOL_LABEL, TOOL_CHROME } from '..
 import { CEFR_TOOL_H1, CEFR_TOOL_DESCRIPTION, CEFR_TOOL_FAQ, CEFR_CONVERTERS, CEFR_CHROME, TCF_CEFR } from '../tools/cefrData.js';
 import { CRS_TOOL_H1, CRS_TOOL_DESCRIPTION, CRS_TOOL_FAQ, CRS_CHROME, CRS_FIRST_LANGUAGE_ROWS, CRS_SECOND_LANGUAGE_ROWS } from '../tools/crsLanguage.js';
 import { TEST_FORMATS, FORMAT_ROW_LABELS, FRENCH_DIPLOMA_ROWS, GERMAN_EXAM_ROWS, IELTS_CEFR, CELPIP_CEFR, PTE_ACADEMIC_CEFR } from '../compare/compareData.js';
-import { HOME, ABOUT, FUNDING } from '../landing/pages.js';
+import { HOME, ABOUT, FUNDING, CONTACT } from '../landing/pages.js';
 import { BLOG_INDEX_TITLE, BLOG_INDEX_DESCRIPTION } from '../blog/meta.js';
 
 const cache = new Map();
@@ -50,6 +50,11 @@ const BUILDERS = {
     headDescription: PAGE_META['/about'].description,
     ...ABOUT
   }),
+  'landing:contact': () => ({
+    headTitle: PAGE_META['/contact'].title,
+    headDescription: PAGE_META['/contact'].description,
+    ...CONTACT
+  }),
   'landing:faq': () => ({
     headTitle: PAGE_META['/faq'].title,
     headDescription: PAGE_META['/faq'].description,
@@ -84,6 +89,14 @@ const BUILDERS = {
     };
   },
   'site:blog': () => ({ headTitle: BLOG_INDEX_TITLE, headDescription: BLOG_INDEX_DESCRIPTION }),
+  'site:study-plans': () => {
+    const meta = routeMeta('/study-plans');
+    return { headTitle: meta.title, headDescription: meta.description, h1: 'Study plans', lead: 'Each plan is written for one exam.' };
+  },
+  'site:tools': () => {
+    const meta = routeMeta('/tools');
+    return { headTitle: meta.title, headDescription: meta.description, h1: 'Free exam tools', lead: 'Converters and comparisons from official tables.' };
+  },
   'compareData:shared': () => ({
     formats: TEST_FORMATS,
     rowLabels: FORMAT_ROW_LABELS.map(([id, label]) => ({ id, label })),
@@ -218,6 +231,9 @@ export function getEnglishUnit(id) {
 export function metaUnitFor(path) {
   if (path === '/') return 'landing:home';
   if (path === '/about') return 'landing:about';
+  if (path === '/contact') return 'landing:contact';
+  if (path === '/study-plans') return 'site:study-plans';
+  if (path === '/tools') return 'site:tools';
   if (path === '/faq') return 'landing:faq';
   if (path === '/funding') return 'landing:funding';
   if (path === '/exams') return 'site:exams';

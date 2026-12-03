@@ -1,5 +1,16 @@
 import assert from 'node:assert/strict';
 import { accountChipLabel, accountDisplayName } from '../src/accountLabel.js';
+import { canShowDashboardAd } from '../src/adPolicy.js';
+
+assert.equal(canShowDashboardAd({ signedIn: true, authReady: true, pathname: '/app', screen: 'ready' }), true);
+assert.equal(canShowDashboardAd({ signedIn: true, authReady: true, pathname: '/app/plan', screen: 'ready' }), true);
+for (const screen of ['loading', 'login', 'error', 'empty']) {
+  assert.equal(canShowDashboardAd({ signedIn: true, authReady: true, pathname: '/app', screen }), false, screen);
+}
+assert.equal(canShowDashboardAd({ signedIn: false, authReady: true, pathname: '/app', screen: 'ready' }), false);
+assert.equal(canShowDashboardAd({ signedIn: true, authReady: false, pathname: '/app', screen: 'ready' }), false);
+assert.equal(canShowDashboardAd({ signedIn: true, authReady: true, pathname: '/exams', screen: 'ready' }), false);
+assert.equal(canShowDashboardAd({ signedIn: true, authReady: true, pathname: '/', screen: 'ready' }), false);
 import { DEFAULT_API_TIMEOUT_MS, requestSignal } from '../src/requestSignal.js';
 
 assert.equal(DEFAULT_API_TIMEOUT_MS, 60_000);

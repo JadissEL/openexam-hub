@@ -10,7 +10,7 @@ const PAGES = {
   privacy: {
     title: 'Privacy notice',
     intro:
-      'OpenExam Hub is a small, independent project run by Jadiss El Antaki. This page explains, in plain words, what data the site handles and why.',
+      'OpenExam Hub is a small, independent project run by Jadiss EL ANTAKI. This page explains, in plain words, what data the site handles and why.',
     sections: [
       {
         h: 'In short',
@@ -47,7 +47,7 @@ const PAGES = {
         h: 'Who is responsible',
         body: (
           <p>
-            Jadiss El Antaki runs OpenExam Hub and is responsible for your data. You can reach me at {mail}.
+            Jadiss EL ANTAKI runs OpenExam Hub and is responsible for your data. You can reach me at {mail}.
           </p>
         )
       },

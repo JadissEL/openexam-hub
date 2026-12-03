@@ -8,13 +8,14 @@
 //   - /demo/*              -> byte-range (206) support for the demo video: Static Assets alone always
 //                             answers 200 with the full file, which breaks seeking and Safari playback.
 //   - /transparency[/]     -> 301 /funding (legacy public-books URL)
-//   - /tools[/]            -> 301 /tools/clb-converter (keeps the query, e.g. ?tab=ielts)
+//   - /tools[/]?tab=       -> 301 /tools/clb-converter only when the tools index is not deployed yet
 //   - any path with no matching file -> /app/<tab> deep links get the /app shell (200); everything
 //                             else is a real 404 (every public page is prerendered, so no soft 404s).
 // www.openexamhub.org -> apex 308 is a zone Redirect Rule; the host check below is a backup.
 
 import { sanitizeBeacon } from '../lib/analytics/hits.js';
 import { assetlinksJson } from '../lib/assetlinks.js';
+import { notFoundHtml } from '../lib/notFoundHtml.js';
 
 const APEX = 'openexamhub.org';
 // Client-side routes without their own prerendered file: the dashboard's tab deep links (/app/plan, ...).
@@ -23,9 +24,14 @@ const APP_SHELL_ROUTE = /^\/app\/[^/]+$/;
 const DROP_REQUEST_HEADERS = ['host', 'cf-connecting-ip', 'cf-ipcountry', 'cf-ray', 'cf-visitor', 'cf-worker', 'x-forwarded-proto', 'x-real-ip', 'x-oeh-client-ip', 'x-oeh-client-country', 'x-oeh-proxy-key'];
 
 function notFound() {
-  return new Response('The page could not be found.\n\nNOT_FOUND\n', {
+  const body = notFoundHtml();
+  return new Response(body, {
     status: 404,
-    headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' }
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex'
+    }
   });
 }
 
@@ -153,9 +159,12 @@ export default {
     if (pathname === '/transparency' || pathname === '/transparency/') {
       return Response.redirect(`https://${APEX}/funding${url.search}`, 301);
     }
-    // Short /tools URL (and ?tab=) should open the only tool, the CLB converter.
-    if (pathname === '/tools' || pathname === '/tools/') {
-      return Response.redirect(`https://${APEX}/tools/clb-converter${url.search}`, 301);
+    // Old /tools?tab= links, only when the tools index has not been deployed as a static file.
+    if ((pathname === '/tools' || pathname === '/tools/') && url.searchParams.has('tab')) {
+      const probe = await env.ASSETS.fetch(new Request(new URL('/tools', url), request));
+      if (probe.status === 404) {
+        return Response.redirect(`https://${APEX}/tools/clb-converter${url.search}`, 301);
+      }
     }
     // Locale copies of the study app are not translated. Send them to the English app.
     const localeApp = pathname.match(/^\/(fr|ar|vi|hi|bn|ur|id)(\/app(?:\/.*)?)$/);

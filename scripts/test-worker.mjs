@@ -58,22 +58,37 @@ test('/funding is still served (no redirect loop)', async () => {
   assert.equal(await res.text(), '<html>funding</html>');
 });
 
-test('/tools 301-redirects to /tools/clb-converter', async () => {
+test('/tools without a deployed page is an HTML 404', async () => {
   const res = await fetchPath('/tools');
-  assert.equal(res.status, 301);
-  assert.equal(res.headers.get('location'), 'https://openexamhub.org/tools/clb-converter');
+  assert.equal(res.status, 404);
+  assert.match(res.headers.get('content-type'), /text\/html/);
+  const body = await res.text();
+  assert.match(body, /<h1>/);
+  assert.doesNotMatch(body, /NOT_FOUND/);
+  assert.match(body, /href="\/contact"/);
 });
 
-test('/tools/ 301-redirects to /tools/clb-converter', async () => {
+test('/tools/ without a deployed page is an HTML 404', async () => {
   const res = await fetchPath('/tools/');
-  assert.equal(res.status, 301);
-  assert.equal(res.headers.get('location'), 'https://openexamhub.org/tools/clb-converter');
+  assert.equal(res.status, 404);
+  assert.match(res.headers.get('content-type'), /text\/html/);
 });
 
-test('/tools keeps the query string, including ?tab=', async () => {
+test('/tools?tab= still 301s to the converter when the tools index is not deployed', async () => {
   const res = await fetchPath('/tools?tab=ielts');
   assert.equal(res.status, 301);
   assert.equal(res.headers.get('location'), 'https://openexamhub.org/tools/clb-converter?tab=ielts');
+});
+
+test('/tools?tab= is served as the tools index once that page exists', async () => {
+  assets.set('/tools', '<html>tools index</html>');
+  try {
+    const res = await fetchPath('/tools?tab=ielts');
+    assert.equal(res.status, 200);
+    assert.equal(await res.text(), '<html>tools index</html>');
+  } finally {
+    assets.delete('/tools');
+  }
 });
 
 test('/tools/clb-converter is still served (no redirect loop)', async () => {
@@ -126,9 +141,17 @@ test('/ar/app/plan 301-redirects to /app/plan', async () => {
   assert.equal(res.headers.get('location'), 'https://openexamhub.org/app/plan');
 });
 
-test('unknown paths stay 404', async () => {
+test('unknown paths stay 404 and return HTML, not a plain-text token', async () => {
   const res = await fetchPath('/no-such-page');
   assert.equal(res.status, 404);
+  assert.match(res.headers.get('content-type'), /text\/html/);
+  const body = await res.text();
+  assert.match(body, /Page not found/);
+  assert.doesNotMatch(body, /NOT_FOUND/);
+  assert.match(body, /href="\/exams"/);
+  assert.match(body, /href="\/study-plans"/);
+  assert.match(body, /href="\/privacy"/);
+  assert.match(body, /href="\/terms"/);
 });
 
 test('www host 308-redirects to the apex over https', async () => {

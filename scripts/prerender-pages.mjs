@@ -4,7 +4,7 @@
  * - /about, /faq, /funding, /privacy, /terms: full HTML in #root, module script kept, so the React
  *   page takes over on load (src/main.jsx waits for the page chunk before rendering, no flash).
  * - /exams, /exams/<slug> and /exams/<slug>/<plan>: full static HTML, no module script (like the blog).
- * - /app: correct head only (the study app is client-only).
+ * - /app: signed-out explainer in #root (data-prerendered="app"); the study app replaces it after sign-in.
  * - /: the landing page is rendered into dist/index.html (hydrated). The root carries
  *   data-prerendered="landing" so src/main.jsx discards that markup if the file is ever served as
  *   an SPA fallback for another path (vite preview, Vercel previews). Cloudflare serves /app and
@@ -28,7 +28,7 @@ import { isPagePublished, localizedRouteMeta } from '../src/i18n/publish.js';
 import { registerCatalog, translate } from '../src/i18n/runtime.js';
 import { loadCatalog } from './load-catalog.mjs';
 
-const HYDRATED = ['/about', '/faq', '/funding', '/privacy', '/terms'];
+const HYDRATED = ['/about', '/contact', '/faq', '/funding', '/privacy', '/terms'];
 
 /**
  * Real numbers for the /funding books, fetched once at build time from the public GET /api/stats
@@ -84,6 +84,7 @@ async function bundleSsr() {
 
 const INFO_CRUMB = {
   '/about': 'crumb.about',
+  '/contact': 'nav.contact',
   '/faq': 'crumb.faq',
   '/funding': 'crumb.funding',
   '/privacy': 'crumb.privacy',
@@ -335,7 +336,17 @@ export async function prerenderPages(distDir, template, args) {
     emit(p, () => stripModuleScripts(injectRoot(headFor(p, jsonLd), ssr.renderPage(p, posts, locale))));
   }
 
-  emit('/app', () => headFor('/app'));
+  emit('/app', () => injectRoot(headFor('/app'), ssr.renderPage('/app', posts, locale)).replace('<div id="root">', '<div id="root" data-prerendered="app">'));
+
+  const plansLd = [crumbs([{ name: homeName, path: '/' }, { name: 'Study plans', path: '/study-plans' }])];
+  emit('/study-plans', () => stripModuleScripts(injectRoot(headFor('/study-plans', plansLd), ssr.renderPage('/study-plans', posts, locale))));
+
+  const toolsLd = [crumbs([{ name: homeName, path: '/' }, { name: 'Tools', path: '/tools' }])];
+  emit('/tools', () => {
+    let html = stripModuleScripts(injectRoot(headFor('/tools', toolsLd), ssr.renderPage('/tools', posts, locale)));
+    const bounce = '<script>/* Keep old ?tab= links working once this file is served instead of the Worker redirect. */(function(){var t=new URLSearchParams(location.search).get("tab");if(t)location.replace("/tools/clb-converter?tab="+encodeURIComponent(t));})();</script>';
+    return html.replace('</body>', `${bounce}</body>`);
+  });
 
   const indexLd = [crumbs([{ name: homeName, path: '/' }, { name: translate(locale, 'crumb.exams'), path: '/exams' }])];
   emit('/exams', () => stripModuleScripts(injectRoot(headFor('/exams', indexLd), ssr.renderPage('/exams', posts, locale))));
