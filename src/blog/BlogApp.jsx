@@ -53,9 +53,10 @@ export function formatDate(iso, locale = 'en') {
   });
 }
 
-function PageShell({ title, children, lang = 'en' }) {
+function PageShell({ title, children }) {
+  const locale = useLocale();
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-[#1A1714] antialiased" style={pageFont} lang={lang}>
+    <div className="min-h-screen bg-[#F7F5F0] text-[#1A1714] antialiased" style={pageFont} lang={localeMeta(locale).htmlLang}>
       <SiteHeader />
       <main id="main">{children}</main>
       <SiteFooter />
@@ -64,10 +65,11 @@ function PageShell({ title, children, lang = 'en' }) {
 }
 
 function ExamFilter({ exams, active }) {
+  const t = useT();
   const href = useHref();
   const allActive = !active;
   return (
-    <nav aria-label="Filter by exam" className="flex flex-wrap gap-2">
+    <nav aria-label={t('blog.filterByExam')} className="flex flex-wrap gap-2">
       <a
         href={href('/blog')}
         aria-current={allActive ? 'page' : undefined}
@@ -75,7 +77,7 @@ function ExamFilter({ exams, active }) {
           allActive ? 'bg-[#1A1714] text-white' : 'bg-white border border-[#E7E1D7] text-[#3B352F] hover:border-[#1A1714]'
         }`}
       >
-        All exams
+        {t('blog.allExams')}
       </a>
       {exams.map((id) => {
         const isActive = active === id;
@@ -125,11 +127,11 @@ function PostCard({ post, first = false }) {
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[#6B635A]">
         <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
         <span aria-hidden="true">·</span>
-        <span>{post.readingMinutes} min read</span>
+        <span>{t('blog.minutes', { minutes: post.readingMinutes })}</span>
         {post.draft ? (
           <>
             <span aria-hidden="true">·</span>
-            <span className="uppercase tracking-[0.14em] font-semibold text-[#9A3412]">Example draft</span>
+            <span className="uppercase tracking-[0.14em] font-semibold text-[#9A3412]">{t('blog.draftBadge')}</span>
           </>
         ) : null}
       </div>
@@ -148,7 +150,7 @@ function PostCard({ post, first = false }) {
         {post.audience.map((id) => (
           <li key={id}>
             <span className="inline-flex items-center h-7 px-2.5 rounded-full border border-[#E7E1D7] text-[13px] text-[#5C554C]">
-              {AUDIENCE_LABELS[id] || id}
+              {t(`blog.audience.${id}`) || id}
             </span>
           </li>
         ))}
@@ -158,14 +160,14 @@ function PostCard({ post, first = false }) {
 }
 
 function EmptyList() {
+  const t = useT();
   return (
     <div className="py-16 max-w-2xl">
       <h2 className={`font-display ${ink} text-[28px] sm:text-[32px] tracking-[-0.02em] font-medium`}>
-        Articles coming soon
+        {t('blog.emptyTitle')}
       </h2>
       <p className={`mt-4 ${lead}`}>
-        The first guides on language exams — for students, professionals and immigration applicants — are on the way.
-        If you want to be notified, write to{' '}
+        {t('blog.emptyBody')}{' '}
         <a className="text-[#C2410C] underline underline-offset-4" href="mailto:hello@openexamhub.org">hello@openexamhub.org</a>.
       </p>
     </div>
@@ -188,17 +190,18 @@ function examGuidesFor(tags) {
 }
 
 function ExamGuideLinks({ tags, className = '' }) {
+  const t = useT();
   const href = useHref();
   const guides = examGuidesFor(tags);
   if (!guides.length) return null;
   return (
     <p className={`text-[15px] ${muted} ${className}`}>
-      <span className="font-semibold text-[#1A1714]">Exam {guides.length === 1 ? 'guide' : 'guides'}:</span>{' '}
+      <span className="font-semibold text-[#1A1714]">{guides.length === 1 ? t('blog.guidesOne') : t('blog.guidesMany')}</span>{' '}
       {guides.map((g, i) => (
         <React.Fragment key={g.slug}>
           {i > 0 ? ', ' : null}
           <a href={href(`/exams/${g.slug}`)} className="text-[#C2410C] underline underline-offset-4">
-            {g.label} format and free official practice
+            {t('blog.guidePractice', { label: g.label })}
           </a>
         </React.Fragment>
       ))}
@@ -215,43 +218,43 @@ export function BlogIndex({ posts, exam = null }) {
   const title = exam ? `Blog · ${examLabel(exam)}` : 'Blog';
   const intro = exam
     ? t('blog.tagDescription', { exam: examLabel(exam) })
-    : 'Practical guides on language exams: what they are used for, who asks for them, and when to start preparing. Written for students, professionals and immigration applicants.';
+    : t('blog.indexIntro');
 
   return (
     <PageShell title={title}>
       <header className="mx-auto max-w-6xl px-5 sm:px-8 pt-10 sm:pt-16 pb-6 sm:pb-8">
-        <p className={eyebrow}>{exam ? t('crumb.blog') : 'From OpenExam Hub'}</p>
+        <p className={eyebrow}>{exam ? t('crumb.blog') : t('blog.fromHub')}</p>
         <h1 className={`mt-4 font-display ${ink} text-5xl sm:text-6xl tracking-[-0.03em] font-medium leading-[1.02]`}>
-          {exam ? `${examLabel(exam)} guides` : t('crumb.blog')}
+          {exam ? t('blog.guidesTitle', { exam: examLabel(exam) }) : t('crumb.blog')}
         </h1>
         <p className={`mt-6 max-w-3xl ${lead}`}>{intro}</p>
         <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
           <ExamFilter exams={exams} active={exam} />
           <a href={href('/blog/rss.xml')} className={`inline-flex items-center gap-2 text-[14px] font-medium ${muted} hover:text-[#C2410C]`}>
-            <Rss className="w-4 h-4" aria-hidden="true" /> RSS feed
+            <Rss className="w-4 h-4" aria-hidden="true" /> {t('blog.rss')}
           </a>
         </div>
         {exam ? <ExamGuideLinks tags={[exam]} className="mt-6" /> : null}
         {exam === 'IELTS' ? (
           <p className={`mt-3 text-[15px] ${muted}`}>
-            Comparing English tests? See the{' '}
-            <a href={href('/exams/toefl')} className="text-[#C2410C] underline underline-offset-4">TOEFL iBT 2026 format guide and free ETS practice</a>.
+            {t('blog.compareToefl')}{' '}
+            <a href={href('/exams/toefl')} className="text-[#C2410C] underline underline-offset-4">{t('blog.toeflGuide')}</a>.
           </p>
         ) : null}
         {!exam ? (
           <p className={`mt-3 text-[15px] ${muted}`}>
-            Questions about how OpenExam Hub works? <a href={href('/faq')} className="text-[#C2410C] underline underline-offset-4">Read the FAQ</a>.
+            {t('blog.howWorks')} <a href={href('/faq')} className="text-[#C2410C] underline underline-offset-4">{t('blog.readFaq')}</a>.
           </p>
         ) : null}
         {exam && !knownExam ? (
-          <p className={`mt-8 ${muted}`}>There is no exam called “{exam}” on OpenExam Hub.</p>
+          <p className={`mt-8 ${muted}`}>{t('blog.unknownExam', { exam })}</p>
         ) : null}
       </header>
-      <section className="mx-auto max-w-6xl px-5 sm:px-8 pb-24" aria-label="Articles">
+      <section className="mx-auto max-w-6xl px-5 sm:px-8 pb-24" aria-label={t('blog.articles')}>
         {list.length ? list.map((post, i) => <PostCard key={post.slug} post={post} first={i === 0} />) : <EmptyList />}
         {exam ? (
           <p className="mt-10">
-            <a href={href('/blog')} className="text-[#C2410C] underline underline-offset-4">All blog posts</a>
+            <a href={href('/blog')} className="text-[#C2410C] underline underline-offset-4">{t('blog.allPosts')}</a>
           </p>
         ) : null}
       </section>
@@ -260,14 +263,15 @@ export function BlogIndex({ posts, exam = null }) {
 }
 
 function TableOfContents({ headings }) {
+  const t = useT();
   if (!headings?.length) return null;
   return (
     <nav aria-labelledby="toc-title" className="lg:sticky lg:top-8">
       <details className="group rounded-2xl border border-[#E7E1D7] bg-white/70 px-5 py-4" open>
         <summary className="cursor-pointer list-none font-semibold text-[15px] text-[#1A1714] [&::-webkit-details-marker]:hidden flex items-center justify-between gap-3">
-          <span id="toc-title">On this page</span>
-          <span className="lg:hidden text-[13px] font-medium text-[#6B635A] group-open:hidden">Show</span>
-          <span className="lg:hidden text-[13px] font-medium text-[#6B635A] hidden group-open:inline">Hide</span>
+          <span id="toc-title">{t('blog.onThisPage')}</span>
+          <span className="lg:hidden text-[13px] font-medium text-[#6B635A] group-open:hidden">{t('blog.show')}</span>
+          <span className="lg:hidden text-[13px] font-medium text-[#6B635A] hidden group-open:inline">{t('blog.hide')}</span>
         </summary>
         <ol className="mt-3 space-y-2 text-[15px] leading-snug text-[#3B352F]">
           {headings.map((h) => (
@@ -287,7 +291,7 @@ function RoadmapCta({ exams }) {
   if (!exams?.length) {
     return (
       <a href={href('/app')} className="mt-4 inline-flex items-center gap-2 h-12 px-6 rounded-full bg-[#C2410C] hover:bg-[#9A3412] text-white font-semibold">
-        Build a free study plan <ArrowRight className={arrow} aria-hidden="true" />
+        {t('blog.buildStudyPlan')} <ArrowRight className={arrow} aria-hidden="true" />
       </a>
     );
   }
@@ -338,9 +342,9 @@ export function BlogPost({ post, posts = [] }) {
   const updated = post.updated && post.updated !== post.date ? formatDate(post.updated, locale) : null;
 
   return (
-    <PageShell title={post.title} lang={post.lang}>
+    <PageShell title={post.title}>
       <article className="mx-auto max-w-6xl px-5 sm:px-8 pt-10 sm:pt-16 pb-24">
-        <nav aria-label="Breadcrumb" className="text-[14px]">
+        <nav aria-label={t('nav.breadcrumb')} className="text-[14px]">
           <a href={href('/')} className="text-[#C2410C] underline underline-offset-4">{t('crumb.home')}</a>
           <span className="text-[#6B635A]"> / </span>
           <a href={href('/blog')} className="text-[#C2410C] underline underline-offset-4">{t('crumb.blog')}</a>
@@ -380,14 +384,14 @@ export function BlogPost({ post, posts = [] }) {
             {post.audience.map((id) => (
               <li key={id}>
                 <span className="inline-flex items-center h-7 px-2.5 rounded-full border border-[#E7E1D7] text-[13px] text-[#5C554C]">
-                  {AUDIENCE_LABELS[id] || id}
+                  {t(`blog.audience.${id}`) || id}
                 </span>
               </li>
             ))}
           </ul>
           <ExamGuideLinks tags={post.exams} className="mt-5" />
           <p className={`mt-2 text-[15px] ${muted}`}>
-            Questions about OpenExam Hub? <a href={href('/faq')} className="text-[#C2410C] underline underline-offset-4">Read the FAQ</a>.
+            {t('blog.questions')} <a href={href('/faq')} className="text-[#C2410C] underline underline-offset-4">{t('blog.readFaq')}</a>.
           </p>
         </header>
 
@@ -433,7 +437,7 @@ export function BlogPost({ post, posts = [] }) {
                 <h2 id="sources-title" className={`font-display ${ink} text-[28px] sm:text-[32px] tracking-[-0.02em] font-medium`}>
                   {t('blog.sources')}
                 </h2>
-                <p className={`mt-3 text-[15px] ${muted}`}>Official pages this article draws on. Last checked {verified}.</p>
+                <p className={`mt-3 text-[15px] ${muted}`}>{t('blog.sourcesLead', { date: verified })}</p>
                 <ol className="mt-5 space-y-3 text-[16px] leading-snug">
                   {post.sources.map((s) => (
                     <li key={s.url}>
@@ -450,10 +454,10 @@ export function BlogPost({ post, posts = [] }) {
 
             <section aria-labelledby="cta-title" className="mt-14 rounded-3xl bg-[#1A1714] text-white px-6 sm:px-8 py-8 sm:py-10">
               <h2 id="cta-title" className="font-display text-[28px] sm:text-[32px] tracking-[-0.02em] font-medium">
-                Turn this into a day-by-day plan
+                {t('blog.ctaTitle')}
               </h2>
               <p className="mt-3 text-[16px] sm:text-[17px] leading-relaxed text-[#D9D2C8] max-w-xl">
-                OpenExam Hub builds a free study plan from official, free exam material. Create a free account to generate yours.
+                {t('blog.ctaBody')}
               </p>
               <RoadmapCta exams={post.exams} />
             </section>
@@ -472,12 +476,12 @@ export function BlogNotFound() {
     <PageShell title={t('blog.notFound')}>
       <div className="mx-auto max-w-6xl px-5 sm:px-8 pt-16 pb-32">
         <p className={eyebrow}>{t('crumb.blog')}</p>
-        <h1 className={`mt-4 font-display ${ink} text-5xl tracking-[-0.03em] font-medium`}>This post isn’t here</h1>
+        <h1 className={`mt-4 font-display ${ink} text-5xl tracking-[-0.03em] font-medium`}>{t('blog.notFoundH1')}</h1>
         <p className={`mt-6 max-w-xl ${lead}`}>
-          The link may be mistyped, or the article is still a draft. See every published post on the blog.
+          {t('blog.notFoundBody')}
         </p>
         <a href={href('/blog')} className="mt-8 inline-flex items-center gap-2 text-[#C2410C] font-semibold underline underline-offset-4">
-          Back to the blog <ArrowRight className={arrow} aria-hidden="true" />
+          {t('blog.back')} <ArrowRight className={arrow} aria-hidden="true" />
         </a>
       </div>
     </PageShell>

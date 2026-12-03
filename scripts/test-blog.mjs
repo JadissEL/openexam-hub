@@ -808,7 +808,7 @@ if (process.argv.includes('--built')) {
     assert.ok(goethe.includes('href="/blog/german-exams-visa-university-professional-recognition"'));
 
     const chipHrefs = (html) => {
-      const m = html.match(/Exam(?: <!-- -->)?guides?(?:<!-- -->)?:<\/span>([\s\S]*?)<\/p>/);
+      const m = html.match(/Exam(?: <!-- -->| )guides?(?:<!-- -->)?:<\/span>([\s\S]*?)<\/p>/);
       assert.ok(m, 'missing Exam guide chip');
       return [...m[1].matchAll(/href="([^"]+)"/g)].map((x) => x[1]);
     };
