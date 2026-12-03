@@ -1,0 +1,18 @@
+{
+  "exams": {
+    "sourceHash": "b53fd2a3b2cdd21d7d5dcb7902ac0a7254fb2e38a0301bf111a1bfb7efb7332a",
+    "strings": {
+      "headTitle": "أدلة اختبارات اللغة: TEF Canada وTCF وIELTS وTOEFL وCELPIP وDELF وGoethe وDELE",
+      "headDescription": "أدلة مجانية لأبرز اختبارات اللغة للدراسة والعمل والهجرة: الصيغ والمدد الرسمية، وطريقة عرض الدرجات، ومواد التدريب الرسمية المجانية لكل اختبار.",
+      "h1": "أدلة اختبارات اللغة",
+      "eyebrow": "أدلة الاختبارات"
+    }
+  },
+  "blog": {
+    "sourceHash": "62dbbbe4a59fb82ba27db438f3ba87f82a3c3fed6fa8792fe302c939a9cbb618",
+    "strings": {
+      "headTitle": "المدونة · OpenExam Hub",
+      "headDescription": "أدلة عن اختبارات اللغة للطلاب والمهنيين ومتقدمي طلبات الهجرة: فيم تُستخدم، ومن يطلبها، ومتى تبدأ التحضير."
+    }
+  }
+}

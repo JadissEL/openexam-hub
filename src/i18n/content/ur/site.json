@@ -1,0 +1,18 @@
+{
+  "exams": {
+    "sourceHash": "b53fd2a3b2cdd21d7d5dcb7902ac0a7254fb2e38a0301bf111a1bfb7efb7332a",
+    "strings": {
+      "headTitle": "زبان کے امتحانی رہنما: TEF Canada، TCF، IELTS، TOEFL، CELPIP، DELF، Goethe، DELE",
+      "headDescription": "تعلیم، کام اور امیگریشن کے بڑے زبان کے امتحانات کے مفت رہنما: سرکاری فارمیٹ اور اوقات، اسکور کیسے بتائے جاتے ہیں، اور ہر امتحان کا مفت سرکاری مشق مواد۔",
+      "h1": "زبان کے امتحانی رہنما",
+      "eyebrow": "امتحانی رہنما"
+    }
+  },
+  "blog": {
+    "sourceHash": "62dbbbe4a59fb82ba27db438f3ba87f82a3c3fed6fa8792fe302c939a9cbb618",
+    "strings": {
+      "headTitle": "بلاگ · OpenExam Hub",
+      "headDescription": "طلبہ، پیشہ ور افراد اور امیگریشن کے درخواست دہندگان کے لیے زبان کے امتحانات کے رہنما: یہ کس کام آتے ہیں، کون مانگتا ہے، اور تیاری کب شروع کریں۔"
+    }
+  }
+}
