@@ -94,17 +94,18 @@ function ReferenceTable({ table }) {
   const t = useT();
   const copy = useUnit('tool:clb');
   const scheme = table.scheme;
+  const label = table.id === 'TEF_NEW_699' ? t('clb.tef699Label') : table.label;
   return (
     <div className="mt-5 first:mt-0">
-      <h3 className={`font-display ${ink} text-[20px] tracking-[-0.01em] font-medium`}>{table.label}</h3>
+      <h3 className={`font-display ${ink} text-[20px] tracking-[-0.01em] font-medium`}>{label}</h3>
       <div
         className="mt-3 overflow-x-auto rounded-2xl border border-[#E7E1D7] bg-white/70 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1714] focus-visible:ring-offset-2"
         tabIndex={0}
         role="region"
-        aria-label={copy.regions[table.id] || `IRCC ${table.short || table.label} table`}
+        aria-label={copy.regions[table.id] || `IRCC ${table.short || label} table`}
       >
         <table className="w-full text-left text-[15px] leading-snug">
-          <caption className="sr-only">{fill(table.listed ? copy.captionListed : copy.captionRange, { label: table.label, scheme })}</caption>
+          <caption className="sr-only">{fill(table.listed ? copy.captionListed : copy.captionRange, { label, scheme })}</caption>
           <thead className="bg-[#F1EDE5] text-[#3B352F]">
             <tr>
               <th scope="col" className="px-4 py-3 font-semibold whitespace-nowrap">{scheme}</th>

@@ -74,10 +74,13 @@ export function SkillTable({ tests, skill, levelHeader = 'CLB' }) {
   );
 }
 
+const KIND_KEY = { DELF_DALF: 'compare.kindDelf', TCF_FRENCH: 'compare.kindTcf' };
+
 function FormatTable({ tests, rowLabels }) {
+  const t = useT();
   const shared = useUnit('compareData:shared');
   const labels = rowLabels || shared.rowLabels;
-  const formats = tests.map((id) => shared.formats[id]).filter(Boolean);
+  const formats = tests.map((id) => (shared.formats?.[id] ? { id, ...shared.formats[id] } : null)).filter(Boolean);
   const joined = formats.map((f) => f.name).join(shared.joinAnd);
   return (
     <div className={regionCls} tabIndex={0} role="region" aria-label={fill(shared.formatRegion, { names: joined })}>
@@ -96,7 +99,7 @@ function FormatTable({ tests, rowLabels }) {
             <tr key={row.id}>
               <th scope="row" className={`px-4 py-3 font-semibold ${ink} whitespace-nowrap`}>{row.label}</th>
               {formats.map((f) => (
-                <td key={f.name} className={`px-4 py-3 min-w-[14rem] ${muted}`}>{f.rows[row.id]}</td>
+                <td key={f.name} className={`px-4 py-3 min-w-[14rem] ${muted}`}>{row.id === 'kind' && KIND_KEY[f.id] ? t(KIND_KEY[f.id]) : f.rows[row.id]}</td>
               ))}
             </tr>
           ))}

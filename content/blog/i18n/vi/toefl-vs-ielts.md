@@ -81,7 +81,7 @@ TOEFL không có phiên bản General Training riêng trên các trang ETS chún
 
 Bảng này chỉ gồm các sự kiện từ các trang được liên kết. Khi một số là tuyên bố của chính nhà cung cấp, bảng nói vậy.
 
-| | TOEFL iBT | IELTS |
+| Tiêu chí | TOEFL iBT | IELTS |
 | --- | --- | --- |
 | Do ai tổ chức | ETS | British Council, Cambridge English và IDP Australia (quan hệ đối tác IELTS) |
 | Phiên bản | Một bài ETS mô tả; trung tâm thi hoặc Home Edition | Academic, General Training, UKVI |

@@ -3,7 +3,8 @@ import { API_BASE, SERVER_ENABLED } from './firebaseConfig.js';
 import { FIVE_YEAR_GOAL_EUR } from './funding.js';
 import { AI_FRUGALITY_INTRO, AI_FRUGALITY_POINTS, AI_FRUGALITY_TITLE } from './aiFrugality.js';
 import { EXPENSES, expensesTotalEur, formatEur, formatMoney, netBalanceEur } from './expenses.js';
-import { useT, useUnit } from './i18n/LocaleContext.jsx';
+import { useLocale, useT, useUnit } from './i18n/LocaleContext.jsx';
+import { localeMeta } from './i18n/locales.js';
 
 const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
 
@@ -101,7 +102,7 @@ function formatTokens(n) {
   return v.toLocaleString('en-GB');
 }
 
-function cacheLine(stats) {
+function cacheLine(stats, t) {
   if (!stats) return null;
   const built = Number(stats.plansBuilt) || 0;
   const hits = Number(stats.cacheHits) || 0;
@@ -109,16 +110,18 @@ function cacheLine(stats) {
   const rate = stats.cacheHitRate;
   if (!(sample > 0) || rate == null || !Number.isFinite(Number(rate))) return null;
   const pct = Math.round(Number(rate) * 100);
-  return `${pct}% of plans so far have been served from the shared cache (${hits.toLocaleString('en-GB')} of ${sample.toLocaleString('en-GB')}).`;
+  const fmt = (n) => n.toLocaleString('en-GB');
+  return t('books.cacheLine', { pct, hits: fmt(hits), sample: fmt(sample) });
 }
 
 export function AiFrugality({ variant = 'page', stats }) {
+  const t = useT();
   const funding = useUnit('landing:funding');
   const title = funding?.frugality?.title || AI_FRUGALITY_TITLE;
   const intro = funding?.frugality?.intro || AI_FRUGALITY_INTRO;
   const points = funding?.frugality?.points || AI_FRUGALITY_POINTS;
   const isPage = variant === 'page';
-  const line = cacheLine(stats);
+  const line = cacheLine(stats, t);
   return (
     <section aria-labelledby="ai-frugality-title" className={isPage ? 'mt-16 max-w-4xl' : ''}>
       <h3 id="ai-frugality-title" className={isPage ? 'font-display text-[22px] font-medium text-[#1A1714]' : 'text-xs font-bold uppercase tracking-wider text-neutral-500'}>
@@ -140,16 +143,17 @@ export function AiFrugality({ variant = 'page', stats }) {
   );
 }
 
-function asOfLabel(iso) {
+function asOfLabel(iso, locale) {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return null;
-  // Fixed UTC format so the server render and the hydrating client agree.
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  return `${d.getUTCDate()} ${months[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+  // UTC so the server render and the hydrating client agree.
+  const dateLocale = localeMeta(locale || 'en').dateLocale;
+  return new Intl.DateTimeFormat(dateLocale, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(d);
 }
 
 export function BooksPanel({ variant = 'page', treasury, usage, usageTotal, stats, earnings: earningsProp, loaded = true, error = false, asOf = null }) {
   const t = useT();
+  const locale = useLocale();
   const expenseCopy = useUnit('landing:expenses');
   const isPage = variant === 'page';
   const wrap = isPage ? 'text-[#1A1714]' : 'text-neutral-800';
@@ -166,7 +170,7 @@ export function BooksPanel({ variant = 'page', treasury, usage, usageTotal, stat
   const pendingText = error ? t('books.unavailable') : t('books.loading');
   const pendingCls = `mt-2 text-base font-medium ${muted}`;
   const valueCls = `mt-2 text-2xl font-bold tabular-nums ${isPage ? 'text-[#1A1714]' : 'text-neutral-900'}`;
-  const asOfText = asOf ? asOfLabel(asOf) : null;
+  const asOfText = asOf ? asOfLabel(asOf, locale) : null;
 
   return (
     <div className={`space-y-8 ${wrap}`}>
@@ -186,7 +190,7 @@ export function BooksPanel({ variant = 'page', treasury, usage, usageTotal, stat
           <h3 className={h}>{t('books.expenses')}</h3>
           <p className={loaded ? valueCls : pendingCls}>{loaded ? formatEur(listedEur + aiCost) : pendingText}</p>
           <p className={`mt-1 text-sm ${muted}`}>
-            Recorded costs plus AI usage{pending ? ` · ${pending} amount${pending === 1 ? '' : 's'} pending` : ''}.
+            {t('books.expensesDetail')}{pending ? ` · ${t(pending === 1 ? 'books.pendingOne' : 'books.pendingMany', { count: pending })}` : ''}.
           </p>
         </div>
         <div className={box}>
@@ -195,11 +199,11 @@ export function BooksPanel({ variant = 'page', treasury, usage, usageTotal, stat
           <p className={`mt-1 text-sm ${muted}`}>
             {loaded
               ? net < 0
-                ? 'Earnings minus expenses. The project is out of pocket by this amount so far.'
+                ? t('books.netNegative')
                 : net > 0
-                  ? 'Earnings minus expenses. This is what remains after recorded costs.'
-                  : 'Earnings minus expenses.'
-              : 'Earnings minus expenses.'}
+                  ? t('books.netPositive')
+                  : t('books.netEven')
+              : t('books.netEven')}
           </p>
         </div>
       </div>
@@ -217,7 +221,7 @@ export function BooksPanel({ variant = 'page', treasury, usage, usageTotal, stat
                   <p className={`text-sm mt-1 ${muted}`}>
                     {e.date}
                     {' · '}
-                    {e.kind === 'monthly' ? 'Monthly' : 'One-off'}
+                    {e.kind === 'monthly' ? t('books.monthly') : t('books.oneOff')}
                     {e.currency !== 'EUR' && e.amount != null
                       ? ` · ${formatMoney(e.amount, e.currency)}${e.amountEur != null ? ` (${formatEur(e.amountEur)})` : ''}`
                       : ''}
@@ -235,35 +239,35 @@ export function BooksPanel({ variant = 'page', treasury, usage, usageTotal, stat
       </section>
 
       <section aria-labelledby="ai-usage-title" className={isPage ? 'max-w-4xl' : box}>
-        <h3 id="ai-usage-title" className={h}>AI usage this month</h3>
+        <h3 id="ai-usage-title" className={h}>{t('books.aiMonth')}</h3>
         <p className={`mt-2 text-sm ${muted}`}>
-          {monthUsage.month ? `UTC month ${monthUsage.month}. ` : ''}
-          Totals only — no account or personal data. Free-tier calls are counted as €0.
+          {monthUsage.month ? `${t('books.utcMonth', { month: monthUsage.month })} ` : ''}
+          {t('books.aiTotals')}
         </p>
         {loaded ? (
           <dl className={`mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 ${isPage ? '' : 'text-sm'}`}>
             <div>
-              <dt className={muted}>Calls</dt>
+              <dt className={muted}>{t('books.calls')}</dt>
               <dd className="font-semibold tabular-nums text-lg">{formatTokens(monthUsage.calls)}</dd>
             </div>
             <div>
-              <dt className={muted}>Prompt tokens</dt>
+              <dt className={muted}>{t('books.promptTokens')}</dt>
               <dd className="font-semibold tabular-nums text-lg">{formatTokens(monthUsage.promptTokens)}</dd>
             </div>
             <div>
-              <dt className={muted}>Completion tokens</dt>
+              <dt className={muted}>{t('books.completionTokens')}</dt>
               <dd className="font-semibold tabular-nums text-lg">{formatTokens(monthUsage.completionTokens)}</dd>
             </div>
             <div>
-              <dt className={muted}>Cost</dt>
+              <dt className={muted}>{t('books.cost')}</dt>
               <dd className="font-semibold tabular-nums text-lg">{formatEur(monthUsage.costEur)}</dd>
             </div>
           </dl>
         ) : (
-          <p className={`mt-3 text-sm ${muted}`}>{error ? 'Usage is not available right now.' : 'Loading usage…'}</p>
+          <p className={`mt-3 text-sm ${muted}`}>{error ? t('books.usageDown') : t('books.usageLoading')}</p>
         )}
         {aiCost > 0 && (Number(monthUsage.costEur) || 0) !== aiCost ? (
-          <p className={`mt-3 text-sm ${muted}`}>Lifetime AI cost included in expenses: {formatEur(aiCost)}.</p>
+          <p className={`mt-3 text-sm ${muted}`}>{t('books.lifetimeAi', { amount: formatEur(aiCost) })}</p>
         ) : null}
       </section>
 

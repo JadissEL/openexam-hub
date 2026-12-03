@@ -24,8 +24,21 @@ const APP_SHELL_ROUTE = /^\/app\/[^/]+$/;
 // Hop-by-hop / host-specific request headers that must not be forwarded to the origin.
 const DROP_REQUEST_HEADERS = ['host', 'cf-connecting-ip', 'cf-ipcountry', 'cf-ray', 'cf-visitor', 'cf-worker', 'x-forwarded-proto', 'x-real-ip', 'x-oeh-client-ip', 'x-oeh-client-country', 'x-oeh-proxy-key'];
 
-function notFound() {
-  const body = notFoundHtml();
+function localeFromPath(pathname) {
+  const match = String(pathname || '').match(new RegExp(`^\\/(${localePrefixPattern()})(?=\\/|$)`));
+  return match ? match[1] : 'en';
+}
+
+/** Unpublished locale copies of /about and /exams/* go to the English page instead of a 404. */
+function englishPageForDisabledLocale(pathname, search) {
+  const path = String(pathname || '').replace(/\/+$/, '') || '/';
+  const match = path.match(new RegExp(`^\\/(${localePrefixPattern()})\\/(about|exams(?:\\/.*)?)$`));
+  if (!match) return null;
+  return Response.redirect(`https://${APEX}/${match[2]}${search || ''}`, 301);
+}
+
+function notFound(pathname) {
+  const body = notFoundHtml(localeFromPath(pathname));
   return new Response(body, {
     status: 404,
     headers: {
@@ -197,7 +210,9 @@ export default {
 
     const asset = await env.ASSETS.fetch(request);
     if (asset.status !== 404) return asset;
-    if (!APP_SHELL_ROUTE.test(pathname)) return notFound();
+    const disabledLocale = englishPageForDisabledLocale(pathname, url.search);
+    if (disabledLocale) return disabledLocale;
+    if (!APP_SHELL_ROUTE.test(pathname)) return notFound(pathname);
     const shell = await env.ASSETS.fetch(new Request(new URL('/app', url), request));
     return new Response(shell.body, { status: 200, headers: shell.headers });
   }

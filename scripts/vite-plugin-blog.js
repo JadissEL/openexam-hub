@@ -28,7 +28,7 @@ import { TAG_INDEX_MIN_POSTS } from './blog-data.mjs';
 import { organizationJsonLd, websiteJsonLd } from '../src/seo/site.js';
 import { localeHead, isPagePublished } from '../src/i18n/publish.js';
 import { ENABLED_LOCALES } from '../src/i18n/locales.js';
-import { registerCatalog } from '../src/i18n/runtime.js';
+import { registerCatalog, translate } from '../src/i18n/runtime.js';
 import { loadCatalog } from './load-catalog.mjs';
 import { postsForLocale } from './blog-data.mjs';
 
@@ -86,8 +86,17 @@ export function applyHead(template, { title, description, canonical, type = 'web
   if (image) {
     html = html.replace(/<meta property="og:image" content="[^"]*"\s*\/>/, `<meta property="og:image" content="${escapeAttr(image)}" />`);
     html = html.replace(/<meta name="twitter:image" content="[^"]*"\s*\/>/, `<meta name="twitter:image" content="${escapeAttr(image)}" />`);
-    if (imageAlt) {
-      html = html.replace(/<meta property="og:image:alt" content="[^"]*"\s*\/>/, `<meta property="og:image:alt" content="${escapeAttr(imageAlt)}" />`);
+  }
+  if (imageAlt) {
+    html = html.replace(/<meta property="og:image:alt" content="[^"]*"\s*\/>/, `<meta property="og:image:alt" content="${escapeAttr(imageAlt)}" />`);
+  }
+  if (lang && lang !== 'en') {
+    const noscript = translate(lang, 'site.noscript');
+    if (noscript && noscript !== 'site.noscript') {
+      html = html.replace(
+        /(<p style="font-family:system-ui,sans-serif;[^"]*">)[\s\S]*?(<\/p>)/,
+        `$1\n        ${escapeAttr(noscript)}\n      $2`
+      );
     }
   }
   const alternateLinks = [
@@ -162,12 +171,13 @@ async function prerender(distDir) {
   const indexHead = blogHead('en', '/blog', BLOG_INDEX_TITLE, BLOG_INDEX_DESCRIPTION);
   const indexHtml = stripModuleScripts(
     injectRoot(
-      applyHead(template, {
-        ...indexHead,
-        type: 'website',
-        jsonLd: [blogIndexJsonLd(posts), blogBreadcrumbJsonLd()],
-        rss: true
-      }),
+        applyHead(template, {
+          ...indexHead,
+          type: 'website',
+          jsonLd: [blogIndexJsonLd(posts), blogBreadcrumbJsonLd()],
+          rss: true,
+          imageAlt: translate('en', 'og.imageAlt')
+        }),
       renderBlog('/blog', posts, 'en')
     )
   );
@@ -222,7 +232,7 @@ async function prerender(distDir) {
     if (!localized.length) continue;
     const head = blogHead(code, '/blog', BLOG_INDEX_TITLE, BLOG_INDEX_DESCRIPTION);
     writePage(distDir, `/${code}/blog`, stripModuleScripts(injectRoot(
-      applyHead(template, { ...head, type: 'website', jsonLd: [blogIndexJsonLd(localized, { url: head.canonical, name: head.title, description: head.description }), blogBreadcrumbJsonLd()], rss: false }),
+      applyHead(template, { ...head, type: 'website', jsonLd: [blogIndexJsonLd(localized, { url: head.canonical, name: head.title, description: head.description }), blogBreadcrumbJsonLd()], rss: false, imageAlt: translate(code, 'og.imageAlt') }),
       renderBlog('/blog', localized, code)
     )));
     for (const post of localized) {
@@ -236,7 +246,7 @@ async function prerender(distDir) {
           type: 'article',
           jsonLd,
           image: post.cover?.imageUrl || `${SITE_ORIGIN}/og-image.jpg`,
-          imageAlt: post.cover?.alt || null,
+          imageAlt: post.cover?.alt || translate(code, 'og.imageAlt'),
           rss: false
         }),
         renderBlog(`/blog/${post.slug}`, localized, code)

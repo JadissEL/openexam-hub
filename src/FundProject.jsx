@@ -36,7 +36,7 @@ export function FundProjectButton({
           <span className="mt-0.5 text-[12px] font-medium text-white/85">{copy.fundSubline}</span>
         ) : null}
       </span>
-      <span className="sr-only"> (opens in a new tab)</span>
+      <span className="sr-only"> {copy.newTab}</span>
     </a>
   );
 }
@@ -56,7 +56,7 @@ export function SecondaryDonationLinks({ lang, className = '', linkClassName = '
           className={linkClassName}
         >
           {copy.supportOn(p.name)}
-          <span className="sr-only"> (opens in a new tab)</span>
+          <span className="sr-only"> {copy.newTab}</span>
         </a>
       ))}
     </div>

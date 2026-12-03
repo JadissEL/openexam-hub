@@ -30,14 +30,19 @@ export function Wordmark({ className = '' }) {
   );
 }
 
-function LanguageSwitcher({ className = '' }) {
+function switcherHref(code, path) {
+  const href = localizePath(code, path);
+  return href.length > 1 && href.endsWith('/') ? href.slice(0, -1) : href;
+}
+
+function LanguageSwitcher({ className = '', labelKey = 'lang.switch' }) {
   const t = useT();
   const locale = useLocale();
   const path = usePathname();
   const codes = publishedLocales(path);
   if (codes.length < 2) return null;
   return (
-    <nav aria-label={t('lang.switch')} className={className}>
+    <nav aria-label={t(labelKey)} className={className}>
       <ul className="flex flex-wrap items-center gap-x-3 gap-y-1">
         {codes.map((code) => {
           const meta = localeMeta(code);
@@ -45,7 +50,7 @@ function LanguageSwitcher({ className = '' }) {
           return (
             <li key={code}>
               <a
-                href={localizePath(code, path)}
+                href={switcherHref(code, path)}
                 hrefLang={meta.htmlLang}
                 lang={meta.htmlLang}
                 aria-current={active ? 'true' : undefined}
@@ -98,7 +103,7 @@ export function SiteHeader() {
               <Menu className="w-5 h-5 group-open:hidden" aria-hidden="true" />
               <X className="w-5 h-5 hidden group-open:inline" aria-hidden="true" />
             </summary>
-            <nav id="mobile-nav" aria-label={t('nav.primary')} className="absolute inset-x-0 top-full bg-[#F7F5F0] border-y border-[#E7E1D7] shadow-[0_20px_40px_-24px_rgba(26,23,20,0.25)]">
+            <nav id="mobile-nav" aria-label={t('nav.menu')} className="absolute inset-x-0 top-full bg-[#F7F5F0] border-y border-[#E7E1D7] shadow-[0_20px_40px_-24px_rgba(26,23,20,0.25)]">
               <ul className="mx-auto max-w-6xl px-5 py-3">
                 {nav.map((n) => (
                   <li key={n.href}>
@@ -135,7 +140,10 @@ export function SiteFooter() {
   const cols = [
     {
       title: t('footer.guides'),
-      links: EXAM_PAGES.map((p) => ({ href: `/exams/${p.slug}`, label: p.label }))
+      links: EXAM_PAGES.map((p) => ({
+        href: `/exams/${p.slug}`,
+        label: p.slug === 'delf' ? t('exam.delfLabel') : p.label
+      }))
     },
     {
       title: t('footer.product'),
@@ -239,7 +247,7 @@ export function SiteFooter() {
       </div>
       <div className="mx-auto max-w-6xl px-5 sm:px-8 pb-10 text-[13px] text-[#6B635A] flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p>{t('footer.legalLine', { year: new Date().getFullYear() })}</p>
-        <LanguageSwitcher className="text-[13px] text-[#6B635A]" />
+        <LanguageSwitcher className="text-[13px] text-[#6B635A]" labelKey="lang.switchFooter" />
       </div>
     </footer>
   );

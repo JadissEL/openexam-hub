@@ -81,7 +81,7 @@ IELTS Academic کے لیے ielts.org ٹیسٹ کا وقت **2 گھنٹے 45 من
 
 اس جدول میں صرف منسلک صفحات کے حقائق ہیں۔ جہاں عدد فراہم کنندہ کا اپنا دعویٰ ہو، وہاں یہ لکھا ہے۔
 
-| | TOEFL iBT | IELTS |
+| پہلو | TOEFL iBT | IELTS |
 | --- | --- | --- |
 | چلانے والا | ETS | برٹش کونسل، Cambridge English اور IDP Australia (IELTS شراکت) |
 | ورژن | ETS کا بیان کردہ ایک ٹیسٹ؛ ٹیسٹ سینٹر یا Home Edition | Academic، General Training، UKVI |

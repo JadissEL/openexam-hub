@@ -147,6 +147,41 @@ test('/ar/app/plan 301-redirects to /app/plan', async () => {
   assert.equal(res.headers.get('location'), 'https://openexamhub.org/app/plan');
 });
 
+test('/fr/about 301s to the English page while that translation is not deployed', async () => {
+  const res = await fetchPath('/fr/about');
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get('location'), 'https://openexamhub.org/about');
+});
+
+test('/fr/exams/ielts/ 301s to the English guide and drops the slash', async () => {
+  const res = await fetchPath('/fr/exams/ielts/?from=qa');
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get('location'), 'https://openexamhub.org/exams/ielts?from=qa');
+});
+
+test('/vi/exams 301s to the English exams index', async () => {
+  const res = await fetchPath('/vi/exams');
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get('location'), 'https://openexamhub.org/exams');
+});
+
+test('/fr/zz-qa-probe is a French HTML 404', async () => {
+  const res = await fetchPath('/fr/zz-qa-probe');
+  assert.equal(res.status, 404);
+  const body = await res.text();
+  assert.match(body, /<html lang="fr" dir="ltr">/);
+  assert.doesNotMatch(body, /This page is not on OpenExam Hub/);
+  assert.match(body, /<h1>/);
+});
+
+test('/ar/zz-qa-probe is an Arabic RTL HTML 404', async () => {
+  const res = await fetchPath('/ar/zz-qa-probe');
+  assert.equal(res.status, 404);
+  const body = await res.text();
+  assert.match(body, /<html lang="ar" dir="rtl">/);
+  assert.match(body, /\/fonts\/rtl.css/);
+});
+
 test('unknown paths stay 404 and return HTML, not a plain-text token', async () => {
   const res = await fetchPath('/no-such-page');
   assert.equal(res.status, 404);

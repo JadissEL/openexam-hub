@@ -81,7 +81,7 @@ TOEFL tidak punya versi General Training terpisah di halaman ETS yang kami tinja
 
 Tabel ini hanya mencakup fakta dari halaman yang ditautkan. Jika suatu angka adalah klaim milik penyedia, tabel menandainya.
 
-| | TOEFL iBT | IELTS |
+| Kriteria | TOEFL iBT | IELTS |
 | --- | --- | --- |
 | Diselenggarakan oleh | ETS | British Council, Cambridge English, dan IDP Australia (kemitraan IELTS) |
 | Versi | Satu tes yang digambarkan ETS; pusat tes atau Home Edition | Academic, General Training, UKVI |

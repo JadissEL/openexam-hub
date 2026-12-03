@@ -81,7 +81,7 @@ TOEFL के उन ETS पृष्ठों में अलग General Traini
 
 यह तालिका केवल जुड़े पृष्ठों के तथ्य शामिल करती है। जहाँ कोई आँकड़ा प्रदाता का अपना दावा है, वह ऐसा कहती है।
 
-| | TOEFL iBT | IELTS |
+| मापदंड | TOEFL iBT | IELTS |
 | --- | --- | --- |
 | कौन चलाता है | ETS | British Council, Cambridge English और IDP Australia (IELTS साझेदारी) |
 | संस्करण | ETS द्वारा वर्णित एक परीक्षा; परीक्षा केंद्र या Home Edition | Academic, General Training, UKVI |

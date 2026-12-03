@@ -170,7 +170,7 @@ function Resources({ groups, lastChecked }) {
       <div className="mt-6 grid gap-8 md:grid-cols-2">
         {visible.map((g) => (
           <div key={g.category}>
-            <h3 className={`text-[13px] font-semibold uppercase tracking-[0.14em] text-[#9A3412]`}>{g.category}</h3>
+            <h3 className={`text-[13px] font-semibold uppercase tracking-[0.14em] text-[#9A3412]`}>{RESOURCE_CATEGORY_KEY[g.category] ? t(RESOURCE_CATEGORY_KEY[g.category]) : g.category}</h3>
             <ul className="mt-3 space-y-3 text-[16px] leading-snug">
               {g.items.map((r) => (
                 <li key={r.url}>
@@ -192,29 +192,40 @@ function Resources({ groups, lastChecked }) {
 
 const TOOL_GUIDES = ['tef-canada', 'tcf-canada', 'ielts', 'celpip'];
 
+const RESOURCE_CATEGORY_KEY = {
+  'Official exam information': 'resource.officialInfo',
+  'Free official practice': 'resource.practice',
+  'Official sample papers': 'resource.samples',
+  'Free self-study': 'resource.selfStudy',
+  'Official webinars': 'resource.webinars',
+  'Official video lessons': 'resource.videos',
+  'Listening practice': 'resource.listening',
+  'Listening and grammar': 'resource.listeningGrammar'
+};
+
 /** Free-tool card on the TEF Canada, TCF Canada, IELTS and CELPIP guides (deep-links the matching converter tab). */
 // Side-by-side /compare pages (src/compare/comparePages.js) linked from the English guide cards.
-const CRS_LINK = { href: '/tools/crs-language-points', label: 'CRS points for your first and second official language' };
+const CRS_LINK = { href: '/tools/crs-language-points', labelKey: 'exam.linkCrs' };
 const GUIDE_COMPARE_LINKS = {
   ielts: [
-    { href: '/compare/ielts-vs-celpip', label: 'IELTS vs CELPIP: CLB scores and test format' },
-    { href: '/compare/ielts-vs-pte', label: 'IELTS vs PTE Core: CLB scores and test format' },
-    { href: '/tools/cefr-converter', label: 'IELTS band to CEFR level, from IELTS’s own table' },
+    { href: '/compare/ielts-vs-celpip', labelKey: 'exam.linkIeltsCelpip' },
+    { href: '/compare/ielts-vs-pte', labelKey: 'exam.linkIeltsPte' },
+    { href: '/tools/cefr-converter', labelKey: 'exam.linkIeltsCefr' },
     CRS_LINK
   ],
   celpip: [
-    { href: '/compare/ielts-vs-celpip', label: 'IELTS vs CELPIP: CLB scores and test format' },
-    { href: '/compare/celpip-vs-pte', label: 'CELPIP vs PTE Core: CLB scores and test format' },
-    { href: '/tools/cefr-converter?tab=celpip', label: 'CELPIP level to CEFR level, from CELPIP’s chart' },
+    { href: '/compare/ielts-vs-celpip', labelKey: 'exam.linkIeltsCelpip' },
+    { href: '/compare/celpip-vs-pte', labelKey: 'exam.linkCelpipPte' },
+    { href: '/tools/cefr-converter?tab=celpip', labelKey: 'exam.linkCelpipCefr' },
     CRS_LINK
   ],
   'tef-canada': [
-    { href: '/compare/tef-vs-tcf', label: 'TEF Canada vs TCF Canada: NCLC scores side by side' },
+    { href: '/compare/tef-vs-tcf', labelKey: 'exam.linkTefTcf' },
     CRS_LINK
   ],
   'tcf-canada': [
-    { href: '/compare/tef-vs-tcf', label: 'TEF Canada vs TCF Canada: NCLC scores side by side' },
-    { href: '/tools/cefr-converter?tab=tcf', label: 'TCF score to CEFR level (Campus France’s TCF grid)' },
+    { href: '/compare/tef-vs-tcf', labelKey: 'exam.linkTefTcf' },
+    { href: '/tools/cefr-converter?tab=tcf', labelKey: 'exam.linkTcfCefr' },
     CRS_LINK
   ]
 };
@@ -222,17 +233,17 @@ const GUIDE_COMPARE_LINKS = {
 // Guides without the converter card get a short list of the relevant compare pages and tools.
 const GUIDE_TOOL_LINKS = {
   tcf: [
-    { href: '/compare/delf-vs-tcf', label: 'DELF vs TCF: levels, validity and where each is accepted' },
-    { href: '/tools/cefr-converter?tab=tcf', label: 'TCF score to CEFR level (Campus France’s TCF grid)' },
-    { href: '/compare/tef-vs-tcf', label: 'Applying to Canada? TEF Canada vs TCF Canada, by NCLC' }
+    { href: '/compare/delf-vs-tcf', labelKey: 'exam.linkDelfTcf' },
+    { href: '/tools/cefr-converter?tab=tcf', labelKey: 'exam.linkTcfCefr' },
+    { href: '/compare/tef-vs-tcf', labelKey: 'exam.linkApplyCanada' }
   ],
   delf: [
-    { href: '/compare/delf-vs-tcf', label: 'DELF vs TCF: levels, validity and where each is accepted' },
-    { href: '/compare/tef-vs-tcf', label: 'For Express Entry: TEF Canada vs TCF Canada, by NCLC' },
+    { href: '/compare/delf-vs-tcf', labelKey: 'exam.linkDelfTcf' },
+    { href: '/compare/tef-vs-tcf', labelKey: 'exam.linkExpressEntry' },
     CRS_LINK
   ],
-  goethe: [{ href: '/compare/goethe-vs-telc', label: 'Goethe vs telc: German exams by CEFR level, and what BAMF and DAAD accept' }],
-  telc: [{ href: '/compare/goethe-vs-telc', label: 'Goethe vs telc: German exams by CEFR level, and what BAMF and DAAD accept' }]
+  goethe: [{ href: '/compare/goethe-vs-telc', labelKey: 'exam.linkGoetheTelc' }],
+  telc: [{ href: '/compare/goethe-vs-telc', labelKey: 'exam.linkGoetheTelc' }]
 };
 
 function GuideToolLinks({ guide }) {
@@ -249,7 +260,7 @@ function GuideToolLinks({ guide }) {
       <ul className="mt-4 space-y-2 text-[16px] leading-snug">
         {links.map((l) => (
           <li key={l.href}>
-            <a href={href(l.href)} className="text-[#1A1714] underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">{l.label}</a>
+            <a href={href(l.href)} className="text-[#1A1714] underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">{t(l.labelKey)}</a>
           </li>
         ))}
       </ul>
@@ -267,19 +278,19 @@ function RelatedTool({ guide }) {
     <section aria-labelledby="related-tool-title" className="mt-14 rounded-2xl border border-[#E7C9B4] bg-[#FBF1E9] p-6">
       <p className={eyebrow}>{t('section.freeTool')}</p>
       <h2 id="related-tool-title" className={`mt-2 font-display ${ink} text-[24px] sm:text-[28px] tracking-[-0.02em] font-medium`}>
-        Convert your {name} scores to {scheme}
+        {t('exam.toolTitle', { name, scheme })}
       </h2>
       <p className={`mt-3 text-[16px] leading-[1.65] ${muted} max-w-2xl`}>
-        Enter your four scores and see your CLB (NCLC) level per skill, whether you meet level 7 or 9, and your CRS language points, using IRCC’s official tables.{guide === 'ielts' ? ' Express Entry accepts IELTS General Training only, not Academic.' : guide === 'celpip' ? ' Express Entry accepts the CELPIP-General test.' : ''} No score guarantees, no account needed.
+        {t('exam.toolBody')}{guide === 'ielts' ? t('exam.toolIelts') : guide === 'celpip' ? t('exam.toolCelpip') : ''}{t('exam.toolTail')}
       </p>
       <a href={href(toolPathForGuide(guide))} className="mt-4 inline-flex items-center gap-1.5 font-semibold text-[#C2410C] underline underline-offset-4">
-        Open the CLB / NCLC score converter <ArrowRight className={arrow} aria-hidden="true" />
+        {t('exam.toolOpen')} <ArrowRight className={arrow} aria-hidden="true" />
       </a>
       {GUIDE_COMPARE_LINKS[guide] ? (
         <ul className="mt-4 space-y-2 text-[16px] leading-snug">
           {GUIDE_COMPARE_LINKS[guide].map((l) => (
             <li key={l.href}>
-              <a href={href(l.href)} className="text-[#1A1714] underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">{l.label}</a>
+              <a href={href(l.href)} className="text-[#1A1714] underline decoration-[#E7C9B4] underline-offset-4 hover:text-[#C2410C]">{t(l.labelKey)}</a>
             </li>
           ))}
         </ul>

@@ -1,3 +1,6 @@
+import { translate } from './i18n/runtime.js';
+import { isKnownLocale } from './i18n/locales.js';
+
 // Donation pages, shared by the app and the landing page.
 // A platform with an empty link is hidden everywhere; paste its URL here to enable it.
 // Live checks (20 Nov 2026):
@@ -14,7 +17,8 @@ export const DONATION_LINKS = {
   openCollective: OPEN_COLLECTIVE_DONATE_URL
 };
 
-// EN/FR strings, same split as the cookie banner in public/oeh-consent.js.
+// Kept for tests and as the English/French source the banner used to split by hand.
+// Runtime copy comes from the message catalogs via translate(), so every locale is covered.
 export const DONATION_COPY = {
   en: {
     fundLabel: 'Fund this project',
@@ -35,14 +39,21 @@ export const DONATION_COPY = {
 export function donationLang() {
   if (typeof document === 'undefined') return 'en';
   const el = document.querySelector('#root [lang]');
-  const l = (el && el.getAttribute('lang')) || document.documentElement.getAttribute('lang') || '';
-  if (/^fr/i.test(l)) return 'fr';
-  return 'en';
+  const l = ((el && el.getAttribute('lang')) || document.documentElement.getAttribute('lang') || '').toLowerCase();
+  const code = l.split('-')[0];
+  return isKnownLocale(code) ? code : 'en';
 }
 
 export function donationCopy(lang) {
   const key = lang || donationLang();
-  return DONATION_COPY[key] || DONATION_COPY.en;
+  const locale = isKnownLocale(key) ? key : 'en';
+  return {
+    fundLabel: translate(locale, 'donate.fundLabel'),
+    fundSubline: translate(locale, 'donate.fundSubline'),
+    supportOn: (name) => translate(locale, 'donate.supportOn', { name }),
+    fundingHelp: translate(locale, 'donate.fundingHelp'),
+    newTab: translate(locale, 'donate.newTab')
+  };
 }
 
 export const DONATION_PLATFORMS = [

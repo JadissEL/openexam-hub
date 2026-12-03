@@ -228,7 +228,7 @@
     fr: {
       label: 'Consentement aux cookies',
       title: 'Cookies sur OpenExam Hub',
-      body: 'Avec votre accord, nous utilisons Google Analytics et Microsoft Clarity (cartes de chaleur et enregistrements de session) pour voir quelles pages aident, et Google peut déposer des cookies publicitaires sur le tableau de bord. Rien n’est chargé avant votre choix ; modifiable à tout moment via « Cookie settings ».',
+      body: 'Avec votre accord, nous utilisons Google Analytics et Microsoft Clarity (cartes de chaleur et enregistrements de session) pour voir quelles pages aident, et Google peut déposer des cookies publicitaires sur le tableau de bord. Rien n’est chargé avant votre choix ; modifiable à tout moment via « Paramètres des cookies ».',
       more: 'Politique de confidentialité',
       accept: 'Accepter',
       reject: 'Refuser'
@@ -236,7 +236,7 @@
     ar: {
       label: 'الموافقة على ملفات تعريف الارتباط',
       title: 'ملفات تعريف الارتباط على OpenExam Hub',
-      body: 'بموافقتك نستخدم Google Analytics وMicrosoft Clarity (خرائط الحرارة وتسجيلات الجلسات) لمعرفة الصفحات المفيدة، وقد يضع Google ملفات إعلانية على لوحة الدراسة. لا يُحمَّل شيء قبل اختيارك، ويمكنك تغييره في أي وقت من «Cookie settings».',
+      body: 'بموافقتك نستخدم Google Analytics وMicrosoft Clarity (خرائط الحرارة وتسجيلات الجلسات) لمعرفة الصفحات المفيدة، وقد يضع Google ملفات إعلانية على لوحة الدراسة. لا يُحمَّل شيء قبل اختيارك، ويمكنك تغييره في أي وقت من «إعدادات ملفات تعريف الارتباط».',
       more: 'سياسة الخصوصية',
       accept: 'قبول',
       reject: 'رفض'
@@ -244,7 +244,7 @@
     vi: {
       label: 'Đồng ý cookie',
       title: 'Cookie trên OpenExam Hub',
-      body: 'Nếu bạn đồng ý, chúng tôi dùng Google Analytics và Microsoft Clarity (bản đồ nhiệt và bản ghi phiên) để xem trang nào hữu ích, và Google có thể đặt cookie quảng cáo trên bảng điều khiển học tập. Không có gì được tải trước khi bạn chọn; bạn đổi lại bất cứ lúc nào trong “Cookie settings”.',
+      body: 'Nếu bạn đồng ý, chúng tôi dùng Google Analytics và Microsoft Clarity (bản đồ nhiệt và bản ghi phiên) để xem trang nào hữu ích, và Google có thể đặt cookie quảng cáo trên bảng điều khiển học tập. Không có gì được tải trước khi bạn chọn; bạn đổi lại bất cứ lúc nào trong “Cài đặt cookie”.',
       more: 'Thông báo quyền riêng tư',
       accept: 'Chấp nhận',
       reject: 'Từ chối'
@@ -252,7 +252,7 @@
     hi: {
       label: 'कुकी सहमति',
       title: 'OpenExam Hub पर कुकीज़',
-      body: 'आपकी सहमति से हम Google Analytics और Microsoft Clarity (हीटमैप और सत्र रिकॉर्डिंग) का उपयोग यह देखने के लिए करते हैं कि कौन से पृष्ठ मदद करते हैं, और Google अध्ययन डैशबोर्ड पर विज्ञापन कुकी रख सकता है। आपके चुनने से पहले कुछ भी लोड नहीं होता; “Cookie settings” में कभी भी बदल सकते हैं।',
+      body: 'आपकी सहमति से हम Google Analytics और Microsoft Clarity (हीटमैप और सत्र रिकॉर्डिंग) का उपयोग यह देखने के लिए करते हैं कि कौन से पृष्ठ मदद करते हैं, और Google अध्ययन डैशबोर्ड पर विज्ञापन कुकी रख सकता है। आपके चुनने से पहले कुछ भी लोड नहीं होता; “कुकी सेटिंग” में कभी भी बदल सकते हैं।',
       more: 'गोपनीयता सूचना',
       accept: 'स्वीकार करें',
       reject: 'अस्वीकार करें'
@@ -260,7 +260,7 @@
     bn: {
       label: 'কুকি সম্মতি',
       title: 'OpenExam Hub-এ কুকি',
-      body: 'আপনার সম্মতিতে আমরা Google Analytics ও Microsoft Clarity (হিটম্যাপ ও সেশন রেকর্ডিং) ব্যবহার করি কোন পৃষ্ঠা কাজে লাগে তা দেখতে, এবং Google পড়াশোনার ড্যাশবোর্ডে বিজ্ঞাপনের কুকি রাখতে পারে। আপনি বেছে নেওয়ার আগে কিছু লোড হয় না; “Cookie settings” থেকে যেকোনো সময় বদলাতে পারবেন।',
+      body: 'আপনার সম্মতিতে আমরা Google Analytics ও Microsoft Clarity (হিটম্যাপ ও সেশন রেকর্ডিং) ব্যবহার করি কোন পৃষ্ঠা কাজে লাগে তা দেখতে, এবং Google পড়াশোনার ড্যাশবোর্ডে বিজ্ঞাপনের কুকি রাখতে পারে। আপনি বেছে নেওয়ার আগে কিছু লোড হয় না; “কুকি সেটিংস” থেকে যেকোনো সময় বদলাতে পারবেন।',
       more: 'গোপনীয়তা বিজ্ঞপ্তি',
       accept: 'গ্রহণ',
       reject: 'প্রত্যাখ্যান'
@@ -268,7 +268,7 @@
     ur: {
       label: 'کوکی رضامندی',
       title: 'OpenExam Hub پر کوکیز',
-      body: 'آپ کی رضامندی سے ہم Google Analytics اور Microsoft Clarity (ہیٹ میپ اور سیشن ریکارڈنگ) استعمال کرتے ہیں تاکہ دیکھ سکیں کون سے صفحات مدد دیتے ہیں، اور Google مطالعے کے ڈیش بورڈ پر اشتہاری کوکی رکھ سکتا ہے۔ آپ کے انتخاب سے پہلے کچھ لوڈ نہیں ہوتا؛ “Cookie settings” میں کسی بھی وقت بدل سکتے ہیں۔',
+      body: 'آپ کی رضامندی سے ہم Google Analytics اور Microsoft Clarity (ہیٹ میپ اور سیشن ریکارڈنگ) استعمال کرتے ہیں تاکہ دیکھ سکیں کون سے صفحات مدد دیتے ہیں، اور Google مطالعے کے ڈیش بورڈ پر اشتہاری کوکی رکھ سکتا ہے۔ آپ کے انتخاب سے پہلے کچھ لوڈ نہیں ہوتا؛ “کوکی کی ترتیبات” میں کسی بھی وقت بدل سکتے ہیں۔',
       more: 'رازداری کا نوٹس',
       accept: 'قبول',
       reject: 'رد'
@@ -276,7 +276,7 @@
     id: {
       label: 'Persetujuan cookie',
       title: 'Cookie di OpenExam Hub',
-      body: 'Dengan persetujuan Anda, kami memakai Google Analytics dan Microsoft Clarity (peta panas dan rekaman sesi) untuk melihat halaman mana yang membantu, dan Google dapat menaruh cookie iklan di dasbor belajar. Tidak ada yang dimuat sebelum Anda memilih; ubah kapan saja lewat “Cookie settings”.',
+      body: 'Dengan persetujuan Anda, kami memakai Google Analytics dan Microsoft Clarity (peta panas dan rekaman sesi) untuk melihat halaman mana yang membantu, dan Google dapat menaruh cookie iklan di dasbor belajar. Tidak ada yang dimuat sebelum Anda memilih; ubah kapan saja lewat “Pengaturan cookie”.',
       more: 'Pemberitahuan privasi',
       accept: 'Terima',
       reject: 'Tolak'
@@ -284,7 +284,7 @@
     tr: {
       label: 'Çerez onayı',
       title: 'OpenExam Hub’da çerezler',
-      body: 'Onayınızla, hangi sayfaların işe yaradığını görmek için Google Analytics ve Microsoft Clarity’yi (ısı haritaları ve oturum kayıtları) kullanırız; Google, çalışma panosuna reklam çerezleri koyabilir. Siz seçene kadar hiçbir şey yüklenmez; bunu istediğiniz zaman “Cookie settings”ten değiştirebilirsiniz.',
+      body: 'Onayınızla, hangi sayfaların işe yaradığını görmek için Google Analytics ve Microsoft Clarity’yi (ısı haritaları ve oturum kayıtları) kullanırız; Google, çalışma panosuna reklam çerezleri koyabilir. Siz seçene kadar hiçbir şey yüklenmez; bunu istediğiniz zaman “Çerez ayarları”ndan değiştirebilirsiniz.',
       more: 'Gizlilik bildirimi',
       accept: 'Kabul et',
       reject: 'Reddet'

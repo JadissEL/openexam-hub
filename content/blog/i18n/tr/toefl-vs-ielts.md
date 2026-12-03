@@ -80,7 +80,7 @@ IELTS Academic için ielts.org **2 saat 45 dakika** sınav süresi verir: Dinlem
 
 Bu tablo yalnızca bağlantılı sayfalardaki olguları içerir. Bir rakam sağlayıcının kendi iddiasıysa bunu söyler.
 
-| | TOEFL iBT | IELTS |
+| Ölçüt | TOEFL iBT | IELTS |
 | --- | --- | --- |
 | Yürüten | ETS | British Council, Cambridge English ve IDP Australia (IELTS ortaklığı) |
 | Sürümler | ETS’in anlattığı tek sınav; sınav merkezi veya Home Edition | Academic, General Training, UKVI |

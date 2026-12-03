@@ -81,7 +81,7 @@ IELTS Academic-এর জন্য ielts.org পরীক্ষার সময�
 
 এই সারণিতে শুধু লিংক করা পাতার তথ্য। একটি সংখ্যা প্রদানকারীর নিজের দাবি হলে তা বলা আছে।
 
-| | TOEFL iBT | IELTS |
+| মানদণ্ড | TOEFL iBT | IELTS |
 | --- | --- | --- |
 | কে চালায় | ETS | British Council, Cambridge English ও IDP Australia (IELTS অংশীদারিত্ব) |
 | সংস্করণ | ETS যে একটি পরীক্ষা বর্ণনা করে; পরীক্ষা কেন্দ্র বা Home Edition | Academic, General Training, UKVI |

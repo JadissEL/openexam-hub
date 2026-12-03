@@ -132,6 +132,7 @@ export async function prerenderPages(distDir, template, args) {
       type,
       jsonLd,
       rss: false,
+      imageAlt: translate(locale, 'og.imageAlt'),
       lang: meta.lang || lang,
       dir: meta.dir || 'ltr',
       alternates: meta.alternates || [],

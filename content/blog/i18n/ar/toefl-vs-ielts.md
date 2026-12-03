@@ -81,7 +81,7 @@ sources:
 
 لا يتضمن هذا الجدول إلا وقائع من الصفحات المرتبطة. وحيث يكون الرقم ادعاء الجهة نفسها، يقول الجدول ذلك.
 
-| | TOEFL iBT | IELTS |
+| المعيار | TOEFL iBT | IELTS |
 | --- | --- | --- |
 | تديره | ETS | المجلس الثقافي البريطاني وCambridge English وIDP Australia (شراكة IELTS) |
 | النسخ | اختبار واحد يصفه ETS؛ مركز اختبار أو Home Edition | Academic وGeneral Training وUKVI |

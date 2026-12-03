@@ -65,7 +65,7 @@ export function YoutubeDemo({ className = '' }) {
         )}
       </div>
       <figcaption className="mt-3 text-[15px] leading-relaxed">
-        <a href={DEMO_VIDEO.watchUrl} target="_blank" rel="noopener noreferrer" className="text-[#C2410C] underline underline-offset-4">
+        <a href={DEMO_VIDEO.watchUrl} target="_blank" rel="noopener noreferrer" className="text-[#B23A0B] underline underline-offset-4">
           {t('demo.watch')}
         </a>
       </figcaption>

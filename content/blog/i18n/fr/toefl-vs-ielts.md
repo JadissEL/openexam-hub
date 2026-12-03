@@ -80,7 +80,7 @@ Le TOEFL n’a pas de version General Training séparée dans les pages d’ETS 
 
 Ce tableau ne retient que des faits tirés des pages liées. Lorsqu’un chiffre est une affirmation de l’organisme lui-même, cela est indiqué.
 
-| | TOEFL iBT | IELTS |
+| Critère | TOEFL iBT | IELTS |
 | --- | --- | --- |
 | Organisé par | ETS | British Council, Cambridge English et IDP Australia (le partenariat IELTS) |
 | Versions | Un test décrit par ETS ; centre de test ou Home Edition | Academic, General Training, UKVI |
