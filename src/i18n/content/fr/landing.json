@@ -185,5 +185,45 @@
       "groups[6].orgs[0].name": "Instituto Cervantes",
       "groups[6].orgs[0].note": "l’organisme qui délivre les diplômes DELE"
     }
+  },
+  "contact": {
+    "sourceHash": "1bc58b65071e93bc867c4fae97ace7468918ce686b2a0c39348a80c248cf8026",
+    "strings": {
+      "headTitle": "Contacter OpenExam Hub",
+      "headDescription": "Un formulaire pour écrire à Jadiss sur OpenExam Hub, avec les adresses hello, support, partners et legal. Planificateur d’étude indépendant. Il n’inscrit pas les candidats et ne délivre pas de résultats.",
+      "title": "Contact",
+      "eyebrow": "Écrivez-moi",
+      "intro": "Je lis ces messages moi-même. OpenExam Hub n’inscrit pas les candidats et ne délivre pas de résultats. Utilisez le formulaire, ou les adresses en dessous si vous préférez écrire depuis votre propre messagerie.",
+      "formTitle": "Envoyer un message",
+      "formLead": "Dites-moi ce dont vous avez besoin. L’adresse de la page aide si quelque chose sur le site semble faux.",
+      "nameLabel": "Votre nom",
+      "emailLabel": "Votre e-mail",
+      "topicLabel": "De quoi s’agit-il ?",
+      "topicPlaceholder": "Choisissez",
+      "topicGeneral": "Une note générale",
+      "topicSupport": "De l’aide avec le plan",
+      "topicPartnership": "Un partenariat",
+      "topicLegal": "Une question juridique",
+      "messageLabel": "Message",
+      "submit": "Envoyer le message",
+      "sending": "Envoi…",
+      "successTitle": "Bien reçu. Merci.",
+      "successBody": "Votre message est bien arrivé. Je répondrai à l’adresse que vous avez écrite ci-dessus.",
+      "errorSend": "L’envoi n’a pas abouti. Réessayez, ou utilisez l’une des adresses ci-dessous.",
+      "errorName": "Indiquez votre nom.",
+      "errorEmail": "Cette adresse ne semble pas correcte.",
+      "errorTopic": "Choisissez un sujet.",
+      "errorMessage": "Écrivez un court message.",
+      "errorTurnstile": "Confirmez que vous êtes une personne, puis envoyez à nouveau.",
+      "errorRate": "Cela fait beaucoup de messages en peu de temps. Attendez un peu, puis réessayez, ou utilisez les adresses ci-dessous.",
+      "privacy": "J’utilise votre message seulement pour vous répondre. Je ne vous inscris à aucune liste.",
+      "humanCheck": "Vérifiez que vous êtes une personne",
+      "noscript": "Ce formulaire a besoin de JavaScript. Les adresses ci-dessous fonctionnent sans.",
+      "fallbackTitle": "Ou écrivez depuis votre messagerie",
+      "fallbackBody": "Si le formulaire ne marche pas, ces adresses me parviennent quand même. Dites qui vous êtes et ce dont vous avez besoin.",
+      "issuesTitle": "Corrections et bogues",
+      "issuesBody": "Une date fausse, un lien officiel cassé ou un bogue dans le planificateur peut aussi aller sur la liste publique. Indiquez l’adresse de la page et ce que vous attendiez.",
+      "issuesLink": "Ouvrir un ticket sur GitHub"
+    }
   }
 }

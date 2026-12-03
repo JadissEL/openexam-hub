@@ -2,6 +2,7 @@
 //
 // Static files in dist/ are served by Workers Static Assets WITHOUT invoking this script (free and
 // unmetered). This script only runs for:
+//   - POST /api/contact     -> contact form (Turnstile, rate limit, Email Routing send_email)
 //   - /api/*, /ads.txt and /app-ads.txt -> proxied to API_ORIGIN (the Vercel deployment, which still runs the
 //                             Node functions and the cron jobs; see DEPLOY.md "Cloudflare Workers")
 //   - /blog/               -> same page as /blog (Vercel parity: 200, no redirect)
@@ -17,6 +18,7 @@ import { sanitizeBeacon } from '../lib/analytics/hits.js';
 import { assetlinksJson } from '../lib/assetlinks.js';
 import { notFoundHtml } from '../lib/notFoundHtml.js';
 import { localePrefixPattern } from '../src/i18n/locales.js';
+import { handleContact } from './contact.js';
 
 const APEX = 'openexamhub.org';
 // Client-side routes without their own prerendered file: the dashboard's tab deep links (/app/plan, ...).
@@ -186,6 +188,7 @@ export default {
       return Response.redirect(`https://${APEX}${localeApp[2]}${url.search}`, 301);
     }
     if (pathname === '/api/hit') return hitBeacon(request, env, ctx);
+    if (pathname === '/api/contact') return handleContact(request, env);
     if (pathname.startsWith('/api/')) return proxyToApi(request, env, url, pathname);
     // /ads.txt and /app-ads.txt share one seller line (AdSense and AdMob, same publisher id).
     // 404 until ADSENSE_PUBLISHER_ID is set, so a placeholder seller line is never published.
