@@ -29,6 +29,9 @@ import { PLAN_PAGES, planPath } from '../src/seo/planPages.js';
 import { DONATION_COPY, DONATION_LINKS, DONATION_PLATFORMS } from '../src/donations.js';
 import { FAQ } from '../src/landing/content.js';
 import { alternatesFor } from '../src/i18n/publish.js';
+import { ENABLED_LOCALES } from '../src/i18n/locales.js';
+import { registerCatalog } from '../src/i18n/runtime.js';
+import { loadCatalog } from './load-catalog.mjs';
 import { relatedPostsFor, RELATED_POST_SLUGS } from '../src/blog/related.js';
 
 // Exam bodies, public broadcasters and governments only (study plans link nothing else).
@@ -869,6 +872,10 @@ if (process.argv.includes('--built')) {
     assert.equal(fs.existsSync(path.join(root, 'public', 'sitemap.xml')), false, 'public/sitemap.xml would shadow nothing but drift; the build writes dist/sitemap.xml');
     const sitemap = read('sitemap.xml');
     const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    for (const code of ENABLED_LOCALES) {
+      const catalog = loadCatalog(code);
+      if (catalog) registerCatalog(code, catalog);
+    }
     const posts = loadBlogPosts({ includeDrafts: includeDraftsFromEnv() });
     const paths = [...SITEMAP_PATHS, ...posts.map((p) => `/blog/${p.slug}`)];
     const expected = paths.flatMap((p) => alternatesFor(p).filter((alt) => alt.hreflang !== 'x-default').map((alt) => alt.href));

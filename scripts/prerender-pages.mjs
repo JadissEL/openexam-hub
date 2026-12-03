@@ -155,6 +155,7 @@ export async function prerenderPages(distDir, template, args) {
   console.log(books ? `prerender: /funding books baked from /api/stats (${books.fetchedAt})` : 'prerender: /funding books not baked (stats unavailable); page shows a loading state');
 
   for (const p of HYDRATED) {
+    if (locale !== 'en' && !isPagePublished(locale, p)) continue;
     const jsonLd = [crumbs([{ name: homeName, path: '/' }, { name: nameFor(p), path: p }])];
     if (p === '/faq') jsonLd.push(faqPageJsonLd(ssr.FAQ));
     const withBooks = p === '/funding' && books;

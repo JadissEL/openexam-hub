@@ -24,7 +24,7 @@ export const DEFAULT_LOCALE = 'en';
  * Locales prerendered and listed in the sitemap. Empty until each locale's catalog
  * is complete: a listed locale with a stale page is a failed build, not a partial site.
  */
-export const ENABLED_LOCALES = [];
+export const ENABLED_LOCALES = ['fr'];
 
 export const LOCALE_CODES = Object.keys(LOCALES);
 
